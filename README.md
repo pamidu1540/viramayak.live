@@ -33,4 +33,6 @@ Production identifiers in deployment examples must be replaced with resources yo
 
 ## Publishing and operations
 
-GitHub validation is manual and its remote workflow is disabled. Cloudflare Pages Git source is disconnected. The local public/clean-source branch contains a fresh-history publication candidate with generated neutral media; it has not been published. A source merge does not authorize deployment or repository visibility changes. See [public release review](docs/PUBLIC_RELEASE.md) for privacy limitations, and [source map](MONOREPO.md) for application boundaries.
+This repository was recreated privately on 14 December 2026 from the verified clean source. Original event media and private Git history remain in a separate encrypted archive; this checkout contains generated demonstration media. See [repository status](docs/REPOSITORY_STATUS.md) for the replacement record and collaborator access state.
+
+GitHub Actions are disabled, no repository webhooks are configured, and Cloudflare Pages Git source is disconnected. A source push does not deploy the site or change repository visibility. See [public release review](docs/PUBLIC_RELEASE.md) for the original preparation scope, and [source map](MONOREPO.md) for application boundaries.

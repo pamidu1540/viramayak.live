@@ -2,6 +2,8 @@
 
 ## Start here
 
+- [Repository status](REPOSITORY_STATUS.md): the recreated private repository, clean-history boundary and restored invitations.
+
 - [System overview](PROJECT_OVERVIEW.md): production workflows, implemented features and service responsibilities.
 - [Production architecture](architecture/README.md): components, data flows and trust boundaries.
 - [Integration guides](integrations/README.md): provider setup and runtime boundaries.
