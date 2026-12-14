@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-labelledby="title description">
+  <title id="title">VIRAMAYAK — event website, ticketing and gate operations</title>
+  <desc id="description">Original typographic banner with an abstract ticket and musical waveform.</desc>
+  <rect width="1280" height="340" rx="18" fill="#101b24"/>
+  <path d="M0 282H1280" stroke="#28434b"/>
+  <path d="M48 57H96" stroke="#dbbd79" stroke-width="5"/>
+  <text x="48" y="103" fill="#9cb4bd" font-family="Segoe UI,Arial,sans-serif" font-size="14" letter-spacing="3">BUILT FOR THE EVENT. ENGINEERED FOR THE OPERATION.</text>
+  <text x="44" y="191" fill="#f4f2eb" font-family="Segoe UI,Arial,sans-serif" font-size="74" font-weight="700" letter-spacing="2">VIRAMAYAK</text>
+  <text x="48" y="236" fill="#bdd0d5" font-family="Segoe UI,Arial,sans-serif" font-size="23">Event website, ticketing and gate operations</text>
+  <text x="48" y="315" fill="#819da7" font-family="Segoe UI,Arial,sans-serif" font-size="13" letter-spacing="2">WEB PLATFORM / STAFF TOOLS / DIGITAL PASSES / ANDROID ADMISSION</text>
+  <g transform="translate(938 66)" fill="none" stroke="#6b9da5" stroke-width="2">
+    <path d="M0 0H244V56a20 20 0 0 0 0 40v56H0V96a20 20 0 0 0 0-40Z"/>
+    <path d="M178 10V142" stroke-dasharray="5 7" stroke="#435f69"/>
+    <path d="M26 76H42l9-18 12 41 14-66 14 86 14-63 12 20h35" stroke="#dbbd79" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="195" y="27" width="28" height="28" stroke="#a5c2c7"/>
+    <rect x="202" y="34" width="14" height="14" fill="#a5c2c7" stroke="none"/>
+    <path d="M195 76h10v11h18v14h-12v23h-16v-12h8v-10h-8Z" fill="#6b9da5" stroke="none"/>
+  </g>
+</svg>

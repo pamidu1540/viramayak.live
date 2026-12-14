@@ -3,6 +3,7 @@
 ## Start here
 
 - [Repository status](REPOSITORY_STATUS.md): the recreated private repository, clean-history boundary and restored invitations.
+- [License selection review](LICENSE_REVIEW.md): MPL-2.0 fit, dependency licenses and remaining review boundaries.
 
 - [System overview](PROJECT_OVERVIEW.md): production workflows, implemented features and service responsibilities.
 - [Production architecture](architecture/README.md): components, data flows and trust boundaries.
