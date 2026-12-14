@@ -12,7 +12,7 @@ Publication preparation guides refer to the separate private authoring archive, 
 
 ## Collaborators
 
-All five human project members and the recorded automation contributor are credited in [CONTRIBUTORS.md](../CONTRIBUTORS.md), including collaborators without recorded commits. Write-access invitations were reissued to DILSHANKT2004, Prabhash174, Thisun07 and Chamidu052. Access becomes active when each recipient accepts; consult GitHub's access settings for the current state.
+The [README acknowledgements](../README.md#contributing-and-project-members) recognize the project team together. Write-access invitations were reissued to DILSHANKT2004, Prabhash174, Thisun07 and Chamidu052. Access becomes active when each recipient accepts; consult GitHub's access settings for the current state.
 
 ## Automation and services
 

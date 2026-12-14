@@ -35,4 +35,4 @@ The libvips project identifies the core library as [LGPL-2.1-or-later](https://w
 - Hosted services such as Clerk, Resend, Gemini, Cloudflare, Telegram, Honeybadger and Datadog retain their service terms. A source license does not grant provider access or replace those terms.
 - Event branding and private original media are not licensed by choosing a source-code license. This repository uses generated demonstration assets; retained third-party fonts keep their existing terms.
 
-See [third-party notices](../THIRD_PARTY_NOTICES.md) for bundled materials and [contributors](../CONTRIBUTORS.md) for the project membership record. This document records the scope of the compatibility review; it does not certify every future dependency or distribution artifact.
+See [third-party notices](../THIRD_PARTY_NOTICES.md) for bundled materials and the [project team](../README.md#contributing-and-project-members) for acknowledgements. This document records the scope of the compatibility review; it does not certify every future dependency or distribution artifact.

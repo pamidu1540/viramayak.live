@@ -14,7 +14,7 @@
 
 </div>
 
-VIRAMAYAK brings together an event website, ticket storefront, verification cockpit, box-office POS, digital ticket delivery, Android admission app, and reporting portals. It was built for the VIRAMAYAK music event and the practical work around it: reviewing payments, coordinating ticket capacity, delivering passes, operating gates, and reconciling sales.
+Built as a team project for the VIRAMAYAK music event, the platform brings together an event website, ticket storefront, verification cockpit, box-office POS, digital ticket delivery, Android admission app, and reporting portals. It supports the practical work around the event: reviewing payments, coordinating ticket capacity, delivering passes, operating gates, and reconciling sales.
 
 The system combines **Astro and TypeScript**, **Cloudflare Workers and storage services**, and **Kotlin with Jetpack Compose**. Clerk, Turnstile, Gemini, Resend, Telegram, Honeybadger, and Datadog support authentication, receipt assistance, communication, and observability.
 
@@ -82,6 +82,12 @@ The system combines **Astro and TypeScript**, **Cloudflare Workers and storage s
 - Confirmation emails generated from committed issued-ticket records.
 - Signed Google Sheets recovery synchronization and synchronization receipts.
 - Inventory coordination and recovery checks across reservation and revocation paths.
+
+### Telegram notification service
+
+The Telegram bot connects the receipt workflow to the staff verification group. New receipts create review alerts; replacement receipts update the existing alert where possible; approval updates communicate the issued passes and verifier decision. Stored message identifiers keep these updates tied to the same order.
+
+Notifications use the D1 outbox and Ops queue with bounded requests, retries and checks against the latest order state. A Telegram timeout does not fail checkout or undo a saved approval. Transient edit failures remain retryable instead of immediately creating duplicate alerts, and exhausted delivery attempts are reported to Honeybadger. See the [Telegram integration guide](docs/integrations/telegram.md) for configuration, recovery and verification.
 
 ### Gate admission
 
@@ -345,7 +351,7 @@ Use the [retirement record](docs/SERVICE_RETIREMENT.md) and [repository status](
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before changing an application boundary, order status, schema, or generated mirror. Keep changes focused, document resulting behavior, use synthetic fixtures, and run the checks relevant to the affected component.
 
-Collaboration is credited independently of recorded commits:
+VIRAMAYAK was built through the shared work of the project team:
 
 | Project member | GitHub |
 | --- | --- |
@@ -355,7 +361,7 @@ Collaboration is credited independently of recorded commits:
 | Thisun07 | [@Thisun07](https://github.com/Thisun07) |
 | Chamidu052 | [@Chamidu052](https://github.com/Chamidu052) |
 
-Automation contributions from [Google Labs Jules](https://github.com/apps/google-labs-jules) are recorded separately. [CONTRIBUTORS.md](CONTRIBUTORS.md) preserves original membership and commit-contribution distinctions; the recreated history does not reproduce the earlier participation graph.
+Thank you to the event organizers and volunteers who supported the project, and to Anuhas, Marketing Head, for the support throughout its delivery.
 
 ## License and third-party materials
 
