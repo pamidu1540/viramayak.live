@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 interface BookedCategoryItem {
   category_id: string;
   quantity: number;

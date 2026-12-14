@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 const offerPrices = new Map([[1000, 890], [2000, 1780], [3000, 2670], [5000, 4450]]);
 
 export function posOfferPrice(original: number, quantity: number): number {

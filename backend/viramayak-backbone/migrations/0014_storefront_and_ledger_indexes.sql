@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MPL-2.0
 -- Workload indexes for order history, automated expiry cleanup, seat holds,
 -- and queue idempotency checks against the shared operational event ledger.
 

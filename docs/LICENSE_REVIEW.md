@@ -1,12 +1,12 @@
-# Project license selection
+# MPL-2.0 compatibility review
 
-No project-wide license has been applied. MPL-2.0 is the current recommendation for review by the project's copyright holders; third-party files retain their existing licenses.
+MPL-2.0 was approved and applied to the project's original source on 14 December 2026. The full text is in [LICENSE](../LICENSE), and [LICENSING.md](../LICENSING.md) defines scope and exceptions. Third-party files retain their existing licenses.
 
 ## Why MPL-2.0 fits
 
 MPL-2.0 applies copyleft at the source-file level. Distributed modifications to covered files remain under MPL, while separate files can use other licenses. It permits commercial use and allows a larger application to contain separately licensed components. Server functionality offered over a network is not, by itself, distribution under MPL; browser-delivered code has a different distribution boundary. See [Mozilla's FAQ](https://www.mozilla.org/en-US/MPL/2.0/FAQ/) and the [license text](https://www.mozilla.org/en-US/MPL/2.0/).
 
-If source-sharing obligations for hosted modifications are a central goal, consider EUPL-1.2 as an alternative. The European Commission's [EUPL guidance](https://interoperable-europe.ec.europa.eu/collection/eupl/how-use-eupl) explains its treatment of public network services. That is a different licensing choice with broader reciprocity implications.
+EUPL-1.2 was considered during selection for its treatment of public network services. MPL-2.0 is the selected project license; no EUPL grant is applied here.
 
 ## Findings for this repository
 
@@ -35,4 +35,4 @@ The libvips project identifies the core library as [LGPL-2.1-or-later](https://w
 - Hosted services such as Clerk, Resend, Gemini, Cloudflare, Telegram, Honeybadger and Datadog retain their service terms. A source license does not grant provider access or replace those terms.
 - Event branding and private original media are not licensed by choosing a source-code license. This repository uses generated demonstration assets; retained third-party fonts keep their existing terms.
 
-See [third-party notices](../THIRD_PARTY_NOTICES.md) for bundled materials and [contributors](../CONTRIBUTORS.md) for the project membership record. This document records a scoped compatibility review, not a declaration that a project-wide license has already been selected.
+See [third-party notices](../THIRD_PARTY_NOTICES.md) for bundled materials and [contributors](../CONTRIBUTORS.md) for the project membership record. This document records the scope of the compatibility review; it does not certify every future dependency or distribution artifact.

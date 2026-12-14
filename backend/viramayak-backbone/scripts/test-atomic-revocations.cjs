@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 "use strict";
 const assert = require("node:assert/strict");
 const fs = require("node:fs");

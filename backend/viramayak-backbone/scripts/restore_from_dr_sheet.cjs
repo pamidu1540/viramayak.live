@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: MPL-2.0
 // Phase 3 DR Reconciliation - restore_from_dr_sheet.cjs
 // Cross-references Google Sheet audit log with D1 backup SQL to find discrepancies.
 'use strict';

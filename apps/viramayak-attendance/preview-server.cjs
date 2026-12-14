@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");

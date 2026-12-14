@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /* VIRAMAYAK'26 — INITIAL LOAD / RELOAD HOME RESET - Browser scroll restoration is disabled. - A refresh from Gallery / About / any lower section starts from HOME on both desktop and mobile. - Back/forward bfcache navigation is not forcibly disturbed. */
 
 if ("scrollRestoration" in history) {

@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MPL-2.0
 -- VIRAMAYAK 2026: Local D1 Fixtures (synthetic identities only)
 -- Execute via: npx wrangler d1 execute viramayak-db --local --file=scripts/seed_data.sql
 

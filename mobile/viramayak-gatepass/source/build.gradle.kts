@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Align AGP built-in Kotlin with the Compose compiler plugin.
 buildscript {
   dependencies {

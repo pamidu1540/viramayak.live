@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 const encoder = new TextEncoder();
 
 export async function createInventoryDoRequest(path: string, payload: unknown, secret: string): Promise<Request> {

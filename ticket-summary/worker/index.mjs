@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { handleReportRequest, SECURITY_HEADERS } from "./access.mjs";
 import { collectSummary } from "./summary.mjs";
 import { maintenanceResponse } from "./maintenance-page.mjs";

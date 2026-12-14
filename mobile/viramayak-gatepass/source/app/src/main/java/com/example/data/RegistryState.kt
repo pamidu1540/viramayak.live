@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 package com.example.data
 
 import androidx.room.Entity

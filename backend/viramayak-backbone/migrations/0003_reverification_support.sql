@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MPL-2.0
 -- Migration 0003: Reverification Support
 -- Track previous slip assets and verification attempts for orders undergoing re-verification or grace period correction
 

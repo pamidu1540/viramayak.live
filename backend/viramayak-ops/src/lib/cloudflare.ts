@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /**
  * Transactional email delivery and signed Google Sheets disaster-recovery sync.
  * Category quantities describe passes; optional historical seat metadata cannot

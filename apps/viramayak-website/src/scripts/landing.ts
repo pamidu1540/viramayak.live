@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /* VIRAMAYAK'26 — INITIAL LOAD / RELOAD HOME RESET
 
    - Browser scroll restoration is disabled.

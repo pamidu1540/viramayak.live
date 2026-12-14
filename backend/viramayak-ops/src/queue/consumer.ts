@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /**
  * VIRAMAYAK 2026 - Bundled Task Queue Consumer
  * Processes asynchronous emails, DR syncs, and Gemini OCR jobs with automatic retries.

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /** Inventory publishable files and report credential signatures without their values. */
 const fs = require('node:fs');
 const path = require('node:path');

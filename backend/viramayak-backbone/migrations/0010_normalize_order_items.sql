@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MPL-2.0
 -- Migration 0010: Add normalized order_items table with foreign keys (Audit Report Section H.2 remediation)
 
 CREATE TABLE IF NOT EXISTS order_items (

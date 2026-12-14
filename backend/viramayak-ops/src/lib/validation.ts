@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /** Shared HTTP error type for the Ops Worker route boundary. */
 export class HttpError extends Error {
   public readonly status: number;

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 const CATEGORY_IDS = ["cat_std", "cat_gen", "cat_prem", "cat_vip", "cat_pos_200"];
 const CHANNELS = ["POS Cash", "POS Card", "POS Complimentary", "Online"];
 const MAX_DAYS = 366;

@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MPL-2.0
 -- One request INSERT runs the full business transition in its SQLite statement.
 -- This does not depend on REST multi-statement transaction semantics or D1 import.
 CREATE TABLE order_revocations (

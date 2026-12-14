@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { maintenanceResponse } from "../src/lib/maintenance-page";
 
 interface MaintenanceContext {

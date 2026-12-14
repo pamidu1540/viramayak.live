@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 type CheckoutClerk = {
   user?: { id: string } | null;
   session?: { getToken(): Promise<string | null> } | null;

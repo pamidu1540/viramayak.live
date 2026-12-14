@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { API_BASE, apiFetch, userMessage } from "../lib/api";
 import { $userStore, $authStore, $isLoadedStore } from "@clerk/astro/client";
 import { renderWebTicketCardHtml } from "../lib/ticket-pass-engine";

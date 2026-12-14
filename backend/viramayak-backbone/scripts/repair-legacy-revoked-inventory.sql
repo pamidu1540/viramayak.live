@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MPL-2.0
 -- REVIEWED PLAN ONLY. Requires migration0018. No UPDATE/DELETE of order history.
 -- Execute the single INSERT via --command after separately approving the repair;
 -- do not use file import. Each trigger is part of this one atomic SQL statement.

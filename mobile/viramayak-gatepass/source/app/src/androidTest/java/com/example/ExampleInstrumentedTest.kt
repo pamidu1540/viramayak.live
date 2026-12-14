@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 package com.example
 
 import androidx.test.ext.junit.runners.AndroidJUnit4

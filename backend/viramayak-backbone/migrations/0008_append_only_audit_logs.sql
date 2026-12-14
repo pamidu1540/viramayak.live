@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MPL-2.0
 -- Migration 0008: Enforce append-only integrity for disaster recovery and audit logs (M-06)
 -- Prevents deletion or tampering of historical transaction records in dr_sync_logs
 

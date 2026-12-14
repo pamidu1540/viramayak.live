@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { OFFER_START, OFFER_END, ticketPrice } from "../src/lib/ticket-offer.ts";

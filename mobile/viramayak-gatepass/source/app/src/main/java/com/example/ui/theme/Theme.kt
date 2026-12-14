@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 package com.example.ui.theme
 
 import androidx.compose.material3.MaterialTheme

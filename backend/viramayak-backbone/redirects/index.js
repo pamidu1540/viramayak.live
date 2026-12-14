@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Exact host routes only: never intercept the POS, payment or ticket API hosts.
 const aliases = new Set([
   "www.viramayak.live",

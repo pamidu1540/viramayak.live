@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MPL-2.0
 -- Preserve legacy JSON for compatibility; new writes maintain both representations.
 ALTER TABLE issued_tickets ADD COLUMN unit_price REAL;
 CREATE INDEX IF NOT EXISTS idx_order_items_category_order ON order_items(category_id, order_id);

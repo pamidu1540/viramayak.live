@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Immutable, bounded snapshots prevent pages from mixing different inventories.
 // The existing gate PIN authentication runs before this helper is called.
 export async function gateRegistryPage(db: D1Database, bucket: R2Bucket, url: URL) {

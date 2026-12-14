@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MPL-2.0 */
 @import "tailwindcss";
 @import "./pos-polish.css";
 @source "./pages/index.astro";

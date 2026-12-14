@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { readFile } from "node:fs/promises";
 
 const site = "https://viramayak.live";

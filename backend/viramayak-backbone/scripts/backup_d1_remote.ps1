@@ -1,4 +1,5 @@
 #!/usr/bin/env pwsh
+# SPDX-License-Identifier: MPL-2.0
 # Phase 3 DR: Backup viramayak-db D1 (remote) to timestamped SQL dump
 Set-StrictMode -Version Latest; $ErrorActionPreference = \ Stop\
 $BackupDir = Join-Path $PSScriptRoot \..\backups\

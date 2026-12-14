@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 # Store credentials through the encrypted workspace vault without literal secrets in commands.
 [CmdletBinding()]
 param()

@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MPL-2.0
 -- Migration 0005: Official Auditorium Seating Layout & Tier Pricing Realignment
 -- Replaces old tiers with the 4 official public tiers:
 -- 1. Standard Pass (Wings A, B, C) - 1,000 LKR (476 seats)

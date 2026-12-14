@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /**
  * Full-Stack Static Analysis & Domain Policy Linter
  * Performs TypeScript typecheck, Cloudflare D1 SQL injection/index audit,

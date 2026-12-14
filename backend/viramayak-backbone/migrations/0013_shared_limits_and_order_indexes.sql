@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MPL-2.0
 -- Shared verifier PIN lockout state across Worker isolates.
 CREATE TABLE IF NOT EXISTS verifier_pin_attempts (
   ip_key TEXT PRIMARY KEY,

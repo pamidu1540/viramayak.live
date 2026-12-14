@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 const fs = require("fs");
 const path = require("path");
 const { createHash } = require("node:crypto");
@@ -14,7 +15,8 @@ const version = (file) => createHash("sha256").update(fs.readFileSync(file)).dig
 const clientVersion = version(clientPath);
 const cssVersion = version(cssPath);
 
-const content = String.raw`// Auto-generated Base64 POS UI bundles
+const content = String.raw`// SPDX-License-Identifier: MPL-2.0
+// Auto-generated Base64 POS UI bundles
 const POS_HTML_B64 = "${htmlB64}";
 const POS_CLIENT_JS_B64 = "${clientB64}";
 const POS_CSS_B64 = "${cssB64}";

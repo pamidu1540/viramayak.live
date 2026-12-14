@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MPL-2.0
 -- Reset a disposable local D1 database and install legacy venue fixtures.
 -- This deletes transactional data. Never execute against production.
 -- Use clean_local_d1.ps1, which explicitly selects --local.

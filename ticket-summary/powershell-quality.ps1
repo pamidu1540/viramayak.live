@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 param([ValidateSet('Lint', 'Format', 'CheckFormat')][string]$Mode = 'Lint')
 
 $ErrorActionPreference = 'Stop'

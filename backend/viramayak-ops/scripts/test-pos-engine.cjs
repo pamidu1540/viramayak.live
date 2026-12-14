@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /**
  * VIRAMAYAK 2026 - POS Engine & Zero Trust PIN Verification Test Suite
  */

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Narrow build-time fixes validated against Clerk 4.1.16 / its shared loader.
 // Keep vendor files intact and fail the build if upstream changes these paths.
 export function clerkLoaderRecovery() {

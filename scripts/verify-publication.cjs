@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /** Verify the committed publication tree rather than an unrelated working checkout. */
 const { execFileSync } = require('node:child_process');
 const path = require('node:path');

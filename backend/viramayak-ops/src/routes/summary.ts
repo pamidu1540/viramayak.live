@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /** Operations report authentication; ledger aggregation is shared with the summary portal. */
 import type { Env } from "../index";
 import { collectSummary } from "../lib/summary-collector.mjs";

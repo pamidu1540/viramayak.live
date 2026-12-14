@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import sharp from "sharp";
 import fs from "node:fs";
 import path from "node:path";

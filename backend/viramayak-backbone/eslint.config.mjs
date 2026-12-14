@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // @ts-check
 import tsPlugin from "@typescript-eslint/eslint-plugin";
 import tsParser from "@typescript-eslint/parser";

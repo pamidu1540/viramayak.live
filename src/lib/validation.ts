@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /**
  * VIRAMAYAK 2026 - Client-Side Boundary Validation Module
  * Sanitizes and validates user input before network transmission.

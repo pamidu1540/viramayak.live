@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /** Shared SQL scope for cockpit lists, totals, activity, and inspection access.
  * All callers alias orders as `o`. The clock comes from the same database as
  * the state predicates, so expired correction windows disappear before cron.

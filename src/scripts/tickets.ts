@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { OFFER_START, OFFER_END, offerActive, ticketPrice } from "../lib/ticket-offer";
 import { API_BASE, apiFetch, userMessage } from "../lib/api";
 import { $userStore, $authStore, $isLoadedStore } from "@clerk/astro/client";

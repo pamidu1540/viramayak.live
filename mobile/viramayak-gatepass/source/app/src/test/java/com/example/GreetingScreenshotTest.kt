@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 package com.example
 
 import androidx.compose.ui.test.junit4.createComposeRule

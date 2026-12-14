@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 export interface OutboxTask {
   eventId: string;
   orderId: string;

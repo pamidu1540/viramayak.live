@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 package com.example.domain
 
 fun categoryDisplayName(category: String): String = when (category) {

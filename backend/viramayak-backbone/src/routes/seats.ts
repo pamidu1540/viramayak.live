@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { reportRequestError } from "../lib/honeybadger";
 /**
  * VIRAMAYAK 2026 - Auditorium Seat Reservation & Edge Caching Service

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /** Verify browser challenges only on the server, before booking side effects. */
 export async function verifyBookingChallenge(
   request: Request,

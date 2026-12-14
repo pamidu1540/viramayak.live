@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /** Cache only immutable, non-personal JS/CSS in the browser after normal host/Access routing. */
 export function staffAssetResponse(
   request: Request,

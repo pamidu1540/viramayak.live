@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 const fs = require("fs");
 const path = require("path");
 const { createHash } = require("node:crypto");
@@ -18,7 +19,8 @@ const cssB64 = css.toString("base64");
 const clientVersion = createHash("sha256").update(client).digest("hex");
 const cssVersion = createHash("sha256").update(css).digest("hex");
 
-const content = `// Auto-generated Base64 Cockpit HTML
+const content = `// SPDX-License-Identifier: MPL-2.0
+// Auto-generated Base64 Cockpit HTML
 import { COCKPIT_CLIENT_JS_VERSION } from "./cockpit-client-bundle";
 import { COCKPIT_CSS_VERSION } from "./cockpit-css-bundle";
 const COCKPIT_HTML_B64 = "${b64}";
@@ -52,7 +54,8 @@ export function renderCockpitHtml(
 `;
 
 fs.writeFileSync(tsPath, content, "utf8");
-const clientContent = `// Auto-generated Base64 Cockpit client bundle
+const clientContent = `// SPDX-License-Identifier: MPL-2.0
+// Auto-generated Base64 Cockpit client bundle
 const COCKPIT_CLIENT_JS_B64 = "${clientB64}";
 export const COCKPIT_CLIENT_JS_VERSION = "${clientVersion}";
 let cachedClient: string | undefined;
@@ -69,7 +72,8 @@ export function renderCockpitClientJs(): string {
 `;
 
 fs.writeFileSync(clientTsPath, clientContent, "utf8");
-const cssContent = `// Auto-generated Base64 Cockpit stylesheet bundle
+const cssContent = `// SPDX-License-Identifier: MPL-2.0
+// Auto-generated Base64 Cockpit stylesheet bundle
 const COCKPIT_CSS_B64 = "${cssB64}";
 export const COCKPIT_CSS_VERSION = "${cssVersion}";
 let cachedCss: string | undefined;

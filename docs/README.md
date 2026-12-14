@@ -3,7 +3,9 @@
 ## Start here
 
 - [Repository status](REPOSITORY_STATUS.md): the recreated private repository, clean-history boundary and restored invitations.
-- [License selection review](LICENSE_REVIEW.md): MPL-2.0 fit, dependency licenses and remaining review boundaries.
+- [Licensing scope](../LICENSING.md): MPL-2.0 coverage, upstream exceptions and source-distribution responsibilities.
+- [License compatibility review](LICENSE_REVIEW.md): dependency terms and review boundaries.
+- [Third-party dependency inventory](THIRD_PARTY_DEPENDENCIES.md): lockfile licenses, bundled notices and Android review coverage.
 
 - [System overview](PROJECT_OVERVIEW.md): production workflows, implemented features and service responsibilities.
 - [Production architecture](architecture/README.md): components, data flows and trust boundaries.

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 
 val releaseSigningKeys = listOf("STORE_PASSWORD", "KEY_ALIAS", "KEY_PASSWORD")
 if (gradle.startParameter.taskNames.any { it.contains("release", ignoreCase = true) }) {

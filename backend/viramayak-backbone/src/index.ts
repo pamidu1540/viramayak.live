@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /**
  * VIRAMAYAK 2026 - Edge Backbone Worker (Storefront Core)
  * Routes storefront booking, seat coordination, receipt uploads and gate APIs.

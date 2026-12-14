@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { reportErrorToHoneybadger } from "./honeybadger";
 
 /** Direct, best-effort verifier alerts. No notification queue or webhook is used. */

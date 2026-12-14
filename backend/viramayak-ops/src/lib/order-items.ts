@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 export interface ReservedOrderItem {
   categoryId: string;
   quantity: number;

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Session State
 let verifierSession = null;
 let currentActiveOrder = null;

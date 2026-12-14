@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /**
  * VIRAMAYAK'26 - Audio Engine
  * Handles realistic page turning sound effects & ethereal concert ambient background

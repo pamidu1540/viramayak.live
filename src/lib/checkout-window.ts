@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 export const CHECKOUT_WINDOW_MS = 15 * 60 * 1000;
 
 export function checkoutSecondsRemaining(deadline: number, now = Date.now()): number {

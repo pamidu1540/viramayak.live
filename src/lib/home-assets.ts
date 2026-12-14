@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import brandMark from '../assets/brand/viramayak-mark.png';
 import brandWordmark from '../assets/brand/viramayak-wordmark.png';
 import universityLogo from '../assets/brand/university-of-sri-jayewardenepura.png';

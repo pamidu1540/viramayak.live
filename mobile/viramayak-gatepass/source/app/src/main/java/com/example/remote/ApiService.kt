@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 package com.example.remote
 
 import com.example.data.TicketEntity

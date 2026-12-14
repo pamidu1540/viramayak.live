@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import type { SignInProps } from "@clerk/astro/types";
 
 /** Override the dashboard logo consistently inside both authentication forms. */

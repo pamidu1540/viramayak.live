@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /**
  * Put immediately after a guarded write in the SAME D1 batch. A no-op is not
  * an SQL error: deliberately violate audit_logs.actor_clerk_id's NOT NULL

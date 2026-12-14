@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MPL-2.0
 -- Migration 0009: Add performance indexes on orders, issued_tickets, and audit_logs (CRIT-03, Section H & N remediation)
 
 -- Orders query optimizations

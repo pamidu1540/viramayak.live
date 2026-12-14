@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 const $=s=>document.querySelector(s);
 const clock=new Intl.DateTimeFormat('en-LK',{timeZone:'Asia/Colombo',hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true});
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

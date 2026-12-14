@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /**
  * VIRAMAYAK 2026 - Generate Sample PDF + Email Preview for Manual Inspection
  * Run: node scripts/generate-preview.cjs

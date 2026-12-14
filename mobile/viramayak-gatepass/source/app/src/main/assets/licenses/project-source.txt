@@ -1,0 +1,11 @@
+VIRAMAYAK GatePass
+
+Original project source is licensed under the Mozilla Public License 2.0.
+The complete license is included as MPL-2.0.txt.
+
+Project source: https://github.com/pamidu1540/viramayak.live
+Android source: mobile/viramayak-gatepass/source
+
+Third-party fonts and libraries retain their own licenses.
+For distributed releases, provide recipients access to the corresponding source
+for that release and the notices for its resolved dependencies.

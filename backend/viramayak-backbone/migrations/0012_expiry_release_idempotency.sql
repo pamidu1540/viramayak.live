@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MPL-2.0
 -- A unique claim token protects expiry processing across concurrent Worker isolates.
 ALTER TABLE orders ADD COLUMN expiry_claim_token TEXT;
 

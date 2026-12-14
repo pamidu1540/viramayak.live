@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import type { CompressionResult } from "./compression";
 
 /** Keep the latest chosen receipt and freeze it for one submission. */

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 package com.example.domain
 
 import com.example.data.TicketDao

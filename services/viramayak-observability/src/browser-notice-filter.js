@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Canonical browser filter; run scripts/sync-viramayak-observability.cjs after edits.
 function filterViramayakNotice(notice) {
   if (notice.context && (notice.context.expected === true || notice.context.cancelledByUser === true)) return false;

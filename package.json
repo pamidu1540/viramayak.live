@@ -28,7 +28,8 @@
     "review:public": "node scripts/review-public-source.cjs",
     "test:maintenance": "node scripts/test-maintenance-stack.cjs",
     "prepare:publication": "node scripts/prepare-publication.cjs",
-    "verify:publication": "node scripts/verify-publication.cjs"
+    "verify:publication": "node scripts/verify-publication.cjs",
+    "check:licenses": "node scripts/license-headers.cjs"
   },
   "dependencies": {
     "@clerk/astro": "^4.1.21",
@@ -56,5 +57,6 @@
     "prettier-plugin-astro": "^1.1.2",
     "wrangler": "^4.159.0"
   },
-  "packageManager": "npm@12.2.1"
+  "packageManager": "npm@12.2.1",
+  "license": "MPL-2.0"
 }

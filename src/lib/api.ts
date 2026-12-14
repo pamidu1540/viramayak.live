@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 export const API_BASE = window.location.port === "4321" ? "http://127.0.0.1:8787" : "";
 
 /** Keep actionable messages; replace implementation details at the display boundary. */

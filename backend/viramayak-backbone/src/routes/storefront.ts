@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { ticketPrice } from "../lib/ticket-offer";
 import { reportRequestError } from "../lib/honeybadger";
 import { validateCheckoutDraft, saveCheckoutDraft, purgeExpiredCheckoutDrafts } from "../lib/checkout-drafts";

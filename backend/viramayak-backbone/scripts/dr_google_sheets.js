@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /**
  * VIRAMAYAK Google Sheets DR mirror (Apps Script V8).
  * Paste this file into the bound Apps Script project for the DR spreadsheet.

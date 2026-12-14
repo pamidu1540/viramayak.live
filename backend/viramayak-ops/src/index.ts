@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /**
  * VIRAMAYAK 2026 - Operations & Staff Cloudflare Worker (viramayak-ops)
  * Dedicated edge service for Box Office POS, Verification Cockpit, Background Task Queue, and Cron Sweeper.

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 package com.example
 
 import android.content.Context

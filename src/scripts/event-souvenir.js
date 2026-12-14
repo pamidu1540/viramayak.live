@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /**
  * VIRAMAYAK'26 - 3D Interactive Flipbook Application Engine
  * Multi-device responsive controller, gesture handling, zoom/pan & particle effects

@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MPL-2.0
 -- Apply before deploying the Workers that use the transactional outbox.
 ALTER TABLE orders ADD COLUMN version INTEGER NOT NULL DEFAULT 0;
 

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 <#
 .SYNOPSIS
     PowerShell Code Quality & AST Security Linter for VIRAMAYAK 2026.

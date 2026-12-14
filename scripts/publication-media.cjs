@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /** Generate original geometric fixtures without redistributing event photographs or footage. */
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');

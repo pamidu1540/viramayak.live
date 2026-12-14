@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 $ErrorActionPreference = 'Stop'
 $vault = $env:VIRAMAYAK_VAULT_SCRIPT
 if ([string]::IsNullOrWhiteSpace($vault) -or -not (Test-Path -LiteralPath $vault -PathType Leaf)) { throw 'Set VIRAMAYAK_VAULT_SCRIPT to the encrypted workspace vault helper.' }

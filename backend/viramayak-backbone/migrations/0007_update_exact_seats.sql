@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MPL-2.0
 -- Migration 0007: Update exact auditorium seat counts per handwritten official plan
 -- Total public capacity: 688 seats
 -- cat_std (1,000/-): 388 seats (Left Wing A: 90, Right Wing A: 90, Left Wing B: 104, Right Wing B: 104)

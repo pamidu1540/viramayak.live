@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /**
  * VIRAMAYAK 2026 - EventInventoryDO (Durable Object)
  * Coordinates physical-seat leases and temporary category/count holds in DO SQLite.

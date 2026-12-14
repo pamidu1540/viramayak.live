@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MPL-2.0
 -- Migration 0006: Add seats table, indices, orders/tickets columns, and seed 853 auditorium seats
 
 CREATE TABLE IF NOT EXISTS seats (

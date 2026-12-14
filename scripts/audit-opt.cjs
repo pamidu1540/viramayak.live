@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /**
  * Full-Stack Optimization & Performance Budget Analyzer
  * Measures Cloudflare Worker bundle sizes, startup latencies, static asset budgets, and unused package imports.

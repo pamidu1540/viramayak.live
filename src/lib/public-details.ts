@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /** Deployment-owned public details, visible to website visitors. */
 export const paymentAccount = {
   bank: import.meta.env.PUBLIC_PAYMENT_BANK_NAME || "",

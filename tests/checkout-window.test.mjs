@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import test from "node:test";
 import assert from "node:assert/strict";
 import { CHECKOUT_WINDOW_MS, checkoutSecondsRemaining, formatCheckoutTime, restoreCheckoutDeadline } from "../src/lib/checkout-window.ts";

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 export const SUMMARY_SQL: string;
 export function collectSummary(env: { DB: D1Database; PORTAL_STAFF_MAP?: string }): Promise<{
   schemaVersion: number;

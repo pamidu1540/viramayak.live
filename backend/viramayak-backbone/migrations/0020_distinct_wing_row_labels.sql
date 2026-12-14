@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MPL-2.0
 -- Migration 0020: Assign distinct row letters to Left vs Right wings and Center column
 -- Left Wing A: Rows A1-A6 (IDs: LWA-A01-xx to LWA-A06-xx, Labels: Left Wing A A1-x)
 -- Right Wing A: Rows B1-B6 (IDs: RWA-B01-xx to RWA-B06-xx, Labels: Right Wing A B1-x)

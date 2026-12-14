@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 param([ValidateRange(1, 65535)][int]$Port = 64769)
 $ErrorActionPreference = 'Stop'
 $vaultScript = $env:VIRAMAYAK_VAULT_SCRIPT

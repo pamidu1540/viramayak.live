@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 package com.example.ui
 
 import androidx.compose.foundation.Image

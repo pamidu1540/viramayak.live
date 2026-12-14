@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { HttpError, isValidEmail } from "./validation";
 import { ticketPrice } from "./ticket-offer";
 

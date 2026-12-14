@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /** Deterministic, user-scoped IDs allow a lost response to be replayed safely. */
 export async function deriveBookingValue(
   purpose: string,

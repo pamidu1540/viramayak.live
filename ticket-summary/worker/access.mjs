@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { claimPinAttempt, resetSourceAttempts } from "./pin-limits.mjs";
 
 const SESSION_SECONDS = 12 * 60 * 60;

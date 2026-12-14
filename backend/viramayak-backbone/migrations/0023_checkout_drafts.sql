@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MPL-2.0
 -- Trace displayed checkout references before receipt submission. These rows do
 -- not reserve inventory, create orders, or represent received bank payments.
 CREATE TABLE IF NOT EXISTS checkout_drafts (

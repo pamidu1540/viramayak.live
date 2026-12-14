@@ -17,6 +17,7 @@ Use the Node version in .node-version and the package-manager version in each pa
 npm ci
 npm run dev
 npm run check
+npm run check:licenses
 npm run lint
 npm test
 npm run review:public
@@ -27,6 +28,8 @@ Use npm run test:maintenance for the local HTTP maintenance boundary check. npm 
 The root build performs configuration checks before generating output and needs valid build-time authentication configuration. A public-source checkout with placeholders may intentionally fail that guard. Read [deployment tooling](docs/LOCAL_DEPLOYMENT.md) before building a deployment target; the root deploy script targets the separate event homepage.
 
 ## Review
+
+Contributions to the project's original source follow MPL-2.0. Preserve upstream copyright and license notices, add the appropriate SPDX comment to new first-party source, and update the [dependency inventory](docs/THIRD_PARTY_DEPENDENCIES.md) when dependencies change. Include only contributions you have the right to license. See [LICENSING.md](LICENSING.md) for coverage and release obligations.
 
 Use a focused branch and describe the resulting behavior, relevant checks and unresolved limits. For API changes, update [API_CONTRACT.md](API_CONTRACT.md), the owning route and every client. Keep authorization and ticket signing decisions on the server.
 

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { publishOutboxTask } from "./task-outbox";
 import type { BundledTaskMessage } from "../queue/consumer";
 export type { BundledTaskMessage } from "../queue/consumer";

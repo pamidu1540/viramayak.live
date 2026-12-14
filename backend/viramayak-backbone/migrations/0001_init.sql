@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MPL-2.0
 -- Viramayak Unified Ticketing Schema Migration
 -- Table: ticket_categories
 CREATE TABLE IF NOT EXISTS ticket_categories (

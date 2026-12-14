@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /**
  * Full-Stack Vulnerability & Security Scanner
  * Audits dependency CVEs, scans for hardcoded secrets, and verifies HTTP security headers.

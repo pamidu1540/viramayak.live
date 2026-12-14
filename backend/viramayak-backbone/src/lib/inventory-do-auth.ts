@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 const encoder = new TextEncoder();
 const SIGNATURE_HEADER = "X-Vir-In-Internal-Signature";
 const TIMESTAMP_HEADER = "X-Vir-In-Internal-Timestamp";

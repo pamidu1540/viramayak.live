@@ -8,6 +8,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-Application_logic-3178C6?style=flat-square)
 ![Cloudflare](https://img.shields.io/badge/Cloudflare-Edge_infrastructure-F38020?style=flat-square)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Android_admission-7F52FF?style=flat-square)
+[![License: MPL-2.0](https://img.shields.io/badge/License-MPL--2.0-596A73?style=flat-square)](LICENSE)
 
 [Event website](https://viramayak.live) · [System overview](docs/PROJECT_OVERVIEW.md) · [Architecture](docs/architecture/README.md) · [Documentation](docs/README.md)
 
@@ -252,6 +253,7 @@ From the root project:
 
 ```sh
 npm run check
+npm run check:licenses
 npm run lint
 npm test
 npm run test:maintenance
@@ -357,7 +359,9 @@ Automation contributions from [Google Labs Jules](https://github.com/apps/google
 
 ## License and third-party materials
 
-A project-wide license is **pending selection**; no project-wide `LICENSE` file is currently included. [MPL-2.0 is under review](docs/LICENSE_REVIEW.md), with the dependency compatibility findings and scope documented there. Third-party components retain their own terms and attribution requirements. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for bundled fonts, the Gradle Wrapper, dependencies, and generated-media policy.
+The project's original source is licensed under the **[Mozilla Public License 2.0](LICENSE)**. Distributed changes to covered source files remain under MPL-2.0; separately licensed components retain their own terms.
+
+See [LICENSING.md](LICENSING.md) for coverage and distribution responsibilities, [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for upstream attribution, the [dependency inventory](docs/THIRD_PARTY_DEPENDENCIES.md) for package terms, and the [compatibility review](docs/LICENSE_REVIEW.md) for MPL integration details. Fonts, the Gradle Wrapper, SDKs and native libraries are not relicensed by this project license.
 
 ---
 

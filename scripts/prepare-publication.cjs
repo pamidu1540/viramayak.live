@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /** Build a local publication commit without exposing the preserved project history. */
 const fs = require('node:fs');
 const os = require('node:os');

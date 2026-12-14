@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /**
  * VIRAMAYAK 2026 - Expired Orders Sweeper
  * Closes overdue PENDING_UPLOAD orders and elapsed REJECTED_GRACE windows.

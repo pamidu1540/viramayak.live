@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 <#
 .SYNOPSIS
     Unified Full-Stack Quality, Security, and Optimization Suite for VIRAMAYAK 2026.

@@ -15,5 +15,6 @@
   "devDependencies": {
     "astro": "7.4.5",
     "typescript": "6.0.3"
-  }
+  },
+  "license": "MPL-2.0"
 }

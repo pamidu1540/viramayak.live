@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Sri Lanka time. The final instant is exclusive.
 export const OFFER_START = Date.parse("2026-11-15T12:00:00+05:30");
 export const OFFER_END = Date.parse("2026-11-16T12:00:00+05:30");

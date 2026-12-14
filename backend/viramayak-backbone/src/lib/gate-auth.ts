@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { constantTimeStringEqual } from "./crypto";
 import { buildEdgeContext, reportErrorToHoneybadger } from "./honeybadger";
 

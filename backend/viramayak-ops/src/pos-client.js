@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 const API_BASE = window.location.origin;
 
 function userMessage(value, fallback) {

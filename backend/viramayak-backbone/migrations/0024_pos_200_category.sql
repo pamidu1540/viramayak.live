@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: MPL-2.0
 -- Add a separate box-office allocation without altering existing category stock.
 -- Re-running this insert must never replenish tickets already sold or held.
 INSERT INTO ticket_categories

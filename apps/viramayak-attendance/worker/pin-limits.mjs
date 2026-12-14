@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 const WINDOW_SECONDS = 15 * 60;
 const SOURCE_LIMIT = 5;
 const GLOBAL_LIMIT = 100;

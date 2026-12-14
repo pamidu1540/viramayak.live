@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /** Use a new filename when artwork changes to refresh social crawler caches. */
 export const facebookPreviewImage = {
   path: "/assets/social/viramayak-square-v2.png",

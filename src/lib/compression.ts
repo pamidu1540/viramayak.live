@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /**
  * Client-Side Canvas Image Compressor for VIRAMAYAK 2026
  * Keeps uploaded payment receipts below 1.5 MB (1,572,864 bytes).

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { verifyClerkJwt } from "./crypto";
 
 /** Verify Cloudflare Access's signed assertion, scoped to the routed staff app. */

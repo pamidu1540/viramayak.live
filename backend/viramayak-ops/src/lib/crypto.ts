@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /**
  * Cryptographic Anti-Tamper & Signing Utilities
  * Implements HMAC-SHA256 digital signatures and secondary database verification keys.

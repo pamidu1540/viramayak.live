@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 package com.example.ui
 
 internal fun gateDisplayName(gate: String): String =

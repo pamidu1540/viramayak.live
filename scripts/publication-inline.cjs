@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /** Substitute embedded image artwork without changing its consuming API or format. */
 const { replacementFor } = require('./publication-media.cjs');
 const { createHash } = require('node:crypto');

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /**
  * Comprehensive Automated Test Suite for VIRAMAYAK 2026 Ticket Pass Engine
  *

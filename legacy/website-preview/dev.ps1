@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 <#
 .SYNOPSIS
     Automated Local Development Script for VIRAMAYAK Standalone Website

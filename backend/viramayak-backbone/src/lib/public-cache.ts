@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /** Only anonymous display data belongs here. Booking writes always use live inventory. */
 export const PUBLIC_CACHE_POLICY = {
   categories: { path: "/api/tickets/categories", edgeSeconds: 60, browserSeconds: 60 },

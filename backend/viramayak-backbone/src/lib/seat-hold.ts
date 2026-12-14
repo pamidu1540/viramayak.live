@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 import { generateCsprngId } from "./crypto";
 
 const encoder = new TextEncoder();

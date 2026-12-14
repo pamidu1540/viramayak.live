@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 <#
 .SYNOPSIS
     Disposable Local Database Reset Tool for VIRAMAYAK 2026 local D1 database.

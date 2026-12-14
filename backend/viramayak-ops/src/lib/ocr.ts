@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /**
  * Gemini Multimodal Vision OCR Engine
  * Extracts Sri Lankan bank receipt details using the Gemini multimodal API.

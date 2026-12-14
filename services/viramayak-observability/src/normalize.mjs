@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 const SERVICE_BY_SCRIPT = Object.freeze({
   "viramayak-backbone": "viramayak-backbone",
   "viramayak-ops": "viramayak-ops",

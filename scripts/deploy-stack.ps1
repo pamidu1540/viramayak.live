@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 [CmdletBinding()]
 param(
     [ValidateSet('homepage', 'backbone', 'ops')][string]$Target = 'homepage',

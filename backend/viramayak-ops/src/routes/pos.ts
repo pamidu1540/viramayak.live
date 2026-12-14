@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 /**
  * VIRAMAYAK 2026 - Physical Box Office POS Station Service
  * Issues category/count passes using server prices and one guarded D1 batch.
