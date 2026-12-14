@@ -1,0 +1,22 @@
+name: Validate storefront
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '26.13.1'
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run lint
+      - run: npm test
+      - run: npx astro build
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+# Run validation manually; publishing is a separate operation.

@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f5f5ef" />
+    <title>Ticket summary</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDEyMDAgODAwIj48cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI4MDAiIGZpbGw9IiMxNDI0MmYiIGZpbGwtb3BhY2l0eT0iMSIvPjxjaXJjbGUgY3g9IjkwMCIgY3k9IjI0MCIgcj0iMTgwIiBmaWxsPSIjMzc2MzZlIi8+PHBhdGggZD0iTTAgNjQwTDM4MCAzMDBMNzYwIDY0MEwxMjAwIDQ0MFY4MDBIMFoiIGZpbGw9IiMyNDQzNGYiLz48cmVjdCB4PSI4MCIgeT0iNjUwIiB3aWR0aD0iNDMwIiBoZWlnaHQ9IjUiIGZpbGw9IiM5MmI0YmEiLz48dGV4dCB4PSI4MCIgeT0iNzEwIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMiIgZmlsbD0iI2Q3ZTRlOCI+REVNT05TVFJBVElPTiBNRURJQTwvdGV4dD48L3N2Zz4="
+    />
+    <link rel="stylesheet" href="/styles.css?v=inventory-summary-1" />
+    <script src="/app.js?v=inventory-summary-1" defer></script>
+  </head>
+  <body>
+    <svg class="icon-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="icon-ticket" viewBox="0 0 24 24"><path d="M4 5h16v5a2 2 0 0 0 0 4v5H4v-5a2 2 0 0 0 0-4V5Z"/><path d="M15 5v3m0 3v2m0 3v3"/></symbol><symbol id="icon-wallet" viewBox="0 0 24 24"><path d="M20 8V5H6a3 3 0 0 0 0 6h14v8H6a3 3 0 0 1-3-3V8"/><path d="M20 11h-5v5h5M17 13.5h.01"/></symbol><symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h1m3 0h1m3 0h1m-9 3h1m3 0h1"/></symbol><symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="icon-pie" viewBox="0 0 24 24"><path d="M12 3v9h9A9 9 0 0 0 12 3Z"/><path d="M8 4a9 9 0 1 0 12 12"/></symbol><symbol id="icon-bars" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5m5 5V5m5 11V8"/></symbol><symbol id="icon-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v1"/></symbol><symbol id="icon-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol><symbol id="icon-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h3"/></symbol><symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a17 17 0 0 1 0 18 17 17 0 0 1 0-18Z"/></symbol><symbol id="icon-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12"/><path d="M12 8H8a2.5 2.5 0 1 1 2.5-2.5L12 8Zm0 0h4a2.5 2.5 0 1 0-2.5-2.5L12 8Z"/></symbol></defs></svg>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="/" aria-label="Ticket summary home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M6 17v-5m6 5V6m6 11V9"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+          <span>Ticket summary</span>
+        </a>
+        <div class="header-actions">
+          <span id="sample-badge" class="sample-badge" hidden
+            ><span aria-hidden="true"></span>Preview · Sample data</span
+          >
+          <button id="logout-button" type="button" class="refresh-button" hidden>Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <section id="pin-gate" class="pin-gate" aria-labelledby="pin-title">
+      <div class="pin-card">
+        <p class="eyebrow">TICKET SUMMARY</p>
+        <h1 id="pin-title">Sales, at a glance<span class="title-dot">.</span></h1>
+        <p id="gate-status" class="subtitle" role="status">Opening your summary…</p>
+        <div id="gate-loading" class="gate-loading" aria-hidden="true"><span class="gate-spinner"></span></div>
+        <form id="pin-form" hidden>
+          <label for="portal-pin">Access PIN</label>
+          <input
+            id="portal-pin"
+            name="pin"
+            type="password"
+            inputmode="numeric"
+            pattern="[0-9]{8}"
+            minlength="8"
+            maxlength="8"
+            autocomplete="off"
+            required
+            aria-describedby="pin-error"
+          />
+          <p id="pin-error" class="pin-error" role="alert" hidden></p>
+          <button id="unlock-button" type="submit" class="refresh-button pin-submit">
+            Open summary
+          </button>
+        </form>
+        <button id="gate-retry" class="refresh-button" type="button" hidden>Try again</button>
+        <noscript><p class="subtitle">Enable JavaScript to open the summary.</p></noscript>
+      </div>
+    </section>
+
+    <main id="sales-page" hidden>
+      <section class="page-heading" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">AT A GLANCE</p>
+          <h1 id="page-title">Sales overview<span class="title-dot">.</span></h1>
+        </div>
+        <div class="toolbar">
+          <label class="period-field" for="period-select"
+            ><span><svg class="ui-icon " aria-hidden="true" focusable="false"><use href="#icon-calendar"></use></svg>Period</span>
+            <select id="period-select">
+              <option value="overall">Overall</option>
+              <option value="today">Today</option>
+              <option value="yesterday">Yesterday</option>
+              <option value="week">Last 7 days</option>
+              <option value="month">Last 30 days</option>
+              <option value="date">Choose a date</option>
+              <option value="custom">Custom range</option>
+            </select>
+          </label>
+          <label id="exact-date-field" class="period-field calendar-field" for="exact-date"><span><svg class="ui-icon " aria-hidden="true" focusable="false"><use href="#icon-calendar"></use></svg>Date</span><input id="exact-date" type="date" aria-label="Choose an exact date" /></label>
+          <button
+            type="button"
+            id="refresh-button"
+            class="refresh-button"
+            aria-label="Reload sales summary"
+          >
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="M15.4 7a6 6 0 1 0 .5 4M15.5 3.5V7h-3.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Refresh</span>
+          </button>
+        </div>
+      </section>
+
+      <form id="custom-range" class="custom-range" hidden>
+        <label for="range-start">From <input id="range-start" type="date" required /></label>
+        <label for="range-end">To <input id="range-end" type="date" required /></label>
+        <button type="submit" class="refresh-button">Apply range</button>
+        <p id="range-help">Choose your dates.</p>
+        <p id="range-error" class="range-error" role="alert" hidden></p>
+      </form>
+      <div id="status-message" class="status-message" role="status" aria-live="polite" hidden></div>
+
+      <section class="metrics" aria-label="Sales totals" aria-busy="true" id="metrics">
+        <article class="metric-card metric-primary">
+          <p class="metric-label"><span class="metric-icon"><svg class="ui-icon " aria-hidden="true" focusable="false"><use href="#icon-wallet"></use></svg></span>Confirmed sales</p>
+          <p class="metric-value">
+            <span class="currency">LKR</span><span id="sales-value">—</span>
+          </p>
+          <p class="metric-note" id="sales-note">Approved online and counter sales</p>
+        </article>
+        <article class="metric-card">
+          <p class="metric-label"><span class="metric-icon"><svg class="ui-icon " aria-hidden="true" focusable="false"><use href="#icon-ticket"></use></svg></span>Tickets issued</p>
+          <p class="metric-value" id="paid-value">—</p>
+          <p class="metric-note">Across all ticket categories</p>
+        </article>
+        <article class="metric-card">
+          <p class="metric-label"><span class="metric-icon"><svg class="ui-icon " aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg></span>Tickets available</p>
+          <p class="metric-value" id="remaining-value">—</p>
+          <p class="metric-note" id="remaining-note">Across all categories</p>
+        </article>
+        <article class="metric-card">
+          <p class="metric-label">
+            <span class="metric-icon"><svg class="ui-icon " aria-hidden="true" focusable="false"><use href="#icon-clock"></use></svg></span>Awaiting review
+          </p>
+          <p class="metric-value" id="pending-value">—</p>
+          <p class="metric-note">Current orders · excluded from sales</p>
+        </article>
+      </section>
+
+      <section class="quick-stats" aria-label="Additional sales statistics">
+        <article>
+          <p class="quick-label">Approved orders</p>
+          <p class="quick-value" id="orders-value">—</p>
+          <p class="quick-note">Paid orders in this period</p>
+        </article>
+        <article>
+          <p class="quick-label">Sales trend total</p>
+          <p class="quick-value"><span>LKR</span> <span id="trend-total">—</span></p>
+          <p class="quick-note" id="trend-total-note">Sales shown in the chart</p>
+        </article>
+        <article>
+          <p class="quick-label" id="peak-label">Best day</p>
+          <p class="quick-value"><span>LKR</span> <span id="peak-value">—</span></p>
+          <p class="quick-note" id="peak-note">Highest sales in the chart</p>
+        </article>
+        <article>
+          <p class="quick-label" id="comparison-label">Online share</p>
+          <p class="quick-value" id="comparison-value">—</p>
+          <p class="quick-note" id="comparison-note">Share of confirmed sales</p>
+        </article>
+      </section>
+      <p class="period-context" id="period-context" aria-live="polite">
+        Overall sales · availability is current
+      </p>
+
+      <section class="chart-grid" aria-label="Sales and seating charts">
+        <article class="chart-card">
+          <div class="chart-heading">
+            <h2><svg class="ui-icon " aria-hidden="true" focusable="false"><use href="#icon-pie"></use></svg>Revenue by channel</h2>
+            <span class="table-caption">Share of sales</span>
+          </div>
+          <div class="donut-layout">
+            <svg
+              id="channel-chart"
+              class="donut-chart"
+              viewBox="0 0 180 180"
+              role="img"
+              aria-label="Revenue by channel. Loading summary."
+            ></svg>
+            <ul id="channel-legend" class="chart-legend" aria-label="Revenue chart legend"></ul>
+          </div>
+          <p class="chart-footnote">Online and counter sales, counted once.</p>
+        </article>
+        <article class="chart-card inventory-card">
+          <div class="chart-heading">
+            <h2><svg class="ui-icon " aria-hidden="true" focusable="false"><use href="#icon-ticket"></use></svg>Ticket availability</h2>
+          </div>
+          <div class="donut-layout">
+            <svg id="inventory-chart" class="donut-chart" viewBox="0 0 180 180"
+              role="img" aria-label="Total ticket inventory"></svg>
+            <ul id="inventory-legend" class="chart-legend" aria-label="Total ticket counts"></ul>
+          </div>
+          <ul id="inventory-rows" class="inventory-rows" aria-label="Inventory by category"></ul>
+        </article>
+        <article class="chart-card trend-card">
+          <div class="chart-heading">
+            <h2><svg class="ui-icon " aria-hidden="true" focusable="false"><use href="#icon-bars"></use></svg><span id="trend-title">Tickets by channel</span></h2>
+            <span class="table-caption" id="trend-period">Last 30 days</span>
+          </div>
+          <div class="trend-tools"><div class="metric-switch" aria-label="Chart measure"><button type="button" id="chart-tickets" aria-pressed="true"><svg class="ui-icon " aria-hidden="true" focusable="false"><use href="#icon-ticket"></use></svg>Tickets</button><button type="button" id="chart-sales" aria-pressed="false"><svg class="ui-icon " aria-hidden="true" focusable="false"><use href="#icon-wallet"></use></svg>Sales</button></div><ul id="trend-legend" class="stack-legend" aria-label="Chart channels"></ul></div>
+          <div
+            id="trend-scroll"
+            class="trend-scroll"
+            tabindex="0"
+            aria-label="Sales chart; scroll sideways to see every bar"
+          >
+            <svg
+              id="trend-chart"
+              class="trend-chart"
+              viewBox="0 0 320 220"
+              role="group"
+              aria-label="Sales trend. Loading summary."
+            ></svg>
+          </div>
+          <div class="trend-detail" id="trend-detail" aria-live="polite">
+            <span>Select a bar to see its exact value.</span>
+          </div>
+          <p class="chart-footnote" id="trend-note">Confirmed sales · LKR</p>
+        </article>
+      </section>
+
+      <section class="breakdowns" aria-label="Sales breakdowns">
+        <article class="table-card">
+          <div class="table-heading">
+            <h2><svg class="ui-icon " aria-hidden="true" focusable="false"><use href="#icon-card"></use></svg>Sales channels</h2>
+            <span class="table-caption">All channels</span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <caption class="sr-only">
+                Ticket quantity and sales value by sales channel
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Channel</th>
+                  <th scope="col" class="number">Tickets</th>
+                  <th scope="col" class="number">Sales · LKR</th>
+                </tr>
+              </thead>
+              <tbody id="channel-rows">
+                <tr>
+                  <td colspan="3" class="empty-cell">Loading summary…</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">Total</th>
+                  <td class="number" id="channel-total-tickets">—</td>
+                  <td class="number" id="channel-total-sales">—</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </article>
+        <article class="table-card" aria-labelledby="category-sales-title">
+          <div class="table-heading">
+            <h2 id="category-sales-title"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-ticket"></use></svg>Ticket sales by category</h2>
+            <span class="table-caption" id="category-sales-period"></span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <caption class="sr-only">Paid and complimentary tickets by category for the selected period</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Category</th>
+                  <th scope="col" class="number">Sold</th>
+                  <th scope="col" class="number">Complimentary</th>
+                  <th scope="col" class="number">Share of tickets sold</th>
+                </tr>
+              </thead>
+              <tbody id="category-sales-rows">
+                <tr><td colspan="4" class="empty-cell">Loading summary…</td></tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">Total</th>
+                  <td class="number" id="category-sales-paid">—</td>
+                  <td class="number" id="category-sales-complimentary">—</td>
+                  <td class="number" id="category-sales-share">—</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="table-card verifier-card" aria-labelledby="verifier-title">
+        <div class="table-heading">
+          <h2 id="verifier-title"><svg class="ui-icon " aria-hidden="true" focusable="false"><use href="#icon-users"></use></svg>Sales by verifier</h2>
+          <span class="table-caption">Approved online sales</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <caption class="sr-only">
+              Approved online order counts, paid tickets, and sales by verifier for the selected
+              period
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Verifier</th>
+                <th scope="col" class="number">Orders</th>
+                <th scope="col" class="number">Tickets</th>
+                <th scope="col" class="number">Sales · LKR</th>
+                <th scope="col" class="number">Share</th>
+              </tr>
+            </thead>
+            <tbody id="verifier-rows">
+              <tr>
+                <td colspan="5" class="empty-cell">Loading summary…</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">Online total</th>
+                <td class="number" id="verifier-orders">—</td>
+                <td class="number" id="verifier-tickets">—</td>
+                <td class="number" id="verifier-sales">—</td>
+                <td class="number" id="verifier-share">—</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <p id="verifier-note" class="verifier-note">Share is of approved online sales.</p>
+      </section>
+      <section class="table-card verifier-card" aria-labelledby="operator-title">
+        <div class="table-heading">
+          <h2 id="operator-title"><svg class="ui-icon " aria-hidden="true" focusable="false"><use href="#icon-users"></use></svg>Sales by POS operator</h2>
+          <span class="table-caption">Cash and card sales</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <caption class="sr-only">
+              Paid order counts, tickets, and sales by POS operator for the selected period
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Operator</th>
+                <th scope="col" class="number">Orders</th>
+                <th scope="col" class="number">Tickets</th>
+                <th scope="col" class="number">Sales · LKR</th>
+                <th scope="col" class="number">Share</th>
+              </tr>
+            </thead>
+            <tbody id="operator-rows">
+              <tr>
+                <td colspan="5" class="empty-cell">Loading summary…</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">POS total</th>
+                <td class="number" id="operator-orders">—</td>
+                <td class="number" id="operator-tickets">—</td>
+                <td class="number" id="operator-sales">—</td>
+                <td class="number" id="operator-share">—</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <p id="operator-note" class="verifier-note">Share is of paid POS cash and card sales.</p>
+      </section>
+      <footer class="summary-footer">
+        <p>
+          <span class="snapshot-dot" aria-hidden="true"></span
+          ><span id="updated-at">Loading summary…</span>
+        </p>
+      </footer>
+      <p id="report-note" class="preview-note">
+
+      </p>
+      <noscript
+        ><p class="status-message">Enable JavaScript to display the sales summary.</p></noscript
+      >
+    </main>
+  </body>
+</html>

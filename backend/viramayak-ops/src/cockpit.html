@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Verification Cockpit | VIRAMAYAK 2026</title>
+  <!-- Preconnect to Honeybadger telemetry endpoints -->
+  <link rel="preconnect" href="https://api.honeybadger.io" crossorigin />
+  <link rel="dns-prefetch" href="https://js.honeybadger.io" />
+
+  <!-- Honeybadger Error Monitoring & Observability -->
+  <script src="https://js.honeybadger.io/v6.17/honeybadger.min.js" type="text/javascript"></script>
+  <script>
+// Begin generated notice filter
+// Canonical browser filter; run scripts/sync-viramayak-observability.cjs after edits.
+function filterViramayakNotice(notice) {
+  if (notice.context && (notice.context.expected === true || notice.context.cancelledByUser === true)) return false;
+  if (/^ResizeObserver loop (limit exceeded|completed with undelivered notifications)/.test(notice.message || "")) return false;
+  const origin = (notice.backtrace && notice.backtrace[0] && notice.backtrace[0].file) || "";
+  if (/^(chrome|moz|safari)-extension:\/\//.test(origin)) return false;
+  const sensitive = /authorization|cookie|password|secret|token|signature|apikey|session|credential|email|phone|attendeename|qrpayload|ocrtext/i;
+  function scrub(value, depth) {
+    if (depth > 6) return "[TRUNCATED]";
+    if (typeof value === "string") return value
+      .replace(/Bearer\s+\S+/gi, "Bearer [REDACTED]")
+      .replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, "[REDACTED_EMAIL]")
+      .replace(/https?:\/\/[^\s<>"']+/gi, function (raw) {
+        try { const url = new URL(raw); url.search = ""; url.hash = ""; url.username = ""; url.password = ""; return url.toString(); }
+        catch { return "[REDACTED_URL]"; }
+      })
+      .replace(/\b(pin|token|password|secret|signature|api[_-]?key)\s*[:=]\s*[^\s,;]+/gi, "$1=[REDACTED]")
+      .slice(0, 2000);
+    if (Array.isArray(value)) return value.slice(0, 50).map(function (item) { return scrub(item, depth + 1); });
+    if (value && typeof value === "object") {
+      const out = {};
+      Object.keys(value).slice(0, 100).forEach(function (key) {
+        const name = key.replace(/[^a-z0-9]/gi, "").toLowerCase();
+        out[key] = (["pin", "nic", "body"].includes(name) || name.startsWith("pin") || name.endsWith("pin") || sensitive.test(name))
+          ? "[REDACTED]" : scrub(value[key], depth + 1);
+      });
+      return out;
+    }
+    return value;
+  }
+  ["context", "params", "message", "url", "stack", "backtrace", "breadcrumbs", "headers", "request", "causes"].forEach(function (key) {
+    if (notice[key]) notice[key] = scrub(notice[key], 0);
+  });
+  return true;
+}
+// End generated notice filter
+if (typeof window !== "undefined" && window.Honeybadger) {
+      const hbKey = "<!--HONEYBADGER_API_KEY-->";
+      if (hbKey && !hbKey.startsWith("<!--")) {
+        window.Honeybadger.configure({
+          apiKey: hbKey,
+          environment: "<!--HONEYBADGER_ENVIRONMENT-->",
+          enableUncaught: true,
+          enableUnhandledRejection: true,
+          breadcrumbsEnabled: true,
+          revision: "<!--HONEYBADGER_REVISION-->",
+
+        });
+ window.Honeybadger.beforeNotify(filterViramayakNotice);
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="/cockpit.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body class="cockpit-light antialiased">
+
+  <div class="min-h-screen bg-[#FAF8F5] text-slate-900 font-sans pb-16 relative">
+    <!-- Top Header -->
+    <header class="border-b border-[#E8E1D7] bg-[#FFFDFB] sticky top-0 z-30 shadow-xs">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <img
+            src="https://viramayak.live/assets/viramayak-logo.png"
+            alt="VIRAMAYAK 2026"
+            class="h-9 w-auto object-contain drop-shadow-[0_2px_8px_rgba(234,179,8,0.25)]"
+          />
+          <div>
+            <h1 class="text-base font-bold text-slate-900 tracking-tight leading-none">
+              VIRAMAYAK 2026 <span class="cockpit-brand-badge font-sans text-xs font-semibold border px-2 py-0.5 rounded-full ml-1">Finance Cockpit</span>
+            </h1>
+          </div>
+        </div>
+
+        <!-- Verifier Profile & Auth Dropdown Section -->
+        <div class="relative" id="verifier-auth-section">
+          <!-- Station Active: Doughnut Avatar -->
+          <div class="flex items-center gap-3">
+            <a
+              href="https://ticket-summary-portal.paminduvidusaka.workers.dev"
+              target="_blank"
+              class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold border border-slate-200 transition-colors"
+              title="Open Ticket Sales Summary"
+            >
+              <span>📊</span>
+              <span>Sales Summary</span>
+            </a>
+            <button
+              id="verifier-avatar-btn"
+              type="button"
+              class="flex items-center gap-2.5 p-1 rounded-full hover:bg-slate-100 transition-colors cursor-pointer border border-[#E8E1D7]"
+              title="Station Account Options"
+            >
+              <!-- Doughnut Shape Avatar Ring -->
+              <div class="w-8 h-8 rounded-full border-2 border-sky-500 bg-sky-50 text-sky-800 font-bold text-xs flex items-center justify-center shadow-xs" id="avatar-glyph">
+                V
+              </div>
+              <div class="text-left hidden sm:block pr-2">
+                <div class="text-xs font-bold text-slate-800 leading-tight" id="header-verifier-name">Station Verifier</div>
+                <div class="text-[10px] text-emerald-600 font-medium flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Station Active
+                </div>
+              </div>
+              <span class="text-xs text-slate-400 hidden sm:inline">&blacktriangledown;</span>
+            </button>
+          </div>
+
+          <!-- Dropdown Popover Menu -->
+          <div
+            id="verifier-dropdown-menu"
+            class="hidden absolute right-0 mt-2 w-64 rounded-2xl bg-white border border-[#E8E1D7] shadow-xl p-4 z-40 space-y-3"
+          >
+            <div class="border-b border-[#E8E1D7] pb-3">
+              <div class="text-[10px] uppercase font-bold text-slate-400">Station Verifier</div>
+              <div class="text-xs font-bold text-slate-900 truncate mt-0.5" id="dropdown-email">Authorized Verifier</div>
+              <div class="text-[11px] text-sky-800 bg-sky-50 px-2 py-0.5 rounded-md inline-block mt-1 font-medium border border-sky-200">
+                Payment Verifier (Finance)
+              </div>
+            </div>
+
+            <div class="text-xs text-slate-600 space-y-1">
+              <div><strong>Status:</strong> <span class="text-emerald-700 font-semibold">Authorized</span></div>
+            </div>
+
+            <div class="pt-2 border-t border-[#E8E1D7] space-y-1">
+              <a
+                href="https://ticket-summary-portal.paminduvidusaka.workers.dev"
+                target="_blank"
+                class="w-full py-2 px-3 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-semibold transition-colors flex items-center gap-2 border border-slate-200"
+              >
+                <span>📊</span> Sales Summary Portal
+              </a>
+              <button
+                id="menu-sign-out-btn"
+                class="w-full py-2 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition-colors cursor-pointer text-left flex items-center gap-2 border border-rose-200"
+              >
+                <span>🔒</span> Lock Workspace
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- PIN Unlock Gate Modal (Solid Plain Background, Zero Transparency) -->
+    <div id="pin-modal" role="dialog" aria-modal="true" aria-labelledby="pin-dialog-title" class="fixed inset-0 z-[100] bg-[#0B1120] flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 border border-[#E4DCD3] shadow-2xl">
+        <div class="text-center mb-6">
+          <img
+            src="https://viramayak.live/assets/viramayak-logo.png"
+            alt="VIRAMAYAK 2026"
+            class="h-14 w-auto object-contain mx-auto mb-3 drop-shadow-[0_2px_12px_rgba(234,179,8,0.3)]"
+          />
+          <h2 id="pin-dialog-title" class="text-xl font-bold text-slate-900">Finance Authorization</h2>
+
+          <div id="pin-zt-badge" class="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs text-slate-700">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <span id="pin-zt-email" class="font-mono font-medium">Verifying...</span>
+          </div>
+        </div>
+
+        <form id="pin-form" class="space-y-4">
+          <div>
+            <label for="pin-input" class="block text-xs font-bold text-slate-700 mb-1.5 text-center">Enter 6-Digit PIN</label>
+            <input
+              type="password"
+              id="pin-input"
+              required
+              maxlength="6"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-[#E4DCD3] text-center text-xl tracking-[0.5em] font-mono text-slate-900 bg-[#FAF8F5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+              placeholder="••••••"
+            />
+          </div>
+
+          <div id="pin-error" role="alert" aria-live="assertive" class="hidden p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs text-center font-medium"></div>
+
+          <button
+            type="submit"
+            id="pin-submit-btn"
+            class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-md transition-all cursor-pointer"
+          >
+            Unlock Workspace &rarr;
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Main Dashboard Workspace -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8" id="dashboard-content">
+      <!-- Interactive General Stats Row (Click to filter list) -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <button
+          type="button"
+          id="stat-card-pending"
+          class="stat-filter-btn text-left p-4 rounded-2xl bg-white border-2 border-amber-300 shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-98"
+          data-stat-filter="UNDER_REVIEW"
+        >
+          <div class="text-[11px] font-bold text-amber-800 uppercase tracking-wider flex items-center justify-between">
+            <span>Awaiting Review</span>
+            <span class="text-xs">⏳</span>
+          </div>
+          <div class="text-2xl font-extrabold text-amber-700 mt-1" id="stat-pending">-</div>
+          <div class="text-[10px] text-slate-400 mt-1 font-medium">Click to view pending &rarr;</div>
+        </button>
+
+        <button
+          type="button"
+          id="stat-card-approved"
+          class="stat-filter-btn text-left p-4 rounded-2xl bg-white border border-[#E8E1D7] hover:border-emerald-300 shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-98"
+          data-stat-filter="APPROVED"
+        >
+          <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider flex items-center justify-between">
+            <span>Approved</span>
+            <span class="text-xs">✓</span>
+          </div>
+          <div class="text-2xl font-extrabold text-emerald-700 mt-1" id="stat-approved">-</div>
+          <div class="text-[10px] text-slate-400 mt-1 font-medium">Click to view approved &rarr;</div>
+        </button>
+
+        <button
+          type="button"
+          id="stat-card-rejected"
+          class="stat-filter-btn text-left p-4 rounded-2xl bg-white border border-[#E8E1D7] hover:border-rose-300 shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-98"
+          data-stat-filter="REJECTED"
+        >
+          <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider flex items-center justify-between">
+            <span>Rejected</span>
+            <span class="text-xs">✕</span>
+          </div>
+          <div class="text-2xl font-extrabold text-rose-700 mt-1" id="stat-rejected">-</div>
+          <div class="text-[10px] text-slate-400 mt-1 font-medium">Click to view rejected &rarr;</div>
+        </button>
+
+        <button
+          type="button"
+          id="stat-card-grace"
+          class="stat-filter-btn text-left p-4 rounded-2xl bg-white border border-[#E8E1D7] hover:border-sky-300 shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-98"
+          data-stat-filter="GRACE"
+        >
+          <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider flex items-center justify-between">
+            <span>Awaiting a new receipt</span>
+            <span class="text-xs">🔄</span>
+          </div>
+          <div class="text-2xl font-extrabold text-sky-700 mt-1" id="stat-grace">-</div>
+          <div class="text-[10px] text-slate-400 mt-1 font-medium">View orders awaiting a new receipt &rarr;</div>
+        </button>
+      </div>
+
+      <!-- Orders Queue Section -->
+      <section id="queue-section" class="mb-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900" id="queue-heading">Deposit Slip Review Queue</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="queue-last-updated" class="text-[11px] text-slate-500" role="status" aria-live="polite">Waiting for first refresh</span>
+            <button id="refresh-queue-btn" aria-busy="false" class="px-3.5 py-1.5 rounded-xl border border-[#E4DCD3] bg-white text-xs font-semibold text-slate-700 hover:bg-[#F4EFEA] transition-colors cursor-pointer flex items-center gap-1.5 shadow-xs disabled:opacity-60 disabled:cursor-wait">
+              <span aria-hidden="true">⟳</span> Refresh Queue
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Search Bar & Filter Chips -->
+        <div class="p-4 rounded-2xl bg-white border border-[#E8E1D7] shadow-xs mb-4 space-y-3">
+          <div class="relative">
+            <input
+              type="search"
+              id="search-input"
+              aria-label="Search orders by reference, attendee name, phone, or NIC"
+              autocomplete="off"
+              placeholder="Search by Reference Code (VMK...), Attendee Name, Phone, or NIC..."
+              class="w-full pl-9 pr-4 py-2 rounded-xl border border-[#E8E1D7] text-xs text-slate-800 bg-[#FAF8F5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+            />
+            <span class="absolute left-3 top-2.5 text-xs text-slate-400">🔍</span>
+          </div>
+
+          <!-- Category Filter Chips -->
+          <div class="flex items-center gap-1.5 flex-wrap text-xs" id="filter-chips">
+            <span class="text-slate-400 text-[11px] font-medium mr-1">Filter:</span>
+            <button type="button" aria-pressed="true" class="filter-chip active px-3 py-1 rounded-full bg-slate-900 text-white font-semibold cursor-pointer text-xs" data-filter="all">
+              All Orders
+            </button>
+            <button type="button" aria-pressed="false" class="filter-chip px-3 py-1 rounded-full bg-[#FAF8F5] hover:bg-slate-100 text-slate-700 font-semibold cursor-pointer text-xs border border-[#E8E1D7]" data-filter="vip">
+              ⭐ VIP Lounge (5k)
+            </button>
+            <button type="button" aria-pressed="false" class="filter-chip px-3 py-1 rounded-full bg-[#FAF8F5] hover:bg-slate-100 text-slate-700 font-semibold cursor-pointer text-xs border border-[#E8E1D7]" data-filter="premium">
+              ✨ Premium Circle (3k)
+            </button>
+            <button type="button" aria-pressed="false" class="filter-chip px-3 py-1 rounded-full bg-[#FAF8F5] hover:bg-slate-100 text-slate-700 font-semibold cursor-pointer text-xs border border-[#E8E1D7]" data-filter="general">
+              Comfort Zone (2k)
+            </button>
+            <button type="button" aria-pressed="false" class="filter-chip px-3 py-1 rounded-full bg-[#FAF8F5] hover:bg-slate-100 text-slate-700 font-semibold cursor-pointer text-xs border border-[#E8E1D7]" data-filter="standard">
+              Main Floor (1k)
+            </button>
+            <button type="button" aria-pressed="false" class="filter-chip px-3 py-1 rounded-full bg-[#FAF8F5] hover:bg-slate-100 text-slate-700 font-semibold cursor-pointer text-xs border border-[#E8E1D7]" data-filter="grace">
+              ⏳ Awaiting a New Receipt
+            </button>
+            <button type="button" aria-pressed="false" class="filter-chip px-3 py-1 rounded-full bg-[#FAF8F5] hover:bg-rose-50 text-rose-800 font-semibold cursor-pointer text-xs border border-rose-200" data-filter="revoked">
+              🚫 Revoked
+            </button>
+          </div>
+        </div>
+
+        <!-- Queue Cards List -->
+        <div id="orders-list" class="space-y-3" aria-busy="false">
+          <div class="p-8 text-center text-slate-400 bg-white rounded-2xl border border-[#E8E1D7]">
+            Loading pending verification queue...
+          </div>
+        </div>
+
+        <!-- Pagination Controls -->
+        <div id="pagination-bar" class="hidden mt-4 p-4 rounded-2xl bg-white border border-[#E8E1D7] flex items-center justify-between flex-wrap gap-3">
+          <div class="text-xs text-slate-500 font-medium" id="pagination-summary">
+            Showing 1–5 of 10 orders
+          </div>
+          <div class="flex items-center gap-1.5" id="pagination-buttons">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Verifier Activity Feed (Shift Log) -->
+      <section class="mt-8">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+              <span>📋</span> Station Activity Feed
+            </h3>
+            <button
+              type="button"
+              id="activity-sort-toggle"
+              class="text-[10px] font-semibold text-sky-700 hover:text-sky-900 bg-white hover:bg-sky-50 px-2 py-0.5 rounded-lg border border-sky-200 transition-colors cursor-pointer"
+            >
+              Sort: Newest First
+            </button>
+          </div>
+          <span class="text-[11px] text-slate-400 font-mono" id="activity-count">0 operations</span>
+        </div>
+        <div class="bg-white rounded-2xl border border-[#E8E1D7] p-4 shadow-xs" id="activity-feed">
+          <div class="text-xs text-slate-400 text-center py-3">
+            No verification actions performed yet during this session.
+          </div>
+        </div>
+        <div id="activity-pagination" class="hidden mt-2 flex items-center justify-between px-2 text-xs text-slate-500">
+          <span id="activity-page-info">Showing 1-10 of 0</span>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="activity-prev-btn"
+              disabled
+              class="px-2.5 py-1 rounded-lg border border-[#E8E1D7] bg-white text-slate-700 hover:bg-[#FAF8F5] disabled:opacity-40 disabled:cursor-not-allowed font-medium text-xs transition-colors"
+            >
+              Previous
+            </button>
+            <span id="activity-page-num" class="font-mono text-xs text-slate-700 font-semibold">1 / 1</span>
+            <button
+              type="button"
+              id="activity-next-btn"
+              disabled
+              class="px-2.5 py-1 rounded-lg border border-[#E8E1D7] bg-white text-slate-700 hover:bg-[#FAF8F5] disabled:opacity-40 disabled:cursor-not-allowed font-medium text-xs transition-colors"
+            >
+              Next
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Split-Screen Inspection Workspace (Modal Overlay) -->
+      <section id="inspection-workspace" role="dialog" aria-modal="true" aria-labelledby="insp-ref" tabindex="-1" class="hidden fixed inset-0 z-40 bg-[#FAF8F5] flex flex-col">
+        <!-- Inspection Top Bar -->
+        <div class="px-6 py-3 border-b border-[#E8E1D7] bg-white flex items-center justify-between shadow-xs">
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-900 border border-sky-200 font-mono font-bold text-xs" id="insp-ref">
+              VMKXXXX
+            </span>
+            <span class="text-sm font-bold text-slate-900" id="insp-attendee">
+              Attendee Name
+            </span>
+            <span class="text-xs text-slate-500 hidden sm:inline" id="insp-tier">
+              Main Floor &times; 1
+            </span>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <!-- 15-min Lock Countdown Timer -->
+            <div class="flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-900 text-xs px-3 py-1 rounded-lg">
+              <span>⏱ Review time:</span>
+              <span class="font-mono font-bold" id="lock-countdown">15:00</span>
+            </div>
+
+            <button id="close-inspection-btn" class="px-3 py-1 text-xs font-semibold text-slate-600 hover:text-slate-900 border border-[#E4DCD3] rounded-lg bg-white hover:bg-slate-50 transition-colors cursor-pointer">
+              &times; Finish Review &amp; Close
+            </button>
+          </div>
+        </div>
+
+        <!-- Split-Screen Body -->
+        <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
+          <!-- Left Pane: Image Inspection Viewport (cols 7) -->
+          <div class="lg:col-span-7 border-b lg:border-b-0 lg:border-r border-[#E8E1D7] flex flex-col bg-[#F3EFEA] overflow-hidden">
+            <!-- Image Selector & Toolbar -->
+            <div class="px-4 py-2.5 bg-white border-b border-[#E8E1D7] flex items-center justify-between flex-wrap gap-2">
+              <div class="flex items-center gap-1.5">
+                <button id="tab-slip" class="px-3 py-1 rounded-lg text-xs font-bold bg-sky-800 text-white cursor-pointer">
+                  Bank Deposit Slip
+                </button>
+                <button id="tab-prev-slip" class="hidden px-3 py-1 rounded-lg text-xs font-bold text-amber-900 bg-amber-100 hover:bg-amber-200 border border-amber-300 cursor-pointer flex items-center gap-1">
+                  <span>🕒</span> Previous Slip
+                </button>
+              </div>
+
+              <!-- Canvas Controls -->
+              <div class="flex items-center gap-1 text-xs">
+                <button id="btn-zoom-in" title="Zoom In" class="p-1.5 rounded-md hover:bg-slate-100 border border-[#E8E1D7] cursor-pointer">➕</button>
+                <button id="btn-zoom-out" title="Zoom Out" class="p-1.5 rounded-md hover:bg-slate-100 border border-[#E8E1D7] cursor-pointer">➖</button>
+                <button id="btn-zoom-reset" title="Reset Zoom" class="px-2 py-1 rounded-md hover:bg-slate-100 border border-[#E8E1D7] cursor-pointer font-mono">100%</button>
+                <button id="btn-rotate" title="Rotate 90 deg" class="p-1.5 rounded-md hover:bg-slate-100 border border-[#E8E1D7] cursor-pointer">⟳ Rotate</button>
+                <a id="btn-download" href="#" target="_blank" download class="px-2.5 py-1 rounded-md bg-slate-900 text-white font-medium hover:bg-slate-800 cursor-pointer flex items-center gap-1">
+                  ⬇ Download
+                </a>
+              </div>
+            </div>
+
+            <!-- Canvas Viewport -->
+            <div class="flex-1 min-h-[350px] lg:min-h-0 relative overflow-hidden flex items-center justify-center p-4 cursor-grab active:cursor-grabbing select-none touch-none" id="viewport-container" style="touch-action: none;">
+              <img
+                id="viewport-image"
+                src=""
+                alt="Document Verification"
+                class="max-h-full max-w-full object-contain transition-transform duration-75 origin-center shadow-lg rounded-sm"
+                draggable="false"
+              />
+              <div id="image-loading-spinner" class="absolute inset-0 bg-[#F3EFEA]/80 flex items-center justify-center text-xs text-slate-600 font-medium">
+                Loading receipt...
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Pane: OCR Extraction & Verification Actions (cols 5) -->
+          <div class="lg:col-span-5 flex flex-col bg-white overflow-y-auto p-6 space-y-6">
+            <!-- Order Particulars Card -->
+            <div class="rounded-2xl border border-[#E8E1D7] bg-[#FAF8F5] p-4">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Order Particulars</div>
+              <div class="grid grid-cols-2 gap-3 text-xs">
+                <div>
+                  <span class="text-slate-500">Order Ref No:</span>
+                  <div class="font-mono font-extrabold text-sky-900 text-sm" id="detail-ref-no">VMKXXXX</div>
+                </div>
+                <div>
+                  <span class="text-slate-500">Expected Total:</span>
+                  <div class="text-base font-extrabold text-emerald-700" id="detail-amount">-</div>
+                </div>
+                <div>
+                  <span class="text-slate-500">Attendee:</span>
+                  <div class="font-bold text-slate-900" id="detail-name">-</div>
+                </div>
+                <div>
+                  <span class="text-slate-500">Phone:</span>
+                  <div class="font-bold text-slate-900" id="detail-phone">-</div>
+                </div>
+                <div>
+                  <span class="text-slate-500">NIC:</span>
+                  <div class="font-bold text-slate-900" id="detail-nic">-</div>
+                </div>
+                <div id="particular-student-row" class="hidden">
+                  <span class="text-slate-500">Student ID:</span>
+                  <div class="font-bold text-sky-900" id="detail-student-id">-</div>
+                </div>
+                <div class="col-span-2">
+                  <span class="text-slate-500">Tier Breakdown:</span>
+                  <div class="font-bold text-sky-800" id="detail-tier-qty">-</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Re-verification Notice Banner (Shown for Attempt >= 2) -->
+            <div id="reverify-notice-banner" class="hidden p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-950 text-xs space-y-1">
+              <div class="font-bold flex items-center gap-1.5 text-amber-900">
+                <span>🔄</span> Second Verification Attempt (Re-uploaded Proof)
+              </div>
+              <p id="reverify-previous-reason" class="text-[11px] text-amber-800"></p>
+            </div>
+
+            <!-- Dedicated Slip Reference Verification Input Card -->
+            <div class="rounded-2xl border-2 border-sky-200 bg-[#F0F7FF] p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-sky-900">Slip Reference Verification</span>
+                <span id="ref-match-badge" class="text-[10px] px-2 py-0.5 rounded-full font-bold bg-slate-200 text-slate-700">
+                  Pending Check
+                </span>
+              </div>
+              <div class="text-xs text-slate-600">
+                Expected Narration Ref: <strong class="font-mono text-sky-950" id="verify-expected-ref">VMKXXXXX</strong>
+              </div>
+              <div class="flex items-center gap-2 pt-1">
+                <input
+                  type="text"
+                  id="slip-ref-input"
+                  maxlength="10"
+                  placeholder="Enter slip ref..."
+                  class="flex-1 px-3 py-2 rounded-xl border border-sky-300 font-mono uppercase font-bold text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                />
+                <button
+                  type="button"
+                  id="btn-use-ocr-ref"
+                  class="px-2.5 py-2 rounded-xl bg-white hover:bg-sky-100 text-sky-800 border border-sky-300 text-xs font-semibold cursor-pointer transition-colors flex items-center gap-1"
+                >
+                  <span>📋</span> Use detected reference
+                </button>
+              </div>
+            </div>
+
+            <!-- User-Friendly OCR Extraction Cards (No Raw JSON) -->
+            <div class="rounded-2xl border border-[#E8E1D7] bg-white p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-sky-600"></span>
+                  <span class="text-xs font-bold text-slate-900 uppercase tracking-wider">Deposit Slip Details</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    id="btn-rerun-ocr"
+                    class="text-[11px] font-semibold text-sky-700 hover:text-sky-900 bg-white hover:bg-sky-50 px-2 py-0.5 rounded-lg border border-sky-200 transition-colors cursor-pointer"
+                  >
+                    Read receipt again
+                  </button>
+                  <span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-50 text-sky-800 font-semibold border border-sky-200" id="ocr-confidence-badge">
+                    Extracted
+                  </span>
+                </div>
+              </div>
+
+              <!-- Visual Slip OCR Details Grid -->
+              <div id="ocr-slip-card" class="p-3 bg-[#FAF8F5] rounded-xl border border-[#E8E1D7] space-y-2 text-xs">
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <span class="text-slate-400 text-[10px] uppercase font-bold block">Detected Bank</span>
+                    <span class="font-bold text-slate-900" id="ocr-bank-name">Commercial Bank</span>
+                  </div>
+                  <div>
+                    <span class="text-slate-400 text-[10px] uppercase font-bold block">Detected Amount</span>
+                    <span class="font-bold text-slate-900" id="ocr-amount">LKR 0</span>
+                    <span id="ocr-amount-match" class="text-[10px] font-bold block text-emerald-600">✓ Matches</span>
+                  </div>
+                  <div>
+                    <span class="text-slate-400 text-[10px] uppercase font-bold block">Detected Reference</span>
+                    <span class="font-mono font-bold text-sky-800" id="ocr-reference">VMKXXXX</span>
+                    <span id="ocr-ref-source" class="text-[9px] text-slate-500 block hidden"></span>
+                  </div>
+                  <div>
+                    <span class="text-slate-400 text-[10px] uppercase font-bold block">Bank tracking number</span>
+                    <span class="font-mono font-bold text-slate-700" id="ocr-trace-no">-</span>
+                  </div>
+                  <div class="col-span-2">
+                    <span class="text-slate-400 text-[10px] uppercase font-bold block">Transaction Date</span>
+                    <span class="text-slate-700" id="ocr-date">2026-09-09</span>
+                  </div>
+                </div>
+
+                <div id="ocr-image-summary" class="hidden p-2 rounded-lg bg-sky-50 border border-sky-200 text-sky-900 text-[11px]"></div>
+                <div id="ocr-warning-box" class="hidden p-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-[11px] font-medium"></div>
+              </div>
+
+            </div>
+
+            <!-- Reviewer Notes Input -->
+            <div>
+              <label for="verifier-notes" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Verifier Internal Notes (Optional)</label>
+              <input
+                type="text"
+                id="verifier-notes"
+                autocomplete="off"
+                placeholder="e.g. Matched against bank statement ref #9981"
+                class="w-full px-3.5 py-2 rounded-xl border border-[#E8E1D7] text-xs text-slate-800 bg-[#FAF8F5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+              />
+            </div>
+
+            <!-- Action Controls -->
+            <div class="pt-4 border-t border-[#E8E1D7] space-y-3">
+              <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <button id="preview-email-btn" class="text-xs text-slate-600 hover:text-slate-900 underline font-medium cursor-pointer">
+                  ✉️ Preview Attendee Email
+                </button>
+                <button id="preview-tickets-btn" class="text-xs text-slate-600 hover:text-slate-900 underline font-medium cursor-pointer">
+                  🎟️ Preview Ticket PDF
+                </button>
+              </div>
+
+              <div id="readonly-inspection-banner" class="hidden p-3 rounded-xl bg-slate-100 border border-slate-300 text-slate-700 text-xs text-center font-bold">
+                <span>🔒</span> Viewing receipt — <span id="readonly-status-text" class="font-mono text-sky-900 font-extrabold"></span><span id="readonly-reason-text" class="block mt-1 text-[11px] text-rose-700 font-semibold hidden"></span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3" id="inspection-actions-grid">
+                <button
+                  id="btn-approve"
+                  class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                >
+                  <span>✓</span> Approve &amp; Issue Passes
+                </button>
+                <button
+                  id="btn-reject"
+                  class="py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-md transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                >
+                  <span>✕</span> Reject Receipt...
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- In-App Approval Confirmation Modal (Zero Browser Confirms) -->
+      <div id="approval-modal" role="dialog" aria-modal="true" aria-labelledby="approval-dialog-title" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 border border-[#E8E1D7] shadow-2xl space-y-4">
+          <div class="text-center">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mx-auto mb-2 text-xl font-bold border border-emerald-200">
+              ✓
+            </div>
+            <h3 id="approval-dialog-title" class="text-lg font-bold text-slate-900">Confirm and issue tickets</h3>
+            <p class="text-xs text-slate-500 mt-1">Please review the payment details before confirming.</p>
+          </div>
+
+          <div class="p-4 bg-[#FAF8F5] rounded-2xl border border-[#E8E1D7] text-xs space-y-1.5">
+            <div class="flex justify-between">
+              <span class="text-slate-500">Order Reference:</span>
+              <span class="font-mono font-bold text-slate-900" id="modal-appr-ref">VMKXXXX</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Attendee:</span>
+              <span class="font-bold text-slate-900" id="modal-appr-name">-</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Pass Breakdown:</span>
+              <span class="font-bold text-sky-800" id="modal-appr-tier">-</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Amount Received:</span>
+              <span class="font-extrabold text-emerald-700" id="modal-appr-amount">-</span>
+            </div>
+          </div>
+
+          <div class="text-[11px] text-slate-600 bg-sky-50 p-3 rounded-xl border border-sky-200">
+            <strong>Action summary:</strong> Confirming this payment will approve the order, issue the attendee's tickets, and send an email confirmation.
+          </div>
+
+          <div class="flex items-center justify-end gap-3 pt-2">
+            <button id="cancel-approval-btn" class="px-4 py-2.5 rounded-xl border border-[#E8E1D7] text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer">
+              Cancel
+            </button>
+            <button id="confirm-approval-btn" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md cursor-pointer">
+              Confirm &amp; Issue Passes
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rejection Authority Modal -->
+      <div id="reject-modal" role="dialog" aria-modal="true" aria-labelledby="reject-dialog-title" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 border border-[#E8E1D7] shadow-2xl space-y-4">
+          <div class="flex items-center justify-between border-b border-[#E8E1D7] pb-3">
+            <h3 id="reject-dialog-title" class="text-base font-bold text-rose-700 flex items-center gap-2">
+              <span>⚠️</span> Reject Payment Submission
+            </h3>
+            <button id="close-reject-modal-btn" class="text-slate-400 hover:text-slate-700 text-lg cursor-pointer">&times;</button>
+          </div>
+
+          <div class="p-3 bg-[#FAF8F5] rounded-xl border border-[#E8E1D7] text-xs flex justify-between">
+            <div><span class="text-slate-500">Order:</span> <span class="font-mono font-bold text-slate-900" id="modal-rej-ref">VMKXXXX</span></div>
+            <div><span class="text-slate-500">Attendee:</span> <span class="font-bold text-slate-900" id="modal-rej-name">-</span></div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-600">Select Rejection Authority:</div>
+
+            <label class="flex items-start gap-3 p-3 rounded-2xl border border-[#E8E1D7] bg-[#FAF8F5] cursor-pointer hover:border-amber-400 transition-colors">
+              <input type="radio" name="rejection-type" value="GRACE_PERIOD" checked class="mt-0.5 text-amber-600" />
+              <div>
+                <div class="text-xs font-bold text-slate-900">Allow 2 Hours to Upload a New Receipt (Recommended)</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">Keeps seats reserved for 2 hours. Dispatches email instructing attendee to re-upload clear proof before forfeit.</div>
+              </div>
+            </label>
+
+            <label class="flex items-start gap-3 p-3 rounded-2xl border border-[#E8E1D7] bg-[#FAF8F5] cursor-pointer hover:border-rose-400 transition-colors">
+              <input type="radio" name="rejection-type" value="INSTANT_RELEASE" class="mt-0.5 text-rose-600" />
+              <div>
+                <div class="text-xs font-bold text-rose-800">Instant Cancellation &amp; Seat Release</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">Immediately marks order REJECTED, returns tickets to available pool, and notifies attendee.</div>
+              </div>
+            </label>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Pre-canned Reason</label>
+            <select id="rejection-reason-preset" class="w-full px-3 py-2 rounded-xl border border-[#E8E1D7] text-xs text-slate-800 bg-[#FAF8F5]">
+              <option value="Deposit slip is blurry, cropped, or unreadable.">Deposit slip is blurry, cropped, or unreadable.</option>
+              <option value="Transfer amount does not match the order total due.">Transfer amount does not match the order total due.</option>
+              <option value="Transaction reference could not be located on bank statement.">Transaction reference could not be located on bank statement.</option>
+              <option value="Duplicate receipt detected: slip was already submitted on another order.">Duplicate receipt detected: slip was already submitted on another order.</option>
+              <option value="CUSTOM">Other (Specify below)...</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Detailed Explanation to Attendee</label>
+            <textarea
+              id="rejection-custom-reason"
+              rows="3"
+              class="w-full px-3 py-2 rounded-xl border border-[#E8E1D7] text-xs text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-rose-500"
+              placeholder="Explain clearly what the attendee needs to correct..."
+            ></textarea>
+          </div>
+
+          <div class="flex items-center justify-end gap-3 pt-2">
+            <button id="cancel-reject-btn" class="px-4 py-2 rounded-xl border border-[#E8E1D7] text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer">
+              Cancel
+            </button>
+            <button id="confirm-reject-btn" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-md cursor-pointer">
+              Confirm Rejection &amp; Dispatch Email
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- In-App Alert Dialog Modal (For Timeouts & Warnings) -->
+      <div id="alert-modal" role="alertdialog" aria-modal="true" aria-labelledby="alert-title" aria-describedby="alert-message" class="hidden fixed inset-0 z-[60] bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 border border-[#E8E1D7] shadow-2xl text-center space-y-4">
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center mx-auto text-xl font-bold border border-amber-200" id="alert-icon">
+            ⚠️
+          </div>
+          <h4 class="text-base font-bold text-slate-900" id="alert-title">Notice</h4>
+          <p class="text-xs text-slate-600 leading-relaxed" id="alert-message">Alert description.</p>
+          <button id="close-alert-btn" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-all cursor-pointer">
+            Dismiss
+          </button>
+        </div>
+      </div>
+
+      <!-- In-App Floating Toast Notification Container -->
+      <div id="toast-container" class="fixed bottom-6 right-6 z-[70] flex flex-col gap-2.5 pointer-events-none"></div>
+
+      <!-- Email Preview Modal -->
+      <div id="email-preview-modal" role="dialog" aria-modal="true" aria-labelledby="email-preview-title" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 border border-[#E8E1D7] shadow-2xl max-h-[90vh] flex flex-col">
+          <div class="flex items-center justify-between border-b border-[#E8E1D7] pb-3 mb-4">
+            <h3 id="email-preview-title" class="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <span>✉️</span> Attendee Email Preview
+            </h3>
+            <button id="close-email-preview-btn" class="text-slate-400 hover:text-slate-700 text-lg cursor-pointer">&times;</button>
+          </div>
+
+          <div class="flex-1 overflow-y-auto p-4 bg-[#FAF8F5] rounded-2xl border border-[#E8E1D7]" id="email-preview-container">
+            <p id="email-preview-subject" class="hidden mb-3 text-xs text-slate-600"></p>
+            <p id="email-preview-status" role="status" class="text-sm text-slate-600">Choose an order to preview its confirmation email.</p>
+            <iframe id="email-preview-frame" title="Attendee email preview" sandbox="" referrerpolicy="no-referrer" class="hidden w-full min-h-[680px] rounded-xl bg-white"></iframe>
+          </div>
+          <p class="mt-3 text-[11px] text-slate-500">Preview only. No email is sent from this window.</p>
+        </div>
+      </div>
+
+      <!-- Ticket PDF Preview Modal -->
+      <div id="ticket-preview-modal" role="dialog" aria-modal="true" aria-labelledby="ticket-preview-title" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-5xl w-full p-6 border border-[#E8E1D7] shadow-2xl max-h-[90vh] flex flex-col">
+          <div class="flex items-center justify-between border-b border-[#E8E1D7] pb-3 mb-4">
+            <h3 id="ticket-preview-title" class="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <span>🎟️</span> Ticket PDF Preview
+            </h3>
+            <button id="close-ticket-preview-btn" aria-label="Close ticket PDF preview" class="text-slate-400 hover:text-slate-700 text-lg cursor-pointer">&times;</button>
+          </div>
+          <p id="ticket-preview-status" role="status" class="mb-3 text-sm text-slate-600">Preparing the ticket PDF preview…</p>
+          <iframe id="ticket-preview-frame" title="Ticket PDF preview" referrerpolicy="no-referrer" class="hidden flex-1 w-full min-h-[70vh] rounded-xl border border-slate-200 bg-white"></iframe>
+          <p id="ticket-preview-note" class="hidden mt-3 text-[11px] text-amber-800">Sample preview only. The QR codes are invalid for entry. Issued orders display their actual passes.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+<script src="/cockpit.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,837 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { paymentAccount } from "../lib/public-details";
+import WhatsAppSupport from "../components/WhatsAppSupport.astro";
+import { Show, UserButton } from "@clerk/astro/components";
+
+const siteUrl = import.meta.env.PUBLIC_SITE_URL || "https://viramayak.live";
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAAFKVZ-0s3tDP56Q9";
+
+// Pre-defined fallback categories for static hydration / SSR-free build
+const initialCategories = [
+  {
+    id: "cat_std",
+    name: "Main Floor",
+    price: 1000,
+    available_seats: 388,
+    description: "Auditorium seating across Wings A and B with full live concert access.",
+    highlights: ["Wings A & B seating", "Full live musical lineup", "Standard auditorium entry"],
+    sectionNote: "Wings A & B",
+    badgeText: "Main Floor",
+  },
+  {
+    id: "cat_gen",
+    name: "Comfort Zone",
+    price: 2000,
+    available_seats: 260,
+    description: "Tiered auditorium seating in Wing D with elevated stage sightlines.",
+    highlights: ["Wing D elevated seating", "Clear stage sightlines", "Express entrance queue"],
+    sectionNote: "Wing D (Elevated)",
+    badgeText: "Comfort Zone",
+  },
+  {
+    id: "cat_prem",
+    name: "Premium Circle",
+    price: 3000,
+    available_seats: 30,
+    description:
+      "Central auditorium seating with balanced concert acoustics and prime viewing angle.",
+    highlights: ["Center auditorium seating", "Balanced acoustic immersion", "Prime frontal view"],
+    sectionNote: "Center Prime",
+    badgeText: "Premium Circle",
+  },
+  {
+    id: "cat_vip",
+    name: "VIP Lounge",
+    price: 5000,
+    available_seats: 10,
+    description:
+      "Front-row VIP Center lounge seating with priority fast-track entrance and complimentary drink.",
+    highlights: [
+      "VIP Center front rows",
+      "Priority fast-track entry",
+      "Complimentary welcome drink",
+    ],
+    sectionNote: "VIP Center Lounge",
+    badgeText: "VIP Lounge",
+  },
+];
+---
+
+<Layout
+  title="Book Tickets | VIRAMAYAK 2026"
+  description="Book official VIRAMAYAK 2026 concert tickets for 20 November at USJ Engineering. Choose your ticket category and count, then complete your booking online."
+  bodyClass="bg-[#050408] text-white font-sans relative overflow-x-hidden min-h-screen flex flex-col justify-between"
+  showAmbientGlow={true}
+>
+  <!-- Fixed Background: Midnight Gold Ambient Atmosphere -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none" aria-hidden="true">
+    <div class="absolute inset-0 bg-[#050408]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,_rgba(203,145,10,0.14)_0%,_transparent_60%)]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_100%_40%,_rgba(147,51,234,0.06)_0%,_transparent_40%)]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_0%_70%,_rgba(2,132,199,0.06)_0%,_transparent_40%)]"></div>
+  </div>
+
+  <div class="relative z-10 min-h-screen text-white font-sans selection:bg-amber-500/30 selection:text-amber-200 flex flex-col justify-between">
+    <!-- Floating Creamy Toast Stack (Z-50) -->
+    <div
+      id="toast-stack"
+      class="fixed top-20 sm:top-24 right-4 sm:right-6 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none"
+      role="status"
+      aria-live="polite"
+    ></div>
+
+    <div>
+      <!-- Top Navigation Bar: Strictly Horizontal & Vertically Centered Across Viewport -->
+      <header class="sticky top-0 z-40 bg-[#07050b]/95 backdrop-blur-md border-b border-[#e8c56a]/20 shadow-xl w-full">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+          <a href="/tickets" class="flex items-center gap-3.5 group">
+            <img
+              src="/assets/wiramayak-logo2.png"
+              alt="VIRAMAYAK 2026"
+              class="h-auto w-24 sm:w-32 object-contain transition-transform group-hover:scale-105 drop-shadow-[0_2px_8px_rgba(232,197,106,0.25)]"
+              loading="eager"
+            />
+            <div class="flex flex-col">
+              <span class="ticket-brand-title font-bold tracking-wider text-base sm:text-lg text-white leading-tight">
+                VIRAMAYAK 2026
+              </span>
+              <span class="text-[10px] tracking-widest uppercase text-amber-300 font-bold font-mono">
+                Official 2026 Passes
+              </span>
+            </div>
+          </a>
+
+          <div class="flex items-center gap-2.5 sm:gap-4 shrink-0">
+            <a
+              href="/my-tickets"
+              class="text-xs font-semibold text-slate-300 hover:text-white transition-colors px-2.5 sm:px-3 py-1.5 rounded-lg hover:bg-white/10 whitespace-nowrap shrink-0"
+            >
+              My Tickets
+            </a>
+            <a
+              href={siteUrl}
+              class="hidden sm:inline-block text-xs font-semibold text-slate-400 hover:text-slate-200 transition-colors px-3 py-1.5 rounded-lg hover:bg-white/5 whitespace-nowrap shrink-0"
+            >
+              Main Site
+            </a>
+
+            <!-- User Auth Indicator / Profile Avatar -->
+            <Show when="signed-in">
+              <div class="flex items-center gap-2 pl-2 border-l border-white/10 shrink-0">
+                <UserButton
+                  appearance={{
+                    elements: {
+                      userButtonAvatarBox:
+                        "w-8 h-8 rounded-full ring-2 ring-amber-400/40 hover:ring-amber-400 transition-all",
+                    },
+                  }}
+                />
+              </div>
+            </Show>
+            <Show when="signed-out">
+              <a
+                href="/sign-in?redirect_url=/tickets"
+                class="text-xs font-semibold text-amber-300 hover:text-amber-200 px-2.5 sm:px-3 py-1.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 transition-all whitespace-nowrap shrink-0"
+              >
+                Sign In
+              </a>
+            </Show>
+          </div>
+        </div>
+      </header>
+
+      <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <!-- Hero Introduction (Cleaned: Removed 'Sign in is required when completing checkout.') -->
+        <div
+          id="hero-section"
+          class="text-center max-w-3xl mx-auto mb-10 transition-all duration-300"
+        >
+          <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white mb-4 font-serif leading-tight">
+            Select Your Auditorium Pass
+          </h1>
+          <p class="text-sm font-semibold text-[#e8c56a] mb-4">Friday, 20 November 2026</p>
+          <div class="inline-flex items-center justify-center max-w-2xl mx-auto px-6 py-2.5 rounded-2xl bg-[#0f0c16]/90 border border-[#e8c56a]/30 shadow-md">
+            <p class="text-xs sm:text-sm text-white/85 font-medium leading-relaxed">
+              Choose your ticket category and the number of passes you need.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pass Tiers Selection Grid -->
+        <section id="categories-section" class="mb-12 transition-all duration-300">
+          <div
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6"
+            id="tiers-grid"
+          >
+            {initialCategories.map((tier) => {
+              const isVip = tier.id === "cat_vip";
+              const isPremium = tier.id === "cat_prem";
+              const isGeneral = tier.id === "cat_gen";
+              const isSoldOut = tier.available_seats <= 0;
+
+              return (
+                <div
+                  class={`relative p-6 sm:p-7 rounded-3xl border transition-all duration-300 flex flex-col justify-between min-h-[420px] tier-card cursor-pointer group dark-glass-card ${
+                    isSoldOut
+                      ? "opacity-50 cursor-not-allowed border-white/10"
+                      : "hover:border-[#e8c56a]/60 hover:shadow-2xl hover:-translate-y-1"
+                  }`}
+                  data-tier-id={tier.id}
+                  data-tier-price={tier.price}
+                  data-tier-name={tier.name}
+                  data-is-student={tier.id === "cat_std" ? "true" : "false"}
+                  data-available={tier.available_seats}
+                  role="group"
+                  aria-label={tier.name}
+                >
+                  <div class="space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                      <span data-tier-default-badge
+                        class={`${isSoldOut ? "hidden " : ""}text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full ${
+                          isSoldOut
+                            ? "bg-white/10 text-white/50"
+                            : isVip
+                              ? "bg-[#e8c56a]/20 text-[#e8c56a] border border-[#e8c56a]/40 font-extrabold"
+                              : isPremium
+                                ? "bg-purple-500/20 text-purple-300 border border-purple-500/40 font-extrabold"
+                                : isGeneral
+                                  ? "bg-sky-500/20 text-sky-300 border border-sky-500/40 font-extrabold"
+                                  : "bg-amber-400/20 text-amber-300 border border-amber-400/40 font-extrabold"
+                        }`}
+                      >
+                        {tier.id === "cat_std" ? "Student Only" : "Auditorium Pass"}
+                      </span>
+                      <span data-tier-sold-out-badge role="status" aria-live="polite" class={`${isSoldOut ? "" : "hidden "}text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-red-100 text-red-800 border border-red-300`}>
+                        SOLD OUT
+                      </span>
+                      <span class="tier-active-pill hidden text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-[#e8c56a] text-black font-mono shadow-xs">
+                        Selected
+                      </span>
+                    </div>
+
+                    <div>
+                      <h3 class="text-xl font-bold text-white mb-1.5 font-serif">{tier.name}</h3>
+                      <p class="text-xs text-white/65 leading-relaxed min-h-[38px]">
+                        {tier.description}
+                      </p>
+                      <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#e8c56a] bg-[#e8c56a]/10 border border-[#e8c56a]/25 px-2.5 py-0.5 rounded-lg mt-2">
+                        <span>{tier.sectionNote}</span>
+                      </div>
+                    </div>
+
+                    <!-- Pass Features / Perks Highlights -->
+                    <div class="pt-3 border-t border-white/10">
+                      <ul class="space-y-2 text-xs text-white/70">
+                        {tier.highlights?.map((highlight) => (
+                          <li class="flex items-center gap-2">
+                            <span class="text-[#e8c56a] font-bold text-sm leading-none">✓</span>
+                            <span>{highlight}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div class="pt-5 border-t border-white/10 space-y-3.5 mt-4">
+                    <div class="flex items-baseline justify-between">
+                      <span class="text-xs text-white/50 font-medium">Price per Pass</span>
+                      <div class="text-right">
+                        <span data-tier-offer hidden class="rounded-full bg-amber-300 px-2 py-1 text-xs font-bold text-slate-950"></span>
+                        <s data-tier-original class="hidden text-sm text-white/70"></s>
+                        <div data-tier-current class="text-2xl font-black text-white font-serif">
+                          LKR {tier.price.toLocaleString()}
+                        </div>
+                      </div>
+                    </div>
+                    <!-- Availability text removed per user instructions -->
+                    <p class="hidden" data-tier-availability></p>
+
+                    <label for={`ticket-quantity-${tier.id}`} class="block text-xs font-semibold">Number of passes</label>
+                    <div class="flex items-center gap-2">
+                      <button type="button" data-quantity-decrease aria-label={`Decrease ${tier.name} count`} class="px-4 py-2 rounded-xl bg-white/10 text-xl disabled:opacity-30">−</button>
+                      <input id={`ticket-quantity-${tier.id}`} data-ticket-quantity aria-label={`${tier.name} ticket count`} type="number" min="0" max="10" step="1" value="0" class="min-w-0 w-full px-2 py-2 rounded-xl bg-white text-slate-900 text-center text-lg font-bold" />
+                      <button type="button" data-quantity-increase aria-label={`Increase ${tier.name} count`} class="px-4 py-2 rounded-xl bg-white/10 text-xl disabled:opacity-30">+</button>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <figure class="mt-8 rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-6">
+            <figcaption class="mb-4">
+              <h2 class="text-lg font-bold text-[#e8c56a]">Venue layout</h2>
+              <p class="mt-1 text-sm text-white/70">View the auditorium arrangement below.</p>
+            </figcaption>
+            <img src="/assets/venue-layout-prices-v1.png" alt="Venue ticket prices: Main Floor in Wings A and B LKR 1,000; Comfort Zone in both Wing D sections LKR 2,000; purple centre Premium Circle LKR 3,000; gold centre VIP Lounge LKR 5,000." width="1087" height="1447" loading="lazy" class="mx-auto h-auto w-full max-w-3xl rounded-xl" />
+          </figure>
+        </section>
+
+        <div class="mb-8 flex items-center justify-between gap-4">
+          <p id="quantity-cart-summary" class="text-sm text-white/80" aria-live="polite">Choose your ticket counts · Maximum 10 passes per booking.</p>
+          <button id="clear-ticket-cart" type="button" disabled class="text-sm font-bold shrink-0 px-4 py-2 rounded-lg border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">Clear cart</button>
+        </div>
+
+        <!-- Floating / Sticky Cart Summary Bar (Reveals when passes > 0) -->
+        <div
+          id="cart-floating-bar"
+          class="hidden sticky bottom-6 z-30 max-w-xl mx-auto p-4 sm:p-5 rounded-2xl dark-glass-card border-2 border-[#e8c56a] shadow-2xl flex items-center justify-between gap-4 transition-all"
+        >
+          <div class="flex items-center gap-3">
+            <div>
+              <div class="text-xs text-white/60 font-medium">
+                <span id="cart-passes-count" class="font-bold text-white" aria-live="polite">
+                  0 Passes
+                </span>{" "}
+                Selected
+              </div>
+              <div class="text-2xl font-black text-[#e8c56a] font-serif" id="cart-grand-total">
+                LKR 0
+              </div>
+            </div>
+          </div>
+          <button
+            type="button"
+            id="btn-goto-checkout"
+            class="px-8 py-3.5 rounded-2xl bg-[#e8c56a] hover:bg-[#f5d77f] active:scale-95 text-black text-sm font-extrabold shadow-md transition-all cursor-pointer flex items-center gap-2"
+          >
+            Review &amp; Checkout &rarr;
+          </button>
+        </div>
+
+        <!-- Deferred Checkout Section (Expands Below when Cart has Items) -->
+        <section
+          id="checkout-section"
+          class="hidden max-w-3xl mx-auto dark-glass-card rounded-3xl border border-[#e8c56a]/30 p-6 sm:p-8 shadow-2xl transition-all duration-300 text-white"
+        >
+          <div class="flex items-center justify-between pb-4 border-b border-white/10 mb-6 flex-wrap gap-2">
+            <button
+              type="button"
+              id="btn-cancel-checkout"
+              class="px-4 py-2 rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 text-white text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-xs active:scale-95"
+            >
+              &larr; Back to Passes
+            </button>
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-[#e8c56a] bg-[#e8c56a]/15 px-3 py-1 rounded-full border border-[#e8c56a]/30 font-bold">
+                Review &amp; Checkout
+              </span>
+            </div>
+          </div>
+
+          <form id="checkout-form" class="space-y-8">
+            <!-- 1. Order Summary Table -->
+            <div>
+              <div class="flex items-center justify-between pb-3 border-b border-white/10 mb-4">
+                <h2 class="text-base font-bold text-white flex items-center gap-2 font-serif">
+                  Order Summary
+                </h2>
+                <span class="text-xs font-mono text-[#e8c56a] bg-[#e8c56a]/10 px-2.5 py-1 rounded-full border border-[#e8c56a]/30">
+                  Step 1 of 3
+                </span>
+              </div>
+              <div id="cart-summary-items" class="space-y-2 mb-4 text-xs">
+                <!-- Populated via JS -->
+              </div>
+              <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between">
+                <span class="text-xs font-bold text-white/70 uppercase tracking-wider">
+                  Grand Total Due:
+                </span>
+                <span
+                  class="text-xl font-extrabold text-[#e8c56a] font-serif"
+                  id="summary-grand-total"
+                >
+                  LKR 0
+                </span>
+              </div>
+            </div>
+
+            <!-- 2. Attendee Contact Information -->
+            <div>
+              <div class="flex items-center justify-between pb-3 border-b border-white/10 mb-4">
+                <h2 class="text-base font-bold text-white flex items-center gap-2 font-serif">
+                  Attendee Information
+                </h2>
+                <span class="text-xs font-mono text-[#e8c56a] bg-[#e8c56a]/10 px-2.5 py-1 rounded-full border border-[#e8c56a]/30">
+                  Step 2 of 3
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="sm:col-span-2">
+                  <label for="attendee-name" class="block text-xs font-bold text-white/80 mb-1">
+                    Full Name <span class="text-rose-400">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="attendee-name"
+                    required
+                    placeholder="e.g. Kasun Perera"
+                    class="w-full px-4 py-2.5 rounded-xl border border-white/20 text-sm text-white bg-[#0e0a16] focus:bg-[#151020] focus:outline-none focus:ring-2 focus:ring-[#e8c56a] placeholder:text-white/30"
+                  />
+                </div>
+
+                <div>
+                  <label for="attendee-phone" class="block text-xs font-bold text-white/80 mb-1">
+                    Phone Number (WhatsApp) <span class="text-rose-400">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="attendee-phone"
+                    required
+                    placeholder="+94 77 123 4567"
+                    class="w-full px-4 py-2.5 rounded-xl border border-white/20 text-sm text-white bg-[#0e0a16] focus:bg-[#151020] focus:outline-none focus:ring-2 focus:ring-[#e8c56a] placeholder:text-white/30"
+                  />
+                </div>
+
+                <div>
+                  <label for="attendee-email" class="block text-xs font-bold text-white/80 mb-1">
+                    Email Address <span class="text-rose-400">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="attendee-email"
+                    required
+                    placeholder="e.g. kasun@example.com"
+                    class="w-full px-4 py-2.5 rounded-xl border border-white/20 text-sm text-white bg-[#0e0a16] focus:bg-[#151020] focus:outline-none focus:ring-2 focus:ring-[#e8c56a] placeholder:text-white/30"
+                  />
+                </div>
+
+                <div>
+                  <label for="attendee-nic" class="block text-xs font-bold text-white/80 mb-1">
+                    NIC / Passport Number <span class="text-rose-400">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="attendee-nic"
+                    required
+                    placeholder="e.g. 200012345678"
+                    class="w-full px-4 py-2.5 rounded-xl border border-white/20 text-sm text-white bg-[#0e0a16] focus:bg-[#151020] focus:outline-none focus:ring-2 focus:ring-[#e8c56a] placeholder:text-white/30"
+                  />
+                </div>
+
+                <div id="student-id-wrapper" class="hidden">
+                  <label for="student-id" class="block text-xs font-bold text-white/80 mb-1">
+                    Student Index Number <span class="text-rose-400">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="student-id"
+                    name="studentRegNo"
+                    maxlength="64"
+                    placeholder="e.g. YY/ENG/NNN"
+                    class="w-full px-4 py-2.5 rounded-xl border border-white/20 text-sm text-white bg-[#0e0a16] focus:bg-[#151020] focus:outline-none focus:ring-2 focus:ring-[#e8c56a] placeholder:text-white/30"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Bank Transfer Instructions & Slip Upload -->
+            <div>
+              <div class="flex items-center justify-between pb-3 border-b border-white/10 mb-4">
+                <h2 class="text-base font-bold text-white flex items-center gap-2 font-serif">
+                  Bank Transfer &amp; Slip Upload
+                </h2>
+                <span class="text-xs font-mono text-[#e8c56a] bg-[#e8c56a]/10 px-2.5 py-1 rounded-full border border-[#e8c56a]/30">
+                  Step 3 of 3
+                </span>
+              </div>
+
+              <!-- Time-Sensitive Reservation Declaration Notice -->
+              <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-start gap-3 text-amber-200 text-xs mb-5">
+                <svg
+                  class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+                <div class="space-y-0.5">
+                  <span class="font-bold block text-[#e8c56a]">
+                    Checkout time remaining: <span id="checkout-countdown" role="timer" aria-label="Checkout time remaining" class="font-mono tabular-nums">15:00</span>
+                  </span>
+                  <span id="checkout-window-message" class="text-white/80 leading-relaxed block">
+                    Complete your transfer and submit your receipt within 15 minutes. Your booking is for your selected ticket category and quantity. Keep your receipt if you have already paid.
+                  </span>
+                </div>
+              </div>
+
+              <!-- Bank Account Details Card -->
+              <div class="p-5 rounded-2xl bg-white/5 border border-white/10 mb-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-[#e8c56a] uppercase tracking-wider">
+                    Bank Details
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  <div class="p-3 bg-[#0d0a14] rounded-xl border border-white/10">
+                    <span class="text-white/40 block text-[10px] uppercase font-bold">Bank Name</span>
+                    <span class="font-bold text-white">{paymentAccount.bank || "Contact support for bank details"}</span>
+                  </div>
+                  <div class="p-3 bg-[#0d0a14] rounded-xl border border-white/10">
+                    <span class="text-white/40 block text-[10px] uppercase font-bold">
+                      Account Name
+                    </span>
+                    <span class="font-bold text-white">{paymentAccount.name || "Contact support for account details"}</span>
+                  </div>
+                  <div class="p-3 bg-[#0d0a14] rounded-xl border border-white/10 flex items-center justify-between">
+                    <div>
+                      <span class="text-white/40 block text-[10px] uppercase font-bold">
+                        Account Number
+                      </span>
+                      <span class="font-mono font-bold text-white text-sm" id="bank-acc-no">
+                        {paymentAccount.number || "Unavailable"}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      id="copy-acc-btn"
+                      disabled={!paymentAccount.number}
+                      class="text-[11px] font-bold text-[#e8c56a] hover:text-[#f5d77f] bg-white/5 px-2.5 py-1 rounded-md border border-white/15 cursor-pointer"
+                    >
+                      Copy
+                    </button>
+                  </div>
+                  <div class="p-3 bg-amber-500/10 rounded-xl border border-amber-500/30 flex items-center justify-between">
+                    <div>
+                      <span class="text-amber-300 block text-[10px] uppercase font-extrabold">
+                        Mandatory Reference Code
+                      </span>
+                      <span
+                        class="font-mono font-extrabold text-amber-300 text-base"
+                        id="ref-code-display"
+                      >
+                        VMK9842A
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      id="copy-ref-btn"
+                      class="text-[11px] font-bold text-amber-300 hover:text-amber-200 bg-white/10 px-2.5 py-1 rounded-md border border-amber-400/40 cursor-pointer"
+                    >
+                      Copy
+                    </button>
+                  </div>
+                </div>
+
+                <p class="text-[11px] text-white/70 mt-2 leading-relaxed">
+                  <strong>Important:</strong> Please write your 8-character booking code (
+                  <span id="ref-code-inline" class="font-mono font-bold text-[#e8c56a]">
+                    VMK9842A
+                  </span>
+                  ) in the transfer description or note when making the payment.
+                </p>
+              </div>
+
+              <!-- Bank Deposit Slip Drop Zone -->
+              <div>
+                <label for="slip-input" class="block text-xs font-bold text-white/80 mb-1">
+                  Upload Payment Receipt or Transfer Screenshot <span class="text-rose-400">*</span>
+                </label>
+                <div
+                  id="slip-drop-zone"
+                  class="border-2 border-dashed border-white/20 hover:border-[#e8c56a] rounded-2xl p-6 text-center bg-white/5 transition-colors cursor-pointer"
+                >
+                  <input
+                    type="file"
+                    id="slip-input"
+                    accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+                    class="hidden"
+                  />
+                  <div id="slip-prompt">
+                    <svg
+                      class="w-9 h-9 text-white/40 mx-auto mb-2"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                      />
+                    </svg>
+                    <span class="text-xs text-white/90 font-bold block mb-1">
+                      Click or drag your payment receipt here
+                    </span>
+                    <span class="text-[11px] text-white/50 block">
+                      Accepted image files: JPG, PNG, or WEBP
+                    </span>
+                    <button
+                      id="slip-pick-btn"
+                      type="button"
+                      class="mt-3 px-4 py-2 rounded-lg border border-[#e8c56a]/40 text-[#e8c56a] text-xs font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8c56a]"
+                    >
+                      Choose receipt photo
+                    </button>
+                  </div>
+                  <div
+                    id="slip-preview"
+                    class="hidden flex items-center justify-between gap-3 text-left"
+                  >
+                    <div class="flex items-center gap-3">
+                      <img
+                        id="slip-thumb"
+                        alt="Preview of your uploaded payment receipt"
+                        class="w-14 h-14 rounded-lg object-cover border border-white/20"
+                      />
+                      <div>
+                        <div class="text-xs font-bold text-white" id="slip-filename">
+                          deposit_receipt.jpg
+                        </div>
+                        <div class="text-[11px] text-emerald-400 font-medium">
+                          Ready for submission
+                        </div>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      id="slip-change-btn"
+                      class="text-xs text-[#e8c56a] hover:underline font-bold"
+                    >
+                      Change photo
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div id="booking-turnstile" data-sitekey={turnstileSiteKey} class="min-w-0"></div>
+              <p
+                id="booking-verification-status"
+                role="status"
+                aria-live="polite"
+                class="hidden text-xs text-white/60"
+              ></p>
+            </div>
+
+            <!-- Total Calculation & Submit CTA -->
+            <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div>
+                <div class="text-xs text-white/50 font-medium">Total Amount Due</div>
+                <div
+                  class="text-2xl font-extrabold text-[#e8c56a] font-serif"
+                  id="footer-total-display"
+                >
+                  LKR 0
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 w-full sm:w-auto">
+                <button
+                  type="button"
+                  id="btn-cancel-checkout-bottom"
+                  class="px-5 py-3 rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 text-white text-xs font-bold transition-all cursor-pointer shadow-xs active:scale-95"
+                >
+                  &larr; Change Selection
+                </button>
+
+                <button
+                  type="submit"
+                  id="btn-submit-booking"
+                  class="flex-1 sm:flex-none px-8 py-3.5 rounded-xl bg-[#e8c56a] hover:bg-[#f5d77f] text-black font-bold text-sm transition-all shadow-md cursor-pointer flex items-center justify-center gap-2 active:scale-95"
+                >
+                  Confirm Reservation &amp; Submit Slip &rarr;
+                </button>
+              </div>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <WhatsAppSupport />
+
+    <!-- Order Processing Loading & Confirmation Modal with Iterating Circle Spinner -->
+    <div
+      id="submit-loading-modal"
+      class="hidden fixed inset-0 z-50 bg-[#0f0c16] flex items-center justify-center p-4 transition-all"
+    >
+      <div class="dark-glass-card rounded-3xl max-w-xs w-full p-7 text-center shadow-2xl border border-[#e8c56a]/40 space-y-4">
+        <!-- Prominent Iterating Circle Spinner -->
+        <div id="submit-spinner-icon" class="relative w-16 h-16 mx-auto my-2">
+          <!-- Background track -->
+          <div class="absolute inset-0 rounded-full border-4 border-white/10"></div>
+          <!-- Rotating iterating arc -->
+          <div class="absolute inset-0 rounded-full border-4 border-transparent border-t-[#e8c56a] border-r-[#e8c56a] animate-spin-circle"></div>
+          <!-- Center pulse glow -->
+          <div class="absolute inset-2 rounded-full bg-[#e8c56a]/10 animate-pulse"></div>
+        </div>
+
+        <div
+          id="submit-check-icon"
+          class="hidden w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/50 flex items-center justify-center text-3xl mx-auto font-bold my-2"
+        >
+          ✓
+        </div>
+        <div
+          id="submit-error-icon"
+          class="hidden w-16 h-16 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/50 flex items-center justify-center text-3xl mx-auto font-bold my-2"
+        >
+          ✕
+        </div>
+
+        <div id="submit-loading-title" class="text-base font-bold text-white font-cinzel">
+          Confirming Reservation...
+        </div>
+        <p id="submit-error-desc" class="hidden text-xs text-rose-300 leading-relaxed"></p>
+        <a
+          id="submit-resume-checkout"
+          href="/my-tickets"
+          class="hidden block mt-3 text-xs font-bold text-[#e8c56a] underline"
+        >
+          Continue a saved receipt upload in My Tickets
+        </a>
+        <button
+          id="submit-dismiss-error-btn"
+          type="button"
+          class="hidden mt-3 w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors cursor-pointer border border-white/20"
+        >
+          Dismiss &amp; Retry
+        </button>
+      </div>
+    </div>
+
+    <!-- FOOTER: 100% full-width stretched, compact sleek height, official university credits -->
+    <footer class="site-footer-full">
+      <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
+        <div>
+          <h3 class="font-cinzel text-[#e8c56a] font-bold text-sm tracking-widest">VIRAMAYAK'26</h3>
+          <p class="text-[11px] text-zinc-400 mt-0.5 font-sans">
+            Organized by the Faculty of Engineering, University of Sri Jayewardenepura.
+          </p>
+        </div>
+        <div class="flex flex-col md:flex-row items-center gap-2 md:gap-4 text-[11px] text-zinc-500 font-sans">
+          <span>&copy; 2026 VIRAMAYAK. ALL RIGHTS RESERVED.</span>
+          <span class="hidden md:inline text-zinc-600">&bull;</span>
+          <span class="text-[#e8c56a]/80 tracking-wider">
+            MUSIC &middot; ARTISTRY &middot; PURPOSE
+          </span>
+        </div>
+      </div>
+    </footer>
+  </div>
+</Layout>
+
+<script>
+  import "../scripts/tickets";
+</script>
+
+<style is:global>
+  @import url("https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&display=swap");
+
+  .ticket-brand-title {
+    font-family: "Cinzel Decorative", serif;
+  }
+
+  .tier-card:focus-visible {
+    outline: 3px solid #0f766e;
+    outline-offset: 4px;
+  }
+
+  @keyframes floatMusicNote {
+    0% {
+      transform: translateY(0) translateX(0) rotate(0deg) scale(0.85);
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.9;
+    }
+    50% {
+      transform: translateY(-52vh) translateX(35px) rotate(18deg) scale(1.1);
+      opacity: 0.95;
+    }
+    90% {
+      opacity: 0.9;
+    }
+    100% {
+      transform: translateY(-108vh) translateX(-25px) rotate(-25deg) scale(0.9);
+      opacity: 0;
+    }
+  }
+
+  .floating-note {
+    position: absolute;
+    bottom: -50px;
+    font-family: serif;
+    user-select: none;
+    pointer-events: none;
+    animation: floatMusicNote linear infinite;
+  }
+
+  @keyframes pulseSectionGlow {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(217, 119, 6, 0);
+    }
+    50% {
+      box-shadow: 0 0 0 8px rgba(217, 119, 6, 0.45);
+    }
+  }
+
+  .target-section-pulse {
+    animation: pulseSectionGlow 1.6s ease-in-out;
+  }
+
+  @keyframes pulseComfortGlow {
+    0%,
+    100% {
+      box-shadow:
+        0 0 0 4px rgba(5, 150, 105, 0.35),
+        0 0 22px rgba(5, 150, 105, 0.25);
+    }
+    50% {
+      box-shadow:
+        0 0 0 6px rgba(5, 150, 105, 0.75),
+        0 0 32px rgba(5, 150, 105, 0.45);
+    }
+  }
+
+  .persistent-section-focus {
+    outline: 3px solid #059669 !important;
+    border-radius: 1rem !important;
+    background-color: rgba(236, 253, 245, 0.6) !important;
+    animation: pulseComfortGlow 2.4s infinite ease-in-out !important;
+  }
+
+  @keyframes toast-slide-in {
+    from {
+      opacity: 0;
+      transform: translateX(100%) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+  }
+
+  @keyframes toast-progress {
+    from {
+      width: 100%;
+    }
+    to {
+      width: 0%;
+    }
+  }
+
+  .toast-enter {
+    animation: toast-slide-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .toast-progress-bar {
+    animation: toast-progress linear forwards;
+  }
+
+  .toast-paused .toast-progress-bar {
+    animation-play-state: paused;
+  }
+</style>

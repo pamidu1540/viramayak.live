@@ -1,0 +1,41 @@
+{
+  "name": "viramayak-ops",
+  "packageManager": "pnpm@12.17.0",
+  "version": "1.0.0",
+  "description": "Dedicated Operations & Staff Cloudflare Worker for VIRAMAYAK 2026",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "pwsh -File ../../scripts/deploy-stack.ps1 -Target ops -Action deploy",
+    "deploy:status": "pwsh -File ../../scripts/deploy-stack.ps1 -Target ops -Action status",
+    "check": "tsc --noEmit",
+    "lint": "eslint src/",
+    "lint:fix": "eslint src/ --fix",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\"",
+    "test": "node scripts/test-checkin-delivery.cjs && node scripts/test-task-outbox.cjs && node scripts/test-ticket-pass-engine.cjs && node scripts/test-pos-engine.cjs && node scripts/test-pos-category-issuance.cjs && node scripts/test-grace-period-seat-retention.cjs && node scripts/test-background-tasks.cjs && node scripts/test-email-preview.cjs && node scripts/test-staff-boundaries.cjs && node scripts/test-service-observability.cjs && node scripts/test-telegram-approval.cjs && node scripts/test-pos-ui.cjs && node scripts/test-pos-activity.cjs && node scripts/test-cockpit-reads.cjs",
+    "sync:cockpit": "tailwindcss -i src/cockpit-tailwind.css -o dist/cockpit.css --minify && node scripts/sync-cockpit.cjs",
+    "sync:pos": "node scripts/build-pos-astro.cjs && tailwindcss -i src/pos-tailwind.css -o dist/pos.css --minify && node scripts/sync-pos.cjs",
+    "sync:ui": "node scripts/build-ui.cjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.4",
+    "@typescript-eslint/eslint-plugin": "^8.72.1",
+    "@typescript-eslint/parser": "^8.72.1",
+    "astro": "7.4.5",
+    "eslint": "^10.14.0",
+    "eslint-plugin-security": "4.2.1",
+    "tailwindcss": "^4.3.4",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.157.0"
+  },
+  "dependencies": {
+    "@honeybadger-io/core": "6.12.0",
+    "@honeybadger-io/js": "^6.17.0",
+    "pdf-lib": "^1.17.1",
+    "uqr": "^0.1.3"
+  },
+  "engines": {
+    "node": "^26.13.0"
+  }
+}

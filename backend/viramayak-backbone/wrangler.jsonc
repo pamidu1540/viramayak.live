@@ -1,0 +1,80 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "example-ticket-backbone",
+  "main": "src/index.ts",
+  "workers_dev": false,
+  "compatibility_date": "2026-09-07",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "TURNSTILE_HOSTNAMES": "tickets.example.com,www.tickets.example.com,ticket.tickets.example.com,example-storefront.pages.dev",
+    "TELEGRAM_NOTIFICATIONS_ENABLED": "true",
+  },
+  "observability": {
+    "enabled": true,
+    "redact_query_string": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": true,
+      "persist": true,
+    },
+    "traces": {
+      "enabled": false,
+      "head_sampling_rate": 1,
+      "persist": true,
+    },
+  },
+  // Replace example routes and resource bindings with your deployment settings.
+  "routes": [
+    {
+      "pattern": "tickets.example.com/api/*",
+      "zone_name": "tickets.example.com",
+    },
+    {
+      "pattern": "tickets.example.com/health",
+      "zone_name": "tickets.example.com",
+    },
+    {
+      "pattern": "ticket.tickets.example.com/*",
+      "zone_name": "tickets.example.com",
+    },
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "example-ticket-db",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+    },
+  ],
+  "r2_buckets": [
+    {
+      "binding": "BUCKET",
+      "bucket_name": "example-ticket-receipts",
+    },
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "EVENT_INVENTORY",
+        "class_name": "EventInventoryDO",
+      },
+    ],
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["EventInventoryDO"],
+    },
+  ],
+  "triggers": {
+    "crons": [],
+  },
+  "queues": {
+    "producers": [
+      {
+        "binding": "TASK_QUEUE",
+        "queue": "example-ticket-tasks",
+      },
+    ],
+  },
+}

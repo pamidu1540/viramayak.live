@@ -1,0 +1,926 @@
+---
+import SocialImage from "../components/SocialImage.astro";
+import { facebookPreviewImage, siteIcons } from "../lib/brand";
+const pageTitle = "VIRAMAYAK’26 | Official Website";
+const pageDescription =
+  "Official website for VIRAMAYAK’26, the Faculty of Engineering concert at the University of Sri Jayewardenepura. Explore the event and book tickets in support of Project Sith Pawura.";
+const canonicalURL = "https://viramayak.live/";
+const socialImage = new URL(facebookPreviewImage.path, canonicalURL).href;
+const structuredDataJson =
+  '{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://viramayak.live/#website","url":"https://viramayak.live/","name":"VIRAMAYAK\'26","alternateName":"VIRAMAYAK 2026","description":"VIRAMAYAK\'26, the Faculty of Engineering concert at University of Sri Jayewardenepura, features Sanuka Wickramasinghe. Every ticket supports Project Sith Pawura.","inLanguage":"en"},{"@type":"MusicEvent","@id":"https://viramayak.live/#event","name":"VIRAMAYAK\'26","alternateName":"VIRAMAYAK 2026","description":"The flagship concert organized by Faculty of Engineering undergraduates at University of Sri Jayewardenepura, featuring Sanuka Wickramasinghe, a student-led orchestra and choir, and supporting Project Sith Pawura.","startDate":"2026-11-20T19:00:00+05:30","endDate":"2026-11-20T23:30:00+05:30","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","image":["https://viramayak.live/assets/social/viramayak-square-v2.png","https://viramayak.live/assets/event-website/artists/sanuka-wickramasinghe.png"],"location":{"@type":"Place","name":"Faculty Auditorium, Faculty of Engineering, University of Sri Jayewardenepura","address":{"@type":"PostalAddress","streetAddress":"Faculty of Engineering, University of Sri Jayewardenepura","addressLocality":"Maththegoda","postalCode":"10230","addressRegion":"Western Province","addressCountry":"LK"}},"organizer":{"@type":"Organization","name":"Faculty of Engineering, University of Sri Jayewardenepura","url":"https://viramayak.live","logo":"https://viramayak.live/assets/social/viramayak-square-v2.png","sameAs":["https://www.facebook.com/Viramayaklive","https://www.instagram.com/viramayaklive/","https://www.tiktok.com/@viramayaklive","https://www.youtube.com/@ViramayakLive"]},"performer":[{"@type":"Person","name":"Sanuka Wickramasinghe"}]}]}';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta
+      name="keywords"
+      content="VIRAMAYAK, VIRAMAYAK'26, VIRAMAYAK 2026, Sanuka Wickramasinghe, University of Sri Jayewardenepura, USJ Engineering, Sith Pawura, concert tickets Sri Lanka, musical show"
+    />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" type="image/png" sizes="48x48" href={siteIcons.favicon48} />
+    <link rel="icon" type="image/png" sizes="192x192" href={siteIcons.favicon192} />
+    <link rel="apple-touch-icon" sizes="180x180" href={siteIcons.appleTouch} />
+    <meta name="theme-color" content="#090909" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_LK" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <SocialImage />
+    <meta property="og:site_name" content="VIRAMAYAK'26" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalURL} />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={facebookPreviewImage.alt} />
+
+    <!-- Schema.org JSON-LD Structured Data -->
+    <script type="application/ld+json" set:html={structuredDataJson} />
+    <!-- Prevent browser scroll-position restoration before the page is ready -->
+    <script is:inline>
+      if ("scrollRestoration" in history) {
+        history.scrollRestoration = "manual";
+      }
+    </script>
+    <!-- Google Fonts: Cinzel & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Official Theme Stylesheet -->
+    <link rel="stylesheet" href="/assets/event-website/viramayak-homepage.3b1c9c2cc75d.css" />
+
+  </head>
+
+<body class="site-loading">
+
+    <!-- CINEMATIC PRELOADER Desktop + Mobile -->
+    <div class="site-preloader" id="sitePreloader" role="status" aria-label="Loading VIRAMAYAK'26">
+        <div class="site-preloader-inner">
+            <img
+                class="site-preloader-logo"
+                src="/assets/event-website/branding/viramayak-hero-logo.png"
+                alt=""
+                aria-hidden="true">
+
+            <p class="site-preloader-title">VIRAMAYAK'26</p>
+
+            <div class="site-preloader-line" aria-hidden="true">
+                <span></span>
+            </div>
+
+            <p class="site-preloader-label">LOADING EXPERIENCE</p>
+        </div>
+    </div>
+
+    <noscript>
+        <style is:inline>
+            #sitePreloader { display: none !important; }
+            body.site-loading { overflow: auto !important; }
+        </style>
+    </noscript>
+
+     <!-- NAVIGATION BAR -->
+
+    <nav class="navbar">
+
+            <!-- LOGO -->
+
+            <div class="logo">
+                <img src="/assets/event-website/branding/viramayak-navigation-logo.png" alt="viramayak logo">
+            </div>
+
+            <!-- NAVIGATION LINKS -->
+
+            <div class="nav-links">
+
+                <a href="#hero">HOME</a>
+                <a href="#about">ABOUT</a>
+                <a href="#artists">ARTISTS</a>
+                <a href="#gallery">GALLERY</a>
+                <a href="#programme">SITH PAWURA</a>
+                <a href="#sponsors">SPONSORS</a>
+                <a href="#contact">CONTACT</a>
+
+            </div>
+
+            <!-- NAV TICKET BUTTON -->
+
+            <a href="/tickets/" class="nav-ticket">
+                BUY TICKETS
+            </a>
+
+            <button class="menu-button" id="menuButton" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+    </nav>
+
+<div class="menu-backdrop" id="menuBackdrop"></div>
+
+<div class="mobile-menu" id="mobileMenu">
+
+    <div class="mobile-menu-header">
+
+        <span class="mobile-menu-title">MENU</span>
+
+        <button class="mobile-menu-close" id="menuClose" aria-label="Close navigation menu">
+            &times;
+        </button>
+
+    </div>
+
+   <div class="mobile-menu-links">
+
+    <a href="#hero">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#artists">ARTISTS</a>
+    <a href="#gallery">GALLERY</a>
+    <a href="#programme">SITH PAWURA</a>
+    <a href="#sponsors">SPONSORS</a>
+    <a href="#contact">CONTACT</a>
+
+</div>
+
+    <a href="/tickets/" class="mobile-ticket">
+        BUY TICKETS
+    </a>
+
+</div>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="hero">
+
+        <!-- BACKGROUND VIDEO -->
+
+        <video
+            id="backgroundVideo"
+            class="background-video"
+            autoplay
+            muted
+            loop
+            playsinline>
+
+            <source src="/assets/event-website/branding/viramayak-hero-background.mp4" type="video/mp4">
+
+            Your browser does not support HTML5 video.
+
+        </video>
+
+        <!-- DARK OVERLAY -->
+
+        <div class="overlay"></div>
+
+        <!-- MAIN HERO CONTENT -->
+
+    <div class="hero-center">
+
+        <div class="main-logo">
+            <img src="/assets/event-website/branding/viramayak-hero-logo.png" alt="VIRAMAYAK Main Logo">
+        </div>
+
+        <div class="hero-event-text">
+
+            <h1>VIRAMAYAK'26</h1>
+
+            <p class="hero-tagline">
+                AN EVENING OF MUSIC, RHYTHM & MEMORIES
+            </p>
+
+            <p class="hero-presented">
+                PRESENTED BY<br>
+                THE FACULTY OF ENGINEERING<br>
+                UNIVERSITY OF SRI JAYEWARDENEPURA
+            </p>
+
+        </div>
+
+        </div>
+
+        <p class="hero-presented-mobile">
+    PRESENTED BY<br>
+    THE FACULTY OF ENGINEERING<br>
+    UNIVERSITY OF SRI JAYEWARDENEPURA
+</p>
+
+
+
+</section>
+
+    <!-- CONTENT -->
+<div class="cinematic-content reveal-layer">
+
+        <section class="event-info" id="countdown">
+
+    <div class="event-countdown">
+        <p class="section-label">THE NIGHT IS COMING</p>
+
+<h2 data-title="COUNTDOWN">COUNTDOWN</h2>
+
+<div class="countdown-title-line" aria-hidden="true">
+    <span></span>
+    <i></i>
+    <span></span>
+</div>
+
+<div class="countdown">
+            <div class="count-box">
+                <span id="days">00</span>
+                <small>DAYS</small>
+            </div>
+
+            <div class="count-box">
+                <span id="hours">00</span>
+                <small>HOURS</small>
+            </div>
+
+            <div class="count-box">
+                <span id="minutes">00</span>
+                <small>MINUTES</small>
+            </div>
+
+            <div class="count-box">
+                <span id="seconds">00</span>
+                <small>SECONDS</small>
+            </div>
+        </div>
+<div class="event-meta">
+
+    <div class="event-meta-top">
+
+        <span class="event-date">
+            20TH NOVEMBER
+        </span>
+
+        <span class="event-meta-separator">
+            |
+        </span>
+
+        <span class="event-time">
+            7.00 P.M.
+        </span>
+
+    </div>
+
+    <div class="event-location">
+
+        <span class="event-venue">
+            Auditorium
+        </span>
+
+        <span class="event-faculty">
+            FACULTY OF ENGINEERING
+        </span>
+
+        <span class="event-university">
+            UNIVERSITY OF SRI JAYEWARDENEPURA
+        </span>
+
+    </div>
+
+</div>
+
+    </div>
+
+</section>
+
+<section class="about-section" id="about">
+
+    <div class="about-heading">
+        <p class="section-label">THE SOUND WITH A CAUSE</p>
+        <h2 data-title="ABOUT">ABOUT</h2>
+
+        <div class="about-title-line" aria-hidden="true">
+            <span></span>
+            <i></i>
+            <span></span>
+        </div>
+    </div>
+
+    <div class="about-content">
+
+        <div class="about-text">
+
+            <!-- DESKTOP TEXT -->
+            <p class="desktop-copy">
+                VIRAMAYAK is the flagship musical concert organized by the
+                Faculty of Engineering undergraduates of University of Sri
+                Jayewardenepura. Featuring a full student-led orchestra,
+                dynamic choir arrangements, and guest appearances from
+                Sri Lanka’s leading musical icons, Viramayak blends
+                contemporary hits with timeless melodies.
+            </p>
+
+            <p class="desktop-copy">
+                Beyond the music, every ticket sold supports
+                <strong>Project Sith Pawura</strong>, our initiative dedicated
+                to empowering underprivileged schools across Sri Lanka with
+                essential educational resources. Experience the sound with
+                the contribution to the cause.
+            </p>
+
+            <!-- MOBILE TEXT -->
+            <p class="mobile-copy">
+                VIRAMAYAK is the flagship musical concert by Faculty of Engineering
+                undergraduates, University of Sri Jayewardenepura — featuring a
+                student-led orchestra, choir, and guest appearances from Sri Lanka's
+                leading musical icons. Every ticket supports
+                <strong>Project Sith Pawura</strong>, empowering underprivileged schools
+                with essential educational resources.
+            </p>
+
+        </div>
+
+        <div class="about-image-wrap">
+            <div class="about-image-frame">
+                <img src="/assets/event-website/branding/viramayak-about-microphone.png" alt="Viramayak microphone">
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="artist-section" id="artists">
+    <div class="artist-container">
+
+        <div class="artist-image-wrap">
+            <div class="artist-image-frame">
+                <img src="/assets/event-website/artists/sanuka-wickramasinghe.png" alt="Sanuka Wickramasinghe">
+            </div>
+        </div>
+
+        <div class="artist-text">
+
+            <div class="artist-heading">
+                <p class="artist-label">GUEST ARTIST</p>
+
+                <h2 data-title="ARTIST">ARTIST</h2>
+
+                <div class="artist-title-line" aria-hidden="true">
+                    <span></span>
+                    <i></i>
+                    <span></span>
+                </div>
+            </div>
+
+            <!-- DESKTOP TEXT -->
+            <p class="desktop-copy">
+                <strong>Sanuka Wickramasinghe</strong>
+                is a celebrated Sri Lankan singer, songwriter, composer, and music producer
+                known for his distinctive voice, heartfelt lyrics, and contemporary approach to
+                Sinhala music. With a style that blends modern pop, acoustic elements, and
+                soulful melodies, Sanuka has established himself as one of the prominent voices
+                in Sri Lanka’s contemporary music scene.
+            </p>
+
+            <p class="desktop-copy">
+                A dynamic performer with genuine star power, Sanuka
+                brings both artistry and energy to every stage he takes. We're thrilled to
+                welcome him as our guest artist for Viramayak 2026, promising a night to
+                remember.
+            </p>
+
+            <!-- MOBILE TEXT -->
+            <p class="mobile-copy">
+                One of Sri Lanka's most distinctive contemporary vocalists, known for
+                blending modern sounds with Sri Lankan musical identity. A dynamic performer
+                with a devoted following across generations we're thrilled to have Sanuka
+                as our guest artist for Viramayak 2026.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- GALLERY -->
+
+<section class="gallery-section" id="gallery">
+
+    <div class="gallery-orbit gallery-orbit-left"></div>
+    <div class="gallery-orbit gallery-orbit-right"></div>
+
+    <div class="gallery-heading">
+
+        <p class="gallery-kicker">
+            MOMENTS THAT LIVE ON
+        </p>
+
+        <h2 data-title="THE GALLERY">
+            THE GALLERY
+        </h2>
+
+        <div class="gallery-title-line">
+            <span></span>
+            <i></i>
+            <span></span>
+        </div>
+
+    </div>
+
+    <div class="gallery-slider">
+
+        <button
+            class="gallery-arrow gallery-prev"
+            id="galleryPrev"
+            type="button"
+            aria-label="Previous image">
+
+            <svg viewBox="0 0 24 24">
+                <path d="m15 18-6-6 6-6"/>
+            </svg>
+
+        </button>
+
+        <div class="gallery-track" id="galleryTrack">
+
+            <div class="gallery-card is-active">
+                <img src="/assets/event-website/gallery/viramayak-gallery-01.jpeg" alt="Viramayak gallery image 1">
+
+            </div>
+
+            <div class="gallery-card">
+                <img src="/assets/event-website/gallery/viramayak-gallery-02.jpeg" alt="Viramayak gallery image 2">
+
+            </div>
+
+            <div class="gallery-card">
+                <img src="/assets/event-website/gallery/viramayak-gallery-03.jpeg" alt="Viramayak gallery image 3">
+
+            </div>
+
+            <div class="gallery-card">
+                <img src="/assets/event-website/gallery/viramayak-gallery-04.jpeg" alt="Viramayak gallery image 4">
+
+            </div>
+
+            <div class="gallery-card">
+                <img src="/assets/event-website/gallery/viramayak-gallery-05.jpeg" alt="Viramayak gallery image 5">
+
+            </div>
+
+            <div class="gallery-card">
+                <img src="/assets/event-website/gallery/viramayak-gallery-06.jpeg" alt="Viramayak gallery image 6">
+
+            </div>
+
+        </div>
+
+        <button
+            class="gallery-arrow gallery-next"
+            id="galleryNext"
+            type="button"
+            aria-label="Next image">
+
+            <svg viewBox="0 0 24 24">
+                <path d="m9 18 6-6-6-6"/>
+            </svg>
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- PROGRAMME -->
+
+<!-- SITH PAWURA -->
+
+<section class="sith-paura-section" id="programme">
+
+    <div class="sith-paura-heading">
+
+        <p class="sith-paura-label">
+            CHARITABLE PROGRAM
+        </p>
+
+        <h2 data-title="SITH PAWURA">
+            SITH PAWURA
+        </h2>
+
+        <div class="sith-paura-title-line" aria-hidden="true">
+            <span></span>
+            <i></i>
+            <span></span>
+        </div>
+
+    </div>
+
+    <p class="sith-paura-description">
+        Sith Pawura is a charity program built on the core principle of
+        empowering young minds, the project provides educational tools,
+        learning materials, and support to underprivileged school communities
+        across Sri Lanka. By joining us at <strong>Viramayak</strong>,
+        you directly fuel this vision bringing light to young futures
+        through the power of music.
+    </p>
+
+    <div class="sith-paura-gallery" id="sithPauraGallery">
+
+        <!-- ROW 1 -->
+
+        <div class="sith-paura-card">
+            <img src="/assets/event-website/sith-pawura/sith-pawura-moment-01.jpeg" alt="Sith Paura moment 1">
+        </div>
+
+        <div class="sith-paura-card">
+            <img src="/assets/event-website/sith-pawura/sith-pawura-moment-02.jpeg" alt="Sith Paura moment 2">
+        </div>
+
+        <div class="sith-paura-card">
+            <img src="/assets/event-website/sith-pawura/sith-pawura-moment-03.jpeg" alt="Sith Paura moment 3">
+        </div>
+
+        <!-- ROW 2 -->
+
+        <div class="sith-paura-card">
+            <img src="/assets/event-website/sith-pawura/sith-pawura-moment-04.jpeg" alt="Sith Paura moment 4">
+        </div>
+
+        <div class="sith-paura-card">
+            <img src="/assets/event-website/sith-pawura/sith-pawura-moment-05.jpeg" alt="Sith Paura moment 5">
+        </div>
+
+        <div class="sith-paura-card">
+            <img src="/assets/event-website/sith-pawura/sith-pawura-moment-06.jpg" alt="Sith Paura moment 6">
+        </div>
+
+        <!-- ROW 3 - hidden first -->
+
+        <div class="sith-paura-card sith-paura-extra">
+            <img data-src="/assets/event-website/sith-pawura/sith-pawura-moment-07.jpeg" alt="Sith Paura moment 7">
+        </div>
+
+        <div class="sith-paura-card sith-paura-extra">
+            <img data-src="/assets/event-website/sith-pawura/sith-pawura-moment-08.jpg" alt="Sith Paura moment 8">
+        </div>
+
+        <div class="sith-paura-card sith-paura-extra">
+            <img data-src="/assets/event-website/sith-pawura/sith-pawura-moment-09.jpeg" alt="Sith Paura moment 9">
+        </div>
+
+        <!-- ROW 4 - hidden first -->
+
+        <div class="sith-paura-card sith-paura-extra">
+            <img data-src="/assets/event-website/sith-pawura/sith-pawura-moment-10.jpeg" alt="Sith Paura moment 10">
+        </div>
+
+        <div class="sith-paura-card sith-paura-extra">
+            <img data-src="/assets/event-website/sith-pawura/sith-pawura-moment-11.jpeg" alt="Sith Paura moment 11">
+        </div>
+
+        <div class="sith-paura-card sith-paura-extra">
+            <img data-src="/assets/event-website/sith-pawura/sith-pawura-moment-12.jpg" alt="Sith Paura moment 12">
+        </div>
+
+    </div>
+
+    <div class="sith-paura-button-wrap">
+
+        <button
+            class="sith-paura-button"
+            id="sithPauraToggle"
+            type="button"
+            aria-expanded="false">
+
+            SEE MORE
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- SPONSORS -->
+
+<section class="sponsors-section" id="sponsors" aria-labelledby="sponsors-title">
+
+    <div class="sponsors-heading">
+
+        <p class="sponsors-label">
+            PROUDLY SUPPORTED BY
+        </p>
+
+        <h2 id="sponsors-title" data-title="SPONSORS">
+            SPONSORS
+        </h2>
+
+        <div class="sponsors-title-line" aria-hidden="true">
+            <span></span>
+            <i></i>
+            <span></span>
+        </div>
+
+    </div>
+
+    <!-- GOLD PARTNERS: two independent featured cards, inspired by Dhaara -->
+    <div class="event-partner-group sponsor-platinum">
+        <h3 class="sponsor-subheading">GOLD <span>PARTNERS</span></h3>
+        <div class="sponsor-gold-grid">
+            <a class="sponsor-platinum-card sponsor-site-link" data-sponsor-key="hnb" aria-label="Visit Hatton National Bank website">
+                <span class="sponsor-platinum-light" aria-hidden="true"></span>
+                <span class="sponsor-platinum-logo-frame">
+                    <img src="/assets/event-website/sponsors/hatton-national-bank-hnb-logo.jpg" alt="Hatton National Bank (HNB) logo" fetchpriority="low" decoding="async">
+                </span>
+                <span class="sponsor-platinum-name">HATTON NATIONAL BANK</span>
+                <span class="sponsor-visit-text">VISIT PARTNER <span aria-hidden="true">↗</span></span>
+            </a>
+            <a class="sponsor-platinum-card sponsor-site-link" data-sponsor-key="grandtempered" aria-label="Visit Grand Tempered website">
+                <span class="sponsor-platinum-light" aria-hidden="true"></span>
+                <span class="sponsor-platinum-logo-frame">
+                    <img src="/assets/event-website/sponsors/grand-tempered-logo.jpeg" alt="Grand Tempered logo" fetchpriority="low" decoding="async">
+                </span>
+                <span class="sponsor-platinum-name">GRAND TEMPERED</span>
+                <span class="sponsor-visit-text">VISIT PARTNER <span aria-hidden="true">↗</span></span>
+            </a>
+        </div>
+    </div>
+
+    <!-- YOUTH PARTNERS: gold heading above the shared gold-bordered enclosure -->
+    <div class="event-partner-group sponsor-youth" role="group" aria-labelledby="youth-partners-title">
+        <h3 class="sponsor-subheading" id="youth-partners-title">YOUTH <span>PARTNERS</span></h3>
+        <div class="sponsor-youth-grid">
+            <a class="sponsor-youth-card sponsor-site-link" data-sponsor-key="barista">
+                <span class="sponsor-youth-avatar"><img src="/assets/event-website/sponsors/barista-logo.png" alt="Barista logo" loading="lazy" decoding="async"></span>
+                <span class="sponsor-youth-name">BARISTA</span>
+            </a>
+            <a class="sponsor-youth-card sponsor-site-link" data-sponsor-key="anchor">
+                <span class="sponsor-youth-avatar"><img src="/assets/event-website/sponsors/anchor-logo.jpeg" alt="Anchor logo" loading="lazy" decoding="async"></span>
+                <span class="sponsor-youth-name">ANCHOR</span>
+            </a>
+            <a class="sponsor-youth-card sponsor-site-link" data-sponsor-key="ics">
+                <span class="sponsor-youth-avatar"><img src="/assets/event-website/sponsors/industrial-coding-systems-logo.png" alt="Industrial Coding Systems logo" loading="lazy" decoding="async"></span>
+                <span class="sponsor-youth-name">INDUSTRIAL CODING SYSTEMS</span>
+            </a>
+            <a class="sponsor-youth-card sponsor-site-link" data-sponsor-key="viukon">
+                <span class="sponsor-youth-avatar sponsor-youth-avatar--viukon"><img src="/assets/event-website/sponsors/viukon-logo.jpg" alt="Viukon logo" loading="lazy" decoding="async"></span>
+                <span class="sponsor-youth-name">VIUKON</span>
+            </a>
+            <a class="sponsor-youth-card sponsor-site-link" data-sponsor-key="quantum_tunnel">
+                <span class="sponsor-youth-avatar"><img src="/assets/event-website/sponsors/quantum-tunnel-design-logo.png" alt="Quantum Tunnel Design logo" loading="lazy" decoding="async"></span>
+                <span class="sponsor-youth-name">QUENTUM TUNNEL COMPUTING</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- IN-KIND PARTNERS: one editable list; script.js duplicates it for seamless scrolling. -->
+    <div class="event-partner-group sponsor-inkind" aria-labelledby="inkind-partners-title">
+        <h3 class="sponsor-subheading" id="inkind-partners-title">OUR IN-KIND <span>PARTNERS</span></h3>
+        <div class="sponsor-marquee" aria-label="Our in-kind partners. Hover to pause moving logos.">
+            <div class="sponsor-marquee-track" id="sponsorMarqueeTrack">
+                <div class="sponsor-marquee-group">
+                    <a class="sponsor-marquee-card sponsor-site-link" data-sponsor-key="thilakawardhana">
+                        <span class="sponsor-marquee-logo"><img src="/assets/event-website/sponsors/thilakawardhana-textiles-logo.png" alt="Thilakawardhana Textiles logo" loading="lazy" decoding="async"></span>
+                        <span class="sponsor-marquee-name">THILAKAWARDHANA TEXTILES</span>
+                    </a>
+                    <a class="sponsor-marquee-card sponsor-site-link" data-sponsor-key="lara">
+                        <span class="sponsor-marquee-logo"><img src="/assets/event-website/sponsors/lara-treats-logo.png" alt="LARA Treats logo" loading="lazy" decoding="async"></span>
+                        <span class="sponsor-marquee-name">LARA</span>
+                    </a>
+                    <a class="sponsor-marquee-card sponsor-site-link" data-sponsor-key="winsor">
+                        <span class="sponsor-marquee-logo"><img src="/assets/event-website/sponsors/winsor-watches-logo.png" alt="Winsor Watches logo" loading="lazy" decoding="async"></span>
+                        <span class="sponsor-marquee-name">WINSOR WATCHES</span>
+                    </a>
+                    <a class="sponsor-marquee-card sponsor-site-link" data-sponsor-key="budmatch">
+                        <span class="sponsor-marquee-logo"><img src="/assets/event-website/sponsors/budmatch-logo.png" alt="Budmatch logo" loading="lazy" decoding="async"></span>
+                        <span class="sponsor-marquee-name">BUDMATCH</span>
+                    </a>
+                    <a class="sponsor-marquee-card sponsor-site-link" data-sponsor-key="keells">
+                        <span class="sponsor-marquee-logo"><img src="/assets/event-website/sponsors/keells-logo.png" alt="Keells logo" loading="lazy" decoding="async"></span>
+                        <span class="sponsor-marquee-name">KEELLS</span>
+                    </a>
+                    <a class="sponsor-marquee-card sponsor-site-link" data-sponsor-key="iotstore">
+                        <span class="sponsor-marquee-logo"><img src="/assets/event-website/sponsors/iotstore-lk-logo.png" alt="IOTSTORE.LK logo" loading="lazy" decoding="async"></span>
+                        <span class="sponsor-marquee-name">IOTSTORE.LK</span>
+                    </a>
+                    <a class="sponsor-marquee-card sponsor-site-link" data-sponsor-key="kumarika">
+                        <span class="sponsor-marquee-logo"><img src="/assets/event-website/sponsors/hemas-kumarika-logo.png" alt="Hemas Kumarika logo" loading="lazy" decoding="async"></span>
+                        <span class="sponsor-marquee-name">KUMARIKA</span>
+                    </a>
+                    <a class="sponsor-marquee-card sponsor-site-link" data-sponsor-key="pearlbay">
+                        <span class="sponsor-marquee-logo"><img src="/assets/event-website/sponsors/pearl-bay-logo.png" alt="Pearl Bay logo" loading="lazy" decoding="async"></span>
+                        <span class="sponsor-marquee-name">PEARL BAY</span>
+                    </a>
+                    <a class="sponsor-marquee-card sponsor-site-link" data-sponsor-key="foster">
+                        <span class="sponsor-marquee-logo"><img src="/assets/event-website/sponsors/foster-distributors-logo.jpeg" alt="Foster Distributors logo" loading="lazy" decoding="async"></span>
+                        <span class="sponsor-marquee-name">FOSTER DISTRIBUTORS</span>
+                    </a>
+                    <a class="sponsor-marquee-card sponsor-site-link" data-sponsor-key="kandy">
+                        <span class="sponsor-marquee-logo"><img src="/assets/event-website/sponsors/kandy-selection-logo.png" alt="Kandy Selection logo" loading="lazy" decoding="async"></span>
+                        <span class="sponsor-marquee-name">KANDY</span>
+                    </a>
+                    <a class="sponsor-marquee-card sponsor-site-link" data-sponsor-key="eventcomm360">
+                        <span class="sponsor-marquee-logo"><img src="/assets/event-website/sponsors/eventcomm360-logo.jpeg" alt="EventComm360 logo" loading="lazy" decoding="async"></span>
+                        <span class="sponsor-marquee-name">EVENTCOMM360</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact-section team-contact-section" id="contact">
+
+    <div class="contact-heading">
+
+        <p class="contact-label">
+            GET IN TOUCH
+        </p>
+
+        <h2 data-title="CONTACT">
+            CONTACT
+        </h2>
+
+        <div class="contact-title-line" aria-hidden="true">
+            <span></span>
+            <i></i>
+            <span></span>
+        </div>
+
+    </div>
+
+    <p class="contact-team">For event enquiries, use the official social channels below.</p>
+
+<div class="contact-social">
+
+    <p>CONNECT WITH VIRAMAYAK</p>
+
+    <div class="contact-social-links">
+
+        <!-- FACEBOOK -->
+        <a href="https://www.facebook.com/Viramayaklive"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Facebook">
+
+            <svg viewBox="0 0 24 24">
+                <path d="M14 8h3V4h-3c-3 0-5 2-5 5v3H6v4h3v6h4v-6h3l1-4h-4V9c0-.6.4-1 1-1Z"/>
+            </svg>
+
+        </a>
+
+        <!-- INSTAGRAM -->
+        <a href="https://www.instagram.com/viramayaklive/"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Instagram">
+
+            <svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="1"/>
+            </svg>
+
+        </a>
+
+        <!-- TIKTOK -->
+        <a href="https://www.tiktok.com/@viramayaklive?_r=1&_t=ZS-9AH7iJcLVmX"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="TikTok">
+
+            <svg viewBox="0 0 24 24">
+                <path d="M15 3v11.2a4.8 4.8 0 1 1-4-4.7"/>
+                <path d="M15 3c.6 3 2.3 4.8 5 5"/>
+            </svg>
+
+        </a>
+
+        <!-- YOUTUBE -->
+        <a href="https://www.youtube.com/@ViramayakLive"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="YouTube">
+
+            <svg viewBox="0 0 24 24">
+                <path d="M21.5 6.2a2.8 2.8 0 0 0-2-2C17.8 3.7 12 3.7 12 3.7s-5.8 0-7.5.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .5 5.8 2.8 2.8 0 0 0 2 2c1.7.5 7.5.5 7.5.5s5.8 0 7.5-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.5-5.8Z"/>
+                <path d="m10 15 5-3-5-3v6Z"/>
+            </svg>
+
+        </a>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer class="contact-footer">
+
+<div class="contact-footer-brand">
+
+    <img
+        class="contact-footer-usjp-logo"
+        src="/assets/event-website/branding/university-of-sri-jayewardenepura-logo.png"
+        alt="University of Sri Jayewardenepura Logo"
+    >
+
+    <div class="contact-footer-presented">
+
+        <p class="contact-footer-presented-label">
+            PROUDLY PRESENTED BY
+        </p>
+
+        <p class="contact-footer-presented-text">
+            ARTS AND LITERARY SUBCOMMITTEE | STUDENT'S UNION
+            <br>
+            FACULTY OF ENGINEERING
+            <br>
+            UNIVERSITY OF SRI JAYEWARDENEPURA
+        </p>
+
+    </div>
+
+</div>
+
+    <div class="contact-footer-bottom">
+
+        <span>
+            © 2026 VIRAMAYAK. ALL RIGHTS RESERVED.
+        </span>
+
+        <span>
+            MUSIC · ARTISTRY · PURPOSE
+        </span>
+
+    </div>
+
+</footer>
+
+</section>
+</div>
+
+<!-- FLOATING E-SOUVENIR BUTTON -->
+
+<a
+    href="/souvenir/"
+    id="open-souvenir-btn"
+    class="souvenir-float-btn"
+    aria-label="Open VIRAMAYAK E-Souvenir">
+
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 7v14"/>
+        <path d="M3 5.5C3 4.7 4 4 5.5 4
+                 8 4 10 5 12 7
+                 14 5 16 4 18.5 4
+                 20 4 21 4.7 21 5.5V19
+                 C21 18 20 17.5 18.5 17.5
+                 C16 17.5 14 18.5 12 21
+                 C10 18.5 8 17.5 5.5 17.5
+                 C4 17.5 3 18 3 19V5.5Z"/>
+    </svg>
+
+    <span>E-SOUVENIR</span>
+
+    <span class="souvenir-arrow">↗</span>
+
+</a>
+
+<!-- SOUVENIR FULLSCREEN OVERLAY -->
+
+<div id="souvenir-overlay"
+     class="souvenir-overlay"
+     aria-hidden="true">
+
+    <iframe
+        id="souvenir-frame"
+        title="VIRAMAYAK E-Souvenir"
+        data-src="/souvenir/"
+        allow="autoplay; fullscreen"
+        allowfullscreen>
+    </iframe>
+
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+  import "../scripts/event-homepage.js";
+  import "../scripts/event-souvenir-overlay.js";
+</script>
+</body>
+</html>

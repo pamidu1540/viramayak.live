@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    
+    <!-- Outer Golden Circular Ring -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#D4AF37"
+        android:strokeWidth="2.5"
+        android:pathData="M60,8 A52,52 0 1,0 60,112 A52,52 0 1,0 60,8" />
+
+    <!-- Inner Dashed Luxury Ring -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#66E2C468"
+        android:strokeWidth="1.2"
+        android:pathData="M60,14 A46,46 0 1,0 60,106 A46,46 0 1,0 60,14" />
+
+    <!-- Core Dark Disc Background -->
+    <path
+        android:fillColor="#16161F"
+        android:pathData="M60,18 A42,42 0 1,0 60,102 A42,42 0 1,0 60,18" />
+
+    <!-- Shield Motif -->
+    <path
+        android:fillColor="#D4AF37"
+        android:pathData="M60,30 L84,39 C84,65 71,78 60,85 C49,78 36,65 36,39 Z" />
+
+    <!-- Inner Shield Contrast Disc -->
+    <path
+        android:fillColor="#0D0D12"
+        android:pathData="M60,34 L80,42 C80,63 69,74 60,80 C51,74 40,63 40,42 Z" />
+
+    <!-- Stylized 'V' Chevron -->
+    <path
+        android:fillColor="#E2C468"
+        android:pathData="M48,47 L60,71 L72,47 L66,47 L60,59 L54,47 Z" />
+
+    <!-- Optical Target Crosshairs -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#D4AF37"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M30,36 L30,30 L36,30" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#D4AF37"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M84,30 L90,30 L90,36" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#D4AF37"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M30,84 L30,90 L36,90" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#D4AF37"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M84,90 L90,90 L90,84" />
+</vector>

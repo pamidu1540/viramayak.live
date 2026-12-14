@@ -1,0 +1,101 @@
+@import "tailwindcss";
+@source "./cockpit.html";
+@source "./cockpit-client.js";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+
+  .font-display {
+    font-family: "Cinzel", Georgia, serif;
+  }
+
+  #pin-modal.hidden {
+    display: none !important;
+  }
+}
+
+/* Match the production storefront's portal-light palette. Select existing
+   utility classes so client-rendered orders and dialogs keep the same theme. */
+:root {
+  color-scheme: light;
+  --portal-bg: #f6f7f9;
+  --portal-surface: #ffffff;
+  --portal-surface-soft: #f9fafb;
+  --portal-border: #e5e7eb;
+  --portal-border-strong: #d0d5dd;
+  --portal-ink: #101828;
+  --portal-muted: #667085;
+  --portal-brand: #9a741c;
+  --portal-brand-soft: #fff8e8;
+  --portal-focus: #b78924;
+}
+
+body.cockpit-light {
+  background: var(--portal-bg);
+  color: var(--portal-ink);
+}
+.cockpit-light > .min-h-screen { background: var(--portal-bg); }
+.cockpit-light :is(h1,h2,.font-display) {
+  font-family: "Cinzel", Georgia, serif;
+  letter-spacing: .03em;
+}
+.cockpit-light header.sticky {
+  background: rgba(255,255,255,.94);
+  border-color: var(--portal-border);
+  box-shadow: 0 4px 18px rgba(16,24,40,.05);
+  backdrop-filter: blur(16px);
+}
+.cockpit-light header.sticky img {
+  filter: drop-shadow(0 3px 8px rgba(16,24,40,.08));
+}
+.cockpit-light :is(.bg-white,[class~="bg-[#FFFDFB]"]) { background: var(--portal-surface); }
+.cockpit-light :is([class~="bg-[#FAF8F5]"],[class~="bg-[#F3EFEA]"],[class~="bg-[#F4EFEA]"]) { background: var(--portal-surface-soft); }
+.cockpit-light > .min-h-screen[class~="bg-[#FAF8F5]"] { background: var(--portal-bg); }
+.cockpit-light :is([class~="border-[#E8E1D7]"],[class~="border-[#E4DCD3]"],.border-slate-200) { border-color: var(--portal-border); }
+.cockpit-light :is(.text-slate-900,.text-slate-800) { color: var(--portal-ink); }
+.cockpit-light :is(.text-slate-500,.text-slate-400) { color: var(--portal-muted); }
+.cockpit-light :is(.text-amber-700,.text-amber-800) { color: var(--portal-brand); }
+.cockpit-light .border-amber-300 { border-color: #ead8a4; }
+.cockpit-light .border-amber-400 { border-color: var(--portal-focus); }
+.cockpit-light :is(.bg-slate-900,.filter-chip.active) { background: #111827; color: #ffffff; }
+.cockpit-light :is([class~="hover:bg-slate-800"]):hover { background: #253047; }
+.cockpit-light :is([class~="hover:bg-[#F4EFEA]"],[class~="hover:bg-[#FAF8F5]"]):hover { background: #f3f4f6; }
+.cockpit-light :is(.stat-filter-btn,#orders-list > div,#pagination-bar,#activity-feed) {
+  border-radius: 1.5rem;
+  box-shadow: 0 6px 18px rgba(16,24,40,.05);
+}
+.cockpit-light .stat-filter-btn:hover,
+.cockpit-light #orders-list > div:hover {
+  border-color: #cbb26b;
+  box-shadow: 0 12px 28px rgba(16,24,40,.09);
+}
+.cockpit-light :is(input,select,textarea)[class] {
+  background: var(--portal-surface);
+  color: var(--portal-ink);
+  border-color: var(--portal-border-strong);
+}
+.cockpit-light :is(input,textarea)::placeholder { color: #98a2b3; }
+.cockpit-light :is(input,select,textarea):focus {
+  border-color: var(--portal-focus);
+  box-shadow: 0 0 0 3px rgba(183,137,36,.12);
+  --tw-ring-color: transparent;
+}
+.cockpit-light :is(button,a):focus-visible {
+  outline: 2px solid var(--portal-focus);
+  outline-offset: 3px;
+}
+.cockpit-light #pin-modal { background: var(--portal-bg); }
+.cockpit-light #inspection-workspace { background: var(--portal-bg); }
+.cockpit-light .cockpit-brand-badge,
+.cockpit-light #avatar-glyph {
+  color: var(--portal-brand);
+  background: var(--portal-brand-soft);
+  border-color: #ead8a4;
+}
+.cockpit-light ::selection { background: #fde68a; color: var(--portal-ink); }

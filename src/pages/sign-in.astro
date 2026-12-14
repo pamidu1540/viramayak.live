@@ -1,0 +1,17 @@
+---
+import AuthPage from "../components/AuthPage.astro";
+import { SignIn } from "@clerk/astro/components";
+import AuthReturnRoute from "../components/AuthReturnRoute.astro";
+import { clerkAuthAppearance } from "../lib/clerk-brand";
+---
+
+<AuthPage title="Sign in">
+  <AuthReturnRoute />
+  <SignIn
+    routing="hash"
+    fallbackRedirectUrl="/tickets"
+    signUpFallbackRedirectUrl="/tickets"
+    withSignUp={true}
+    appearance={clerkAuthAppearance}
+  />
+</AuthPage>

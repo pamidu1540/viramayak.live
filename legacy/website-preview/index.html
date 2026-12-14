@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VIRAMAYAK'26</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+     <!-- NAVIGATION BAR -->
+
+    <nav class="navbar">
+
+
+            <!-- LOGO -->
+
+            <div class="logo">
+                <img src="assets/wiramayak-logo.png" alt="viramayak logo">
+            </div>
+
+
+            <!-- NAVIGATION LINKS -->
+
+            <div class="nav-links">
+
+                <a href="#hero">HOME</a>
+                <a href="#about">ABOUT</a>
+                <a href="#artists">ARTISTS</a>
+                <a href="#gallery">GALLERY</a>
+                <a href="#programme">SITH PAWURA</a>
+                <a href="#contact">CONTACT</a>
+
+            </div>
+
+
+            <!-- NAV TICKET BUTTON -->
+
+            <a href="#" class="nav-ticket">
+                GET TICKETS
+            </a>
+
+            <button class="menu-button" id="menuButton">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+
+    </nav>
+
+<div class="menu-backdrop" id="menuBackdrop"></div>
+
+<div class="mobile-menu" id="mobileMenu">
+
+    <div class="mobile-menu-header">
+
+        <span class="mobile-menu-title">MENU</span>
+
+        <button class="mobile-menu-close" id="menuClose">
+            &times;
+        </button>
+
+    </div>
+
+   <div class="mobile-menu-links">
+
+    <a href="#hero">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#artists">ARTISTS</a>
+    <a href="#gallery">GALLERY</a>
+    <a href="#programme">SITH PAWURA</a>
+    <a href="#contact">CONTACT</a>
+
+</div>
+
+    <a href="#" class="mobile-ticket">
+        GET TICKETS
+    </a>
+
+</div>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="hero">
+
+
+        <!-- BACKGROUND VIDEO -->
+
+        <video
+            id="backgroundVideo"
+            class="background-video"
+            autoplay
+            muted
+            loop
+            playsinline>
+
+            <source src="assets/13147019_1280_720_30fps.mp4" type="video/mp4">
+
+            Your browser does not support HTML5 video.
+
+        </video>
+
+
+        <!-- DARK OVERLAY -->
+
+        <div class="overlay"></div>
+
+
+
+
+        <!-- MAIN HERO CONTENT -->
+
+
+    <div class="hero-center">
+
+        <div class="main-logo">
+            <img src="assets/viramayak_logo.png" alt="VIRAMAYAK Main Logo">
+        </div>
+
+        <div class="hero-event-text">
+
+            <h1>VIRAMAYAK'26</h1>
+
+            <p class="hero-tagline">
+                AN EVENING OF MUSIC, RHYTHM & MEMORIES
+            </p>
+
+            <p class="hero-presented">
+                PRESENTED BY<br>
+                THE FACULTY OF ENGINEERING<br>
+                UNIVERSITY OF SRI JAYEWARDENEPURA
+            </p>
+
+        </div>
+
+        </div>
+
+
+
+        <!--
+
+        <div class="hero-content">
+
+
+            <p class="small-text">
+                UNIVERSITY OF SRI JAYEWARDENEPURA
+            </p>
+
+
+            <h1>
+                VIRAMAYAK'26
+            </h1>
+
+
+            <p class="description">
+                AN EVENING OF MUSIC & MEMORIES
+            </p>
+
+
+            <p class="date">
+                20 DECEMBER 2026
+            </p>
+
+
+            <a href="#" class="ticket-button">
+                GET TICKETS
+            </a>
+
+
+        </div>
+    
+    -->
+
+
+
+</section>
+
+
+
+    <!-- CONTENT -->
+<div class="cinematic-content reveal-layer">
+
+        <section class="event-info" id="countdown">
+
+    <div class="event-countdown">
+        <p class="section-label">THE NIGHT IS COMING</p>
+
+<h2 data-title="COUNTDOWN">COUNTDOWN</h2>
+
+<div class="countdown-title-line" aria-hidden="true">
+    <span></span>
+    <i></i>
+    <span></span>
+</div>
+
+<div class="countdown">
+            <div class="count-box">
+                <span id="days">00</span>
+                <small>DAYS</small>
+            </div>
+
+            <div class="count-box">
+                <span id="hours">00</span>
+                <small>HOURS</small>
+            </div>
+
+            <div class="count-box">
+                <span id="minutes">00</span>
+                <small>MINUTES</small>
+            </div>
+
+            <div class="count-box">
+                <span id="seconds">00</span>
+                <small>SECONDS</small>
+            </div>
+        </div>
+            <div class="event-meta">
+
+    <div class="event-meta-item">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 2v3M17 2v3M3 9h18M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2Z"/>
+        </svg>
+
+        <span>20 NOVEMBER 2026</span>
+
+    </div>
+
+
+    <div class="event-meta-item">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21s6-5.4 6-11a6 6 0 1 0-12 0c0 5.6 6 11 6 11Z"/>
+            <circle cx="12" cy="10" r="2"/>
+        </svg>
+
+        <span>FACULTY AUDITORIUM, MATHTHEGODA</span>
+
+    </div>
+
+
+    <div class="event-meta-item">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 2"/>
+        </svg>
+
+        <span>7:00 PM ONWARDS</span>
+
+    </div>
+
+</div>
+
+    </div>
+
+
+</section>
+
+<section class="about-section" id="about">
+
+    <div class="about-heading">
+        <p class="section-label">THE SOUND WITH A CAUSE</p>
+        <h2 data-title="ABOUT">ABOUT</h2>
+
+        <div class="about-title-line" aria-hidden="true">
+            <span></span>
+            <i></i>
+            <span></span>
+        </div>
+    </div>
+
+    <div class="about-content">
+
+        <div class="about-text">
+            <p>
+                VIRAMAYAK is the flagship musical concert organized by the
+                Faculty of Engineering undergraduates of University of Sri
+                Jayewardenepura. Featuring a full student-led orchestra,
+                dynamic choir arrangements, and guest appearances from
+                Sri Lanka’s leading musical icons, Viramayak blends
+                contemporary hits with timeless melodies.
+            </p>
+
+            <p>
+                Beyond the music, every ticket sold supports
+                <strong>Project Sith Paura</strong>, our initiative dedicated
+                to empowering underprivileged schools across Sri Lanka with
+                essential educational resources. Experience the sound with
+                the contribution to the cause.
+            </p>
+        </div>
+
+        <div class="about-image-wrap">
+            <div class="about-image-frame">
+                <img src="assets/mic.png" alt="Viramayak microphone">
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="artist-section" id="artists">
+    <div class="artist-container">
+
+        <div class="artist-image-wrap">
+            <div class="artist-image-frame">
+                <img src="assets/sanuka.avif" alt="Sanuka Wickramasinghe">
+            </div>
+        </div>
+
+        <div class="artist-text">
+
+    <div class="artist-heading">
+        <p class="artist-label">GUEST ARTIST</p>
+
+        <h2 data-title="ARTIST">ARTIST</h2>
+
+        <div class="artist-title-line" aria-hidden="true">
+            <span></span>
+            <i></i>
+            <span></span>
+        </div>
+    </div>
+
+            
+
+            <p>
+                <strong>Sanuka Wickramasinghe</strong>
+                is a celebrated Sri Lankan singer, songwriter, composer, and music producer
+                known for his distinctive voice, heartfelt lyrics, and contemporary approach to
+                Sinhala music. With a style that blends modern pop, acoustic elements, and
+                soulful melodies, Sanuka has established himself as one of the prominent voices
+                in Sri Lanka’s contemporary music scene.
+            </p>
+
+            <p>
+                A dynamic performer with genuine star power, Sanuka
+                brings both artistry and energy to every stage he takes. We're thrilled to
+                welcome him as our guest artist for Viramayak 2026, promising a night to
+                remember.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- GALLERY -->
+
+<section class="gallery-section" id="gallery">
+
+    <div class="gallery-orbit gallery-orbit-left"></div>
+    <div class="gallery-orbit gallery-orbit-right"></div>
+
+    <div class="gallery-heading">
+
+        <p class="gallery-kicker">
+            MOMENTS THAT LIVE ON
+        </p>
+
+        <h2 data-title="THE GALLERY">
+            THE GALLERY
+        </h2>
+
+        <div class="gallery-title-line">
+            <span></span>
+            <i></i>
+            <span></span>
+        </div>
+
+    </div>
+
+
+    <div class="gallery-slider">
+
+        <button
+            class="gallery-arrow gallery-prev"
+            id="galleryPrev"
+            type="button"
+            aria-label="Previous image">
+
+            <svg viewBox="0 0 24 24">
+                <path d="m15 18-6-6 6-6"/>
+            </svg>
+
+        </button>
+
+
+        <div class="gallery-track" id="galleryTrack">
+
+            <div class="gallery-card is-active">
+                <img src="assets/1.jpeg" alt="Viramayak gallery image 1">
+                
+            </div>
+
+            <div class="gallery-card">
+                <img src="assets/2.jpeg" alt="Viramayak gallery image 2">
+                
+            </div>
+
+            <div class="gallery-card">
+                <img src="assets/3.jpeg" alt="Viramayak gallery image 3">
+                
+            </div>
+
+            <div class="gallery-card">
+                <img src="assets/4.jpeg" alt="Viramayak gallery image 4">
+                
+            </div>
+
+            <div class="gallery-card">
+                <img src="assets/5.jpeg" alt="Viramayak gallery image 5">
+                
+            </div>
+
+            <div class="gallery-card">
+                <img src="assets/6.jpeg" alt="Viramayak gallery image 6">
+                
+            </div>
+
+        </div>
+
+
+        <button
+            class="gallery-arrow gallery-next"
+            id="galleryNext"
+            type="button"
+            aria-label="Next image">
+
+            <svg viewBox="0 0 24 24">
+                <path d="m9 18 6-6-6-6"/>
+            </svg>
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- PROGRAMME -->
+
+<!-- SITH PAWURA -->
+
+<section class="sith-paura-section" id="programme">
+
+    <div class="sith-paura-heading">
+
+        <p class="sith-paura-label">
+            CHARITABLE PROGRAM
+        </p>
+
+        <h2 data-title="SITH PAWURA">
+            SITH PAWURA
+        </h2>
+
+        <div class="sith-paura-title-line" aria-hidden="true">
+            <span></span>
+            <i></i>
+            <span></span>
+        </div>
+
+    </div>
+
+
+    <p class="sith-paura-description">
+        Sith Paura is a charity program built on the core principle of
+        empowering young minds, the project provides educational tools,
+        learning materials, and support to underprivileged school communities
+        across Sri Lanka. By joining us at <strong>Viramayak</strong>,
+        you directly fuel this vision—bringing light to young futures
+        through the power of music.
+    </p>
+
+
+    <div class="sith-paura-gallery" id="sithPauraGallery">
+
+        <!-- ROW 1 -->
+
+        <div class="sith-paura-card">
+            <img src="assets/sith1.jpeg" alt="Sith Paura moment 1">
+        </div>
+
+        <div class="sith-paura-card">
+            <img src="assets/sith2.jpeg" alt="Sith Paura moment 2">
+        </div>
+
+        <div class="sith-paura-card">
+            <img src="assets/sith3.jpeg" alt="Sith Paura moment 3">
+        </div>
+
+
+        <!-- ROW 2 -->
+
+        <div class="sith-paura-card">
+            <img src="assets/sith4.jpeg" alt="Sith Paura moment 4">
+        </div>
+
+        <div class="sith-paura-card">
+            <img src="assets/sith5.jpeg" alt="Sith Paura moment 5">
+        </div>
+
+        <div class="sith-paura-card">
+            <img src="assets/sith6.jpeg" alt="Sith Paura moment 6">
+        </div>
+
+
+        <!-- ROW 3 - hidden first -->
+
+        <div class="sith-paura-card sith-paura-extra">
+            <img data-src="assets/sith7.jpeg" alt="Sith Paura moment 7">
+        </div>
+
+        <div class="sith-paura-card sith-paura-extra">
+            <img data-src="assets/sith8.jpeg" alt="Sith Paura moment 8">
+        </div>
+
+        <div class="sith-paura-card sith-paura-extra">
+            <img data-src="assets/sith9.jpeg" alt="Sith Paura moment 9">
+        </div>
+
+
+        <!-- ROW 4 - hidden first -->
+
+        <div class="sith-paura-card sith-paura-extra">
+            <img data-src="assets/sith10.jpeg" alt="Sith Paura moment 10">
+        </div>
+
+        <div class="sith-paura-card sith-paura-extra">
+            <img data-src="assets/sith11.jpeg" alt="Sith Paura moment 11">
+        </div>
+
+        <div class="sith-paura-card sith-paura-extra">
+            <img data-src="assets/sith12.jpeg" alt="Sith Paura moment 12">
+        </div>
+
+    </div>
+
+
+    <div class="sith-paura-button-wrap">
+
+        <button
+            class="sith-paura-button"
+            id="sithPauraToggle"
+            type="button"
+            aria-expanded="false">
+
+            SEE MORE
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<section class="contact-section" id="contact">
+    <div class="contact-content">
+
+        <p class="contact-label">STAY CONNECTED</p>
+
+        <h2>CONTACT US</h2>
+
+        <p class="contact-description">
+            Follow VIRAMAYAK'26 and stay connected for the latest
+            updates, announcements and unforgettable moments.
+        </p>
+
+
+        <div class="social-links">
+
+            <!-- YOUTUBE -->
+            <a href="YOUR_YOUTUBE_LINK"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="YouTube">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M21.5 6.2a2.8 2.8 0 0 0-2-2C17.8 3.7 12 3.7 12 3.7s-5.8 0-7.5.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .5 5.8 2.8 2.8 0 0 0 2 2c1.7.5 7.5.5 7.5.5s5.8 0 7.5-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.5-5.8Z"/>
+                    <path d="m10 15 5-3-5-3v6Z"/>
+                </svg>
+
+            </a>
+
+
+            <!-- FACEBOOK -->
+            <a href="YOUR_FACEBOOK_LINK"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Facebook">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M14 8h3V4h-3c-3 0-5 2-5 5v3H6v4h3v6h4v-6h3l1-4h-4V9c0-.6.4-1 1-1Z"/>
+                </svg>
+
+            </a>
+
+
+            <!-- INSTAGRAM -->
+            <a href="YOUR_INSTAGRAM_LINK"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Instagram">
+
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="3" width="18" height="18" rx="5"/>
+                    <circle cx="12" cy="12" r="4"/>
+                    <circle cx="17.5" cy="6.5" r="1"/>
+                </svg>
+
+            </a>
+
+
+            <!-- TIKTOK -->
+            <a href="YOUR_TIKTOK_LINK"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="TikTok">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M15 3v11.2a4.8 4.8 0 1 1-4-4.7"/>
+                    <path d="M15 3c.6 3 2.3 4.8 5 5"/>
+                </svg>
+
+            </a>
+
+        </div>
+
+
+        <div class="contact-bottom">
+
+            <span>VIRAMAYAK'26</span>
+
+            <span>
+                FACULTY OF ENGINEERING · UNIVERSITY OF SRI JAYEWARDENEPURA
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+</div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

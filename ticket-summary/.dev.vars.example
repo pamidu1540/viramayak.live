@@ -1,0 +1,6 @@
+# Configure DB and INVENTORY bindings separately in Wrangler.
+MAINTENANCE_MODE=false
+PORTAL_LOCAL_PREVIEW=false
+PORTAL_PIN=
+PORTAL_SESSION_KEY=
+PORTAL_STAFF_MAP={}

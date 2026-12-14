@@ -1,0 +1,28 @@
+{
+  "$schema": "../../backend/viramayak-backbone/node_modules/wrangler/config-schema.json",
+  "name": "viramayak-observability",
+  "main": "src/index.mjs",
+  "workers_dev": true,
+  "compatibility_date": "2026-10-24",
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true, "head_sampling_rate": 0.1 },
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true,
+      "head_sampling_rate": 1,
+      "persist": true
+    }
+  },
+  "vars": {
+    "CLOUDFLARE_ACCOUNT_ID": "REPLACE_WITH_DEPLOYMENT_VALUE",
+    "VIRAMAYAK_D1_DATABASE_ID": "00000000-0000-0000-0000-000000000000",
+    "VIRAMAYAK_QUEUE_ID": "REPLACE_WITH_DEPLOYMENT_VALUE",
+    "VIRAMAYAK_DLQ_ID": "REPLACE_WITH_DEPLOYMENT_VALUE",
+    "VIRAMAYAK_R2_BUCKET": "viramayak-slips",
+    "DATADOG_SITE": "us5"
+  },
+  "triggers": {
+    "crons": ["*/5 * * * *"]
+  }
+}

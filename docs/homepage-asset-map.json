@@ -1,0 +1,117 @@
+[
+  {
+    "key": "brandMark",
+    "legacyUrl": "/assets/viramayak_logo.png",
+    "source": "src/assets/brand/viramayak-mark.png"
+  },
+  {
+    "key": "brandWordmark",
+    "legacyUrl": "/assets/wiramayak-logo2.png",
+    "source": "src/assets/brand/viramayak-wordmark.png"
+  },
+  {
+    "key": "universityLogo",
+    "legacyUrl": "/assets/usjp-logo-500x500.png",
+    "source": "src/assets/brand/university-of-sri-jayewardenepura.png"
+  },
+  {
+    "key": "sanuka",
+    "legacyUrl": "/assets/sanuka2.png",
+    "source": "src/assets/artists/sanuka-wickramasinghe.png"
+  },
+  {
+    "key": "microphone",
+    "legacyUrl": "/assets/mic2.png",
+    "source": "src/assets/home/microphone.png"
+  },
+  {
+    "key": "concert1",
+    "legacyUrl": "/assets/1.jpeg",
+    "source": "src/assets/gallery/concert/concert-01.jpg"
+  },
+  {
+    "key": "concert2",
+    "legacyUrl": "/assets/2.jpeg",
+    "source": "src/assets/gallery/concert/concert-02.jpg"
+  },
+  {
+    "key": "concert3",
+    "legacyUrl": "/assets/3.jpeg",
+    "source": "src/assets/gallery/concert/concert-03.jpg"
+  },
+  {
+    "key": "concert4",
+    "legacyUrl": "/assets/4.jpeg",
+    "source": "src/assets/gallery/concert/concert-04.jpg"
+  },
+  {
+    "key": "concert5",
+    "legacyUrl": "/assets/5.jpeg",
+    "source": "src/assets/gallery/concert/concert-05.jpg"
+  },
+  {
+    "key": "concert6",
+    "legacyUrl": "/assets/6.jpeg",
+    "source": "src/assets/gallery/concert/concert-06.jpg"
+  },
+  {
+    "key": "sithPawura1",
+    "legacyUrl": "/assets/New folder (2)/1.jpeg",
+    "source": "src/assets/gallery/sith-pawura/sith-pawura-01.jpg"
+  },
+  {
+    "key": "sithPawura2",
+    "legacyUrl": "/assets/New folder (2)/2.jpeg",
+    "source": "src/assets/gallery/sith-pawura/sith-pawura-02.jpg"
+  },
+  {
+    "key": "sithPawura3",
+    "legacyUrl": "/assets/New folder (2)/3.jpeg",
+    "source": "src/assets/gallery/sith-pawura/sith-pawura-03.jpg"
+  },
+  {
+    "key": "sithPawura4",
+    "legacyUrl": "/assets/New folder (2)/4.jpeg",
+    "source": "src/assets/gallery/sith-pawura/sith-pawura-04.jpg"
+  },
+  {
+    "key": "sithPawura5",
+    "legacyUrl": "/assets/New folder (2)/5.jpeg",
+    "source": "src/assets/gallery/sith-pawura/sith-pawura-05.jpg"
+  },
+  {
+    "key": "sithPawura6",
+    "legacyUrl": "/assets/New folder (2)/6.jpg",
+    "source": "src/assets/gallery/sith-pawura/sith-pawura-06.jpg"
+  },
+  {
+    "key": "sithPawura7",
+    "legacyUrl": "/assets/New folder (2)/7.jpeg",
+    "source": "src/assets/gallery/sith-pawura/sith-pawura-07.jpg"
+  },
+  {
+    "key": "sithPawura8",
+    "legacyUrl": "/assets/New folder (2)/8.jpg",
+    "source": "src/assets/gallery/sith-pawura/sith-pawura-08.jpg"
+  },
+  {
+    "key": "sithPawura9",
+    "legacyUrl": "/assets/New folder (2)/9.jpeg",
+    "source": "src/assets/gallery/sith-pawura/sith-pawura-09.jpg"
+  },
+  {
+    "key": "sithPawura10",
+    "legacyUrl": "/assets/New folder (2)/10.jpeg",
+    "source": "src/assets/gallery/sith-pawura/sith-pawura-10.jpg"
+  },
+  {
+    "key": "sithPawura11",
+    "legacyUrl": "/assets/New folder (2)/11.jpeg",
+    "source": "src/assets/gallery/sith-pawura/sith-pawura-11.jpg"
+  },
+  {
+    "key": "sithPawura12",
+    "legacyUrl": "/assets/New folder (2)/12.jpg",
+    "source": "src/assets/gallery/sith-pawura/sith-pawura-12.jpg"
+  }
+]

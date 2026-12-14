@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    
+    <!-- Outer Shield / Badge Contour -->
+    <path
+        android:fillColor="#D4AF37"
+        android:pathData="M54,24 L76,32 C76,56 64,68 54,74 C44,68 32,56 32,32 Z" />
+
+    <!-- Inner Dark Core -->
+    <path
+        android:fillColor="#0D0D12"
+        android:pathData="M54,28 L72,35 C72,54 62,64 54,69 C46,64 36,54 36,35 Z" />
+
+    <!-- Stylized V / Gate Symbol in Rich Gold -->
+    <path
+        android:fillColor="#E2C468"
+        android:pathData="M43,39 L54,61 L65,39 L59.5,39 L54,50 L48.5,39 Z" />
+
+    <!-- Scanner Target Top-Left Corner -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#E2C468"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M27,33 L27,27 L33,27" />
+
+    <!-- Scanner Target Top-Right Corner -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#E2C468"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M75,27 L81,27 L81,33" />
+
+    <!-- Scanner Target Bottom-Left Corner -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#E2C468"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M27,75 L27,81 L33,81" />
+
+    <!-- Scanner Target Bottom-Right Corner -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#E2C468"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M75,81 L81,81 L81,75" />
+
+    <!-- Modern Optical Pass Beam -->
+    <path
+        android:fillColor="#D4AF37"
+        android:pathData="M40,78 L68,78 L67,80 L41,80 Z" />
+</vector>

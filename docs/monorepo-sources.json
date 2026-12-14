@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "destination": "viramayak.live",
+  "branch": "monorepo/consolidation",
+  "sources": [
+    {
+      "name": "viramayak.live",
+      "sourcePath": "frontend/viramayak.live",
+      "destinationPath": ".",
+      "origin": "https://github.com/pamidu1540/viramayak.live.git",
+      "sourceCommit": "898b38df88e478153d605d36d8b64a8fc8a7edbc",
+      "uncommittedPathCount": 25,
+      "importMode": "current-working-tree-snapshot"
+    },
+    {
+      "name": "viramayak-backbone",
+      "sourcePath": "backend/viramayak-backbone",
+      "destinationPath": "backend/viramayak-backbone",
+      "origin": "https://github.com/pamidu1540/viramayak-backbone.git",
+      "sourceCommit": "07dbb063bd9a614ca9e0d115609ba61d54343c8d",
+      "uncommittedPathCount": 8,
+      "importMode": "current-working-tree-snapshot"
+    },
+    {
+      "name": "viramayak-ops",
+      "sourcePath": "backend/viramayak-ops",
+      "destinationPath": "backend/viramayak-ops",
+      "origin": "https://github.com/pamidu1540/viramayak-ops.git",
+      "sourceCommit": "a176d6685f808cb02c7fda9d1dc9b1849f0072e4",
+      "uncommittedPathCount": 21,
+      "importMode": "current-working-tree-snapshot"
+    },
+    {
+      "name": "viramayak-website",
+      "sourcePath": "frontend/viramayak-website",
+      "destinationPath": "apps/viramayak-website",
+      "origin": "https://github.com/pamidu1540/viramayak-website-preview.git",
+      "sourceCommit": "45a60b4b8630833f4ea1981efcec5f074cadb722",
+      "uncommittedPathCount": 56,
+      "importMode": "current-working-tree-snapshot"
+    },
+    {
+      "name": "viramayak-gatepass",
+      "sourcePath": "mobile/viramayak-gatepass",
+      "destinationPath": "mobile/viramayak-gatepass",
+      "origin": "https://github.com/pamidu1540/viramayak-gatepass.git",
+      "sourceCommit": "69153481a59522a376abf34ee60c8fcaf7cfdf21",
+      "uncommittedPathCount": 0,
+      "importMode": "current-working-tree-snapshot"
+    },
+    {
+      "name": "viramayak-observability",
+      "sourcePath": "backend/viramayak-observability",
+      "destinationPath": "services/viramayak-observability",
+      "origin": null,
+      "sourceCommit": null,
+      "uncommittedPathCount": null,
+      "importMode": "workspace-source-snapshot"
+    }
+  ],
+  "consolidationStatus": "merged",
+  "localPublicationBranch": "public/clean-source",
+  "note": "Historical import provenance; sourceCommit and uncommittedPathCount describe the import, not current build or deployment state."
+}

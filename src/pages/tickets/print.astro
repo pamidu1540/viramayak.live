@@ -1,0 +1,233 @@
+---
+// Standalone Printable A4 Ticket Voucher Page
+// Renders 4-up vouchers with dashed scissor lines and vector QR codes for physical printing
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Print Passes | VIRAMAYAK 2026</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Preconnect to Honeybadger telemetry endpoints -->
+    <link rel="preconnect" href="https://api.honeybadger.io" crossorigin />
+    <link rel="dns-prefetch" href="https://js.honeybadger.io" />
+
+    <!-- Honeybadger Error Monitoring & Observability -->
+    <script
+      is:inline
+      src="https://js.honeybadger.io/v6.17/honeybadger.min.js"
+      type="text/javascript"
+    ></script>
+    <script
+      is:inline
+      define:vars={{
+        honeybadgerApiKey:
+          import.meta.env.PUBLIC_HONEYBADGER_API_KEY || "",
+      }}
+    >
+// BEGIN GENERATED NOTICE FILTER
+// Canonical browser filter; run scripts/sync-viramayak-observability.cjs after edits.
+function filterViramayakNotice(notice) {
+  if (notice.context && (notice.context.expected === true || notice.context.cancelledByUser === true)) return false;
+  if (/^ResizeObserver loop (limit exceeded|completed with undelivered notifications)/.test(notice.message || "")) return false;
+  const origin = (notice.backtrace && notice.backtrace[0] && notice.backtrace[0].file) || "";
+  if (/^(chrome|moz|safari)-extension:\/\//.test(origin)) return false;
+  const sensitive = /authorization|cookie|password|secret|token|signature|apikey|session|credential|email|phone|attendeename|qrpayload|ocrtext/i;
+  function scrub(value, depth) {
+    if (depth > 6) return "[TRUNCATED]";
+    if (typeof value === "string") return value
+      .replace(/Bearer\s+\S+/gi, "Bearer [REDACTED]")
+      .replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, "[REDACTED_EMAIL]")
+      .replace(/https?:\/\/[^\s<>"']+/gi, function (raw) {
+        try { const url = new URL(raw); url.search = ""; url.hash = ""; url.username = ""; url.password = ""; return url.toString(); }
+        catch { return "[REDACTED_URL]"; }
+      })
+      .replace(/\b(pin|token|password|secret|signature|api[_-]?key)\s*[:=]\s*[^\s,;]+/gi, "$1=[REDACTED]")
+      .slice(0, 2000);
+    if (Array.isArray(value)) return value.slice(0, 50).map(function (item) { return scrub(item, depth + 1); });
+    if (value && typeof value === "object") {
+      const out = {};
+      Object.keys(value).slice(0, 100).forEach(function (key) {
+        const name = key.replace(/[^a-z0-9]/gi, "").toLowerCase();
+        out[key] = (["pin", "nic", "body"].includes(name) || name.startsWith("pin") || name.endsWith("pin") || sensitive.test(name))
+          ? "[REDACTED]" : scrub(value[key], depth + 1);
+      });
+      return out;
+    }
+    return value;
+  }
+  ["context", "params", "message", "url", "stack", "backtrace", "breadcrumbs", "headers", "request", "causes"].forEach(function (key) {
+    if (notice[key]) notice[key] = scrub(notice[key], 0);
+  });
+  return true;
+}
+// END GENERATED NOTICE FILTER
+if (typeof window !== "undefined" && window.Honeybadger && honeybadgerApiKey) {
+        window.Honeybadger.configure({
+          apiKey: honeybadgerApiKey,
+          environment: "production",
+          enableUncaught: true,
+          enableUnhandledRejection: true,
+          breadcrumbsEnabled: true,
+          revision: "2026.1.0",
+        });
+ window.Honeybadger.beforeNotify(filterViramayakNotice);
+      }
+    </script>
+    <style>
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+      * {
+        box-sizing: border-box;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #f6f7f9;
+        color: #0f172a;
+      }
+      .print-container {
+        max-width: 210mm;
+        margin: 20px auto;
+        background: #ffffff;
+        padding: 10mm;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      }
+      .no-print-toolbar {
+        max-width: 210mm;
+        margin: 20px auto 0 auto;
+        background: #ffffff;
+        color: #101828;
+        padding: 14px 20px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 4px 14px rgba(16, 24, 40, 0.06);
+      }
+      .btn-print {
+        background: #111827;
+        color: #ffffff;
+        border: none;
+        padding: 9px 20px;
+        border-radius: 8px;
+        font-weight: 800;
+        font-size: 13px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: background 0.15s ease;
+      }
+      .btn-print:hover {
+        background: #253047;
+      }
+      .btn-back {
+        color: #667085;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 600;
+        transition: color 0.15s;
+      }
+      .btn-back:hover {
+        color: #101828;
+      }
+      .page-sheet {
+        max-width: 210mm;
+        margin: 0 auto;
+        background: white;
+      }
+      .page-sheet + .page-sheet {
+        margin-top: 24px;
+        padding-top: 24px;
+        border-top: 2px dashed #cbd5e1;
+      }
+      @media print {
+        body {
+          background: #ffffff !important;
+        }
+        .no-print-toolbar {
+          display: none !important;
+        }
+        .print-container {
+          margin: 0 !important;
+          padding: 0 !important;
+          box-shadow: none !important;
+          border-radius: 0 !important;
+          max-width: none !important;
+        }
+        .page-sheet {
+          page-break-after: always;
+          break-after: page;
+          height: 297mm;
+          margin: 0 !important;
+          padding: 0 !important;
+          border: none !important;
+          max-width: none !important;
+        }
+        .page-sheet:last-child {
+          page-break-after: auto;
+          break-after: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Non-printable Top Bar -->
+    <div class="no-print-toolbar">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <a href="/my-tickets" class="btn-back">
+          &larr; Back to My Tickets
+        </a>
+        <span style="color: #334155;">|</span>
+        <span style="font-size: 13px; font-weight: 700;">
+          VIRAMAYAK 2026 Official Printable Voucher Sheet (A4)
+        </span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <button onclick="window.print()" class="btn-print">
+          Print / Save PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- Main A4 Print Container -->
+    <div id="print-container" class="print-container">
+      <div id="loading" style="padding: 60px 20px; text-align: center; color: #64748B;">
+        <div style="width: 32px; height: 32px; border: 3px solid #0284C7; border-top-color: transparent; border-radius: 50%; margin: 0 auto 16px auto; animation: spin 0.8s linear infinite;"></div>
+        <div style="font-weight: 600; font-size: 14px;">
+          Preparing official admission passes for printing...
+        </div>
+      </div>
+    </div>
+
+    <style>
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+
+    <script>
+      import "../../scripts/ticket-print";
+    </script>
+  </body>
+</html>

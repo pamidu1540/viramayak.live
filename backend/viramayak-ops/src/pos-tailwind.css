@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@import "./pos-polish.css";
+@source "./pages/index.astro";
+@source "./pos-client.js";
+
+@layer base {
+  body {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  .font-display {
+    font-family: "Space Grotesk", sans-serif;
+  }
+}
+
+@layer components {
+/* Custom Scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+    .seat-btn {
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .seat-btn:hover:not(:disabled) {
+      transform: scale(1.12);
+      z-index: 10;
+    }
+    .seat-square {
+      user-select: none;
+      cursor: pointer;
+      font-family: ui-monospace, monospace;
+      transition: all 0.12s ease;
+    }
+    @keyframes pulseSectionGlow {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(217, 119, 6, 0);
+      }
+      50% {
+        box-shadow: 0 0 0 8px rgba(217, 119, 6, 0.45);
+      }
+    }
+    .target-section-pulse {
+      animation: pulseSectionGlow 1.6s ease-in-out;
+    }
+    @keyframes pulseComfortGlow {
+      0%, 100% {
+        box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.35), 0 0 22px rgba(5, 150, 105, 0.25);
+      }
+      50% {
+        box-shadow: 0 0 0 6px rgba(5, 150, 105, 0.75), 0 0 32px rgba(5, 150, 105, 0.45);
+      }
+    }
+    .persistent-section-focus {
+      outline: 3px solid #059669 !important;
+      border-radius: 1rem !important;
+      background-color: rgba(236, 253, 245, 0.6) !important;
+      animation: pulseComfortGlow 2.4s infinite ease-in-out !important;
+    }
+}

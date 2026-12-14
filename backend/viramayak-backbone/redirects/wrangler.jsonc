@@ -1,0 +1,24 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "viramayak-canonical-redirects",
+  "account_id": "5fde9237b9e551b579b5c16857f9f3ed",
+  "main": "index.js",
+  "compatibility_date": "2026-10-10",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "www.viramayak.live/*", "zone_name": "viramayak.live" },
+    { "pattern": "m.viramayak.live/*", "zone_name": "viramayak.live" },
+    { "pattern": "tickets.viramayak.live/*", "zone_name": "viramayak.live" }
+  ],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": false,
+      "persist": true
+    },
+    "traces": { "enabled": true, "head_sampling_rate": 0.01, "persist": true }
+  }
+}

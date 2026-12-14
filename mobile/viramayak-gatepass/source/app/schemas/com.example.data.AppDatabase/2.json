@@ -1,0 +1,105 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 2,
+    "identityHash": "f1a6bba962a0ebe5a8ea7fdf80f6f516",
+    "entities": [
+      {
+        "tableName": "tickets",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`qrPayload` TEXT NOT NULL, `ticket_id` TEXT NOT NULL, `reference_code` TEXT NOT NULL, `token` TEXT NOT NULL, `seat_number` TEXT NOT NULL, `attendeeName` TEXT NOT NULL, `ticketCategory` TEXT NOT NULL, `isScanned` INTEGER NOT NULL, `scannedAt` TEXT, `scannedGate` TEXT, `isPendingSync` INTEGER NOT NULL, `sync_conflict` TEXT, PRIMARY KEY(`qrPayload`))",
+        "fields": [
+          {
+            "fieldPath": "qrPayload",
+            "columnName": "qrPayload",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ticketId",
+            "columnName": "ticket_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "referenceCode",
+            "columnName": "reference_code",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "token",
+            "columnName": "token",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "seatNumber",
+            "columnName": "seat_number",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "attendeeName",
+            "columnName": "attendeeName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ticketCategory",
+            "columnName": "ticketCategory",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isScanned",
+            "columnName": "isScanned",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "scannedAt",
+            "columnName": "scannedAt",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "scannedGate",
+            "columnName": "scannedGate",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "isPendingSync",
+            "columnName": "isPendingSync",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "syncConflict",
+            "columnName": "sync_conflict",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "qrPayload"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_tickets_ticket_id",
+            "unique": true,
+            "columnNames": [
+              "ticket_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_tickets_ticket_id` ON `${TABLE_NAME}` (`ticket_id`)"
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'f1a6bba962a0ebe5a8ea7fdf80f6f516')"
+    ]
+  }
+}

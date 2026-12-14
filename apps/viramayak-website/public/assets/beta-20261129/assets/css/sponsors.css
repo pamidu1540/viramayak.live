@@ -1,0 +1,642 @@
+/**
+ * VIRAMAYAK'26 — Official Sponsors & Partners Stylesheet
+ *
+ * DESIGN RULES ENFORCED:
+ *   1. Logos on white / very light cards (#ffffff), NEVER on the dark page background.
+ *   2. NO greyscale-until-hover. Logos always displayed in full, vivid colour.
+ *   3. Every tier collapses to ONE column on mobile (max-width: 640px). Responsive for tablet.
+ *   4. Descriptions are optional: missing descriptions collapse cleanly without empty gaps.
+ *   5. Full accessibility: strong contrast, visible focus rings, aria labels.
+ */
+
+/* 1. CSS VARIABLES & THEME TOKENS */
+:root {
+  --sp-gold: #e8c56a;
+  --sp-gold-light: #f5df9b;
+  --sp-gold-dark: #b8933b;
+  --sp-gold-dim: rgba(232, 197, 106, 0.15);
+  --sp-gold-glow: rgba(232, 197, 106, 0.25);
+  --sp-card-bg: #ffffff;
+  --sp-card-bg-light: #fbfbfb;
+  --sp-card-border: rgba(232, 197, 106, 0.28);
+  --sp-card-border-hover: #e8c56a;
+  --sp-card-shadow: 0 10px 30px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.12);
+  --sp-card-shadow-hover: 0 18px 42px rgba(0, 0, 0, 0.55), 0 0 28px rgba(232, 197, 106, 0.28);
+  --sp-text-main: #181c24;
+  --sp-text-desc: #454d5d;
+  --sp-font-serif: 'Cinzel', serif;
+  --sp-font-sans: 'Poppins', sans-serif;
+}
+
+/* 2. REUSABLE SPONSOR CARD */
+.sponsor-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background: var(--sp-card-bg);
+  border: 1px solid var(--sp-card-border);
+  border-radius: 18px;
+  padding: 24px 28px;
+  box-shadow: var(--sp-card-shadow);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.28s ease;
+  overflow: hidden;
+  outline: none;
+  cursor: pointer;
+  width: 100%;
+}
+
+/* NO greyscale! Always full colour */
+.sponsor-card img,
+.sponsor-card .sponsor-logo-img {
+  filter: none !important;
+  -webkit-filter: none !important;
+  opacity: 1 !important;
+}
+
+/* Hover & Focus States */
+.sponsor-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--sp-card-border-hover);
+  box-shadow: var(--sp-card-shadow-hover);
+}
+
+.sponsor-card:focus-visible {
+  outline: 2px solid var(--sp-gold);
+  outline-offset: 4px;
+}
+
+/* External Link Arrow Indicator (Discreet top right) */
+.sponsor-card-ext {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(24, 28, 36, 0.04);
+  color: #7b8290;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.sponsor-card:hover .sponsor-card-ext {
+  background: var(--sp-gold-dim);
+  color: var(--sp-gold-dark);
+  transform: translate(2px, -2px);
+}
+
+/* Logo Box (White card padding & containment) */
+.sponsor-logo-box {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  min-height: var(--logo-max-h, 48px);
+}
+
+.sponsor-logo-img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Role Label Badge (Event Partners) */
+.sponsor-role-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  padding: 4px 14px;
+  background: rgba(232, 197, 106, 0.14);
+  border: 1px solid rgba(232, 197, 106, 0.45);
+  border-radius: 50px;
+}
+
+.sponsor-role-badge span {
+  font-family: var(--sp-font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #8c640e;
+}
+
+/* Description Block */
+.sponsor-desc-wrap {
+  width: 100%;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(0, 0, 0, 0.07);
+}
+
+.sponsor-description {
+  font-family: var(--sp-font-sans);
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: var(--sp-text-desc);
+  text-align: center;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* When description is omitted, card collapses cleanly without empty gap */
+.sponsor-card.no-description {
+  padding: 20px 24px;
+}
+
+.sponsor-card.no-description .sponsor-desc-wrap {
+  display: none !important;
+}
+
+/* 3. CLEARLY MARKED PLACEHOLDER CARD (When logo is pending/missing) */
+.sponsor-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  width: 100%;
+  min-height: var(--ph-height, 48px);
+}
+
+.sponsor-placeholder-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(232, 197, 106, 0.16);
+  color: #9c6e0c;
+}
+
+.sponsor-placeholder-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+}
+
+.sponsor-placeholder-name {
+  font-family: var(--sp-font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #1a202c;
+  line-height: 1.3;
+}
+
+.sponsor-placeholder-badge {
+  display: inline-block;
+  font-family: var(--sp-font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #8c640e;
+  background: #fbf5e6;
+  border: 1px dashed rgba(232, 197, 106, 0.7);
+  padding: 2px 10px;
+  border-radius: 12px;
+}
+
+/* Specific Tier Tweaks */
+.sponsor-tier--platinum.sponsor-card {
+  padding: 34px 38px;
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.sponsor-tier--platinum .sponsor-placeholder-name {
+  font-size: 20px;
+}
+
+.sponsor-tier--platinum .sponsor-description {
+  font-size: 14.5px;
+  line-height: 1.68;
+}
+
+.sponsor-tier--gold.sponsor-card {
+  padding: 30px 34px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.sponsor-tier--gold .sponsor-description {
+  font-size: 14px;
+}
+
+/* 4. FULL SPONSORS PAGE LAYOUT (/sponsors) */
+.sponsors-page-body {
+  background: #000000;
+  color: #ffffff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.sponsors-page-header {
+  padding: 130px 6% 40px;
+  text-align: center;
+  position: relative;
+  z-index: 5;
+}
+
+.sponsors-page-kicker {
+  font-family: var(--sp-font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--sp-gold);
+  margin-bottom: 14px;
+}
+
+.sponsors-page-title {
+  font-family: var(--sp-font-serif);
+  font-size: clamp(32px, 5vw, 60px);
+  font-weight: 800;
+  letter-spacing: clamp(4px, 0.8vw, 10px);
+  line-height: 1.15;
+  color: #ffffff;
+  margin: 0 auto 20px;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.75);
+}
+
+.sponsors-page-lead {
+  font-family: var(--sp-font-sans);
+  font-size: clamp(14px, 1.8vw, 17px);
+  font-weight: 300;
+  line-height: 1.7;
+  max-width: 760px;
+  margin: 0 auto;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Tiers Container */
+.sponsors-tiers-container {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 20px 5% 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+/* Individual Tier Section */
+.sponsor-tier-section {
+  width: 100%;
+  position: relative;
+}
+
+.sponsor-tier-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.sponsor-tier-label {
+  font-family: var(--sp-font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--sp-gold);
+  margin-bottom: 8px;
+}
+
+.sponsor-tier-title {
+  font-family: var(--sp-font-serif);
+  font-size: clamp(20px, 3vw, 32px);
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #ffffff;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.sponsor-tier-line {
+  width: min(280px, 60vw);
+  margin: 14px auto 0;
+  display: grid;
+  grid-template-columns: 1fr 6px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.sponsor-tier-line span {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--sp-gold));
+}
+
+.sponsor-tier-line span:last-child {
+  background: linear-gradient(90deg, var(--sp-gold), transparent);
+}
+
+.sponsor-tier-line i {
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--sp-gold);
+  transform: rotate(45deg);
+}
+
+/* Grid Layouts per Cards-per-row */
+.sponsor-tier-grid {
+  display: grid;
+  gap: 24px;
+  width: 100%;
+  align-items: stretch;
+}
+
+.grid-cols-1 {
+  grid-template-columns: 1fr;
+}
+
+.grid-cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-cols-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* Separate Event Partners Band Below Tiers */
+.sponsors-separate-band-wrap {
+  width: 100%;
+  margin-top: 20px;
+  padding: 60px 0 80px;
+  background: radial-gradient(circle at center, rgba(232, 197, 106, 0.06) 0%, rgba(5, 8, 25, 0.6) 70%, transparent 100%);
+  border-top: 1px solid rgba(232, 197, 106, 0.2);
+  border-bottom: 1px solid rgba(232, 197, 106, 0.2);
+}
+
+.sponsor-separate-band {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+/* 5. HOMEPAGE SPONSORS SECTION (Above Footer) */
+.sponsors-section {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100%;
+  padding: 100px 5% 110px;
+  position: relative;
+  z-index: 20;
+}
+
+.homepage-sponsors-inner {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+}
+
+.homepage-tier-band {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.homepage-tier-subtitle {
+  font-family: var(--sp-font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--sp-gold);
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.homepage-tier-grid {
+  width: 100%;
+  display: grid;
+  gap: 24px;
+}
+
+.homepage-sponsors-action {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.all-partners-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 34px;
+  font-family: var(--sp-font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #000000;
+  background: linear-gradient(135deg, #e8c56a 0%, #f7e2a9 50%, #d8ae4f 100%);
+  border: 1px solid #f7e2a9;
+  border-radius: 50px;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(232, 197, 106, 0.35);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, filter 0.28s ease;
+}
+
+.all-partners-button:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 32px rgba(232, 197, 106, 0.5);
+  filter: brightness(1.08);
+}
+
+.all-partners-button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
+/* 6. SITEWIDE FOOTER SPONSOR (Placement 3) */
+.contact-footer-sponsors {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 30px 0 20px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(232, 197, 106, 0.15);
+}
+
+.footer-sponsor-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-sponsor-label {
+  font-family: var(--sp-font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--sp-gold);
+}
+
+.sponsor-card--footer {
+  padding: 8px 20px;
+  border-radius: 12px;
+  max-width: 200px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+.sponsor-card--footer .sponsor-logo-box {
+  padding: 4px 6px;
+  min-height: 32px;
+}
+
+.sponsor-card--footer .sponsor-card-ext {
+  display: none;
+}
+
+.sponsor-card--footer .sponsor-placeholder-name {
+  font-size: 12px;
+}
+
+.sponsor-card--footer .sponsor-placeholder-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.sponsor-card--footer .sponsor-placeholder-badge {
+  font-size: 8px;
+  padding: 1px 6px;
+}
+
+/* 7. TICKET / REGISTRATION CTA PLACEMENT (Placement 4) */
+.ticket-cta-sponsor-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  width: 100%;
+}
+
+.ticket-cta-sponsor-label {
+  font-family: var(--sp-font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--sp-gold);
+  text-align: center;
+}
+
+.ticket-cta-sponsor-card-box {
+  width: 100%;
+  max-width: 320px;
+}
+
+.sponsor-card--cta {
+  padding: 12px 20px;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.sponsor-card--cta .sponsor-logo-box {
+  min-height: 40px;
+  padding: 6px 10px;
+}
+
+.sponsor-card--cta .sponsor-role-badge {
+  margin-bottom: 6px;
+  padding: 2px 10px;
+}
+
+.sponsor-card--cta .sponsor-role-badge span {
+  font-size: 9.5px;
+  letter-spacing: 1px;
+}
+
+/* 8. RESPONSIVE BREAKPOINTS (Tablet & Mobile Collapse) */
+
+/* Tablet View: max-width 992px */
+@media (max-width: 992px) {
+  .grid-cols-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-cols-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sponsors-tiers-container {
+    gap: 48px;
+  }
+}
+
+/* Mobile View: max-width 640px — RULE: EVERY ROW COLLAPSES TO ONE COLUMN */
+@media (max-width: 640px) {
+  .sponsor-tier-grid,
+  .grid-cols-1,
+  .grid-cols-2,
+  .grid-cols-3,
+  .grid-cols-4,
+  .homepage-tier-grid {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+
+  .sponsor-card {
+    padding: 20px 20px;
+    border-radius: 14px;
+  }
+
+  .sponsor-tier--platinum.sponsor-card,
+  .sponsor-tier--gold.sponsor-card {
+    padding: 24px 20px;
+  }
+
+  .sponsors-page-header {
+    padding: 100px 5% 30px;
+  }
+
+  .sponsors-tiers-container {
+    gap: 40px;
+    padding: 10px 4% 50px;
+  }
+
+  .sponsors-separate-band-wrap {
+    padding: 40px 0 60px;
+  }
+
+  .sponsor-placeholder-name {
+    font-size: 14px;
+  }
+
+  .all-partners-button {
+    padding: 12px 28px;
+    font-size: 12px;
+    width: 100%;
+    max-width: 280px;
+  }
+}

@@ -1,0 +1,11 @@
+---
+import { facebookPreviewImage } from "../lib/brand";
+const url = new URL(facebookPreviewImage.path, Astro.site || "https://viramayak.live").href;
+---
+
+<meta property="og:image" content={url} />
+<meta property="og:image:secure_url" content={url} />
+<meta property="og:image:type" content={facebookPreviewImage.type} />
+<meta property="og:image:width" content={String(facebookPreviewImage.width)} />
+<meta property="og:image:height" content={String(facebookPreviewImage.height)} />
+<meta property="og:image:alt" content={facebookPreviewImage.alt} />

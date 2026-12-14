@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/tickets", "/tickets/*", "/ticket", "/ticket/", "/indexnow-key.txt"],
+  "exclude": []
+}

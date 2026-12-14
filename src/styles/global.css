@@ -1,0 +1,643 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cinzel", serif;
+  --font-sans: "Poppins", sans-serif;
+  --color-gold-300: #f5d77f;
+  --color-gold-400: #e8c56a;
+  --color-gold-500: #cb910a;
+  --color-gold-600: #b37d09;
+}
+
+:root {
+  --bg-dark: #050408;
+  --card-bg: rgba(16, 12, 22, 0.85);
+  --card-border: rgba(232, 197, 106, 0.18);
+  --gold-primary: #e8c56a;
+  --gold-accent: #cb910a;
+  --text-primary: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.65);
+  --text-dim: rgba(255, 255, 255, 0.4);
+}
+
+.font-cinzel {
+  font-family: "Cinzel", serif;
+  letter-spacing: 0.03em;
+}
+
+/* Strict Card Glass Styling */
+.dark-glass-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+}
+
+/* Selected Category Card Highlight */
+.tier-card-active {
+  border: 2px solid #e8c56a !important;
+  box-shadow: 0 0 28px rgba(232, 197, 106, 0.35) !important;
+  background: rgba(26, 20, 36, 0.95) !important;
+  transform: translateY(-4px);
+}
+
+/* Map Category Highlight & Focus */
+.map-category-focus {
+  outline: 2px solid #e8c56a !important;
+  outline-offset: 4px !important;
+  background-color: rgba(232, 197, 106, 0.08) !important;
+  border-radius: 14px !important;
+  transition: all 0.3s ease;
+}
+
+/* Non-Overlapping Seat State Colors */
+.seat-state-selected {
+  background: #22c55e !important;
+  color: #000000 !important;
+  border: 1.5px solid #ffffff !important;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.85) !important;
+  font-weight: 900 !important;
+  transform: scale(1.18);
+  z-index: 25;
+}
+
+/* Steady solid color for held seats - matches booked colors */
+.seat-state-held {
+  background: #14161d !important;
+  border: 1px solid #252834 !important;
+  color: #475569 !important;
+  text-decoration: line-through !important;
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+}
+
+.seat-state-booked {
+  background: #14161d !important;
+  border: 1px solid #252834 !important;
+  color: #475569 !important;
+  text-decoration: line-through !important;
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+}
+
+.seat-state-reserved {
+  background: #211c16 !important;
+  border: 1px solid #3d3226 !important;
+  color: #7a6a57 !important;
+  text-decoration: line-through !important;
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+}
+
+/* Available Active Categories */
+.seat-avail-cat_vip {
+  background: #e8c56a !important;
+  color: #110b15 !important;
+  border: 1px solid #ffffff !important;
+  font-weight: 800 !important;
+  box-shadow: 0 0 6px rgba(232, 197, 106, 0.5);
+}
+.seat-avail-cat_vip:hover {
+  background: #f5d77f !important;
+  transform: scale(1.1);
+}
+
+.seat-avail-cat_prem {
+  background: #9333ea !important;
+  color: #ffffff !important;
+  border: 1px solid #c084fc !important;
+  font-weight: 800 !important;
+  box-shadow: 0 0 6px rgba(147, 51, 234, 0.5);
+}
+.seat-avail-cat_prem:hover {
+  background: #a855f7 !important;
+  transform: scale(1.1);
+}
+
+.seat-avail-cat_gen {
+  background: #0284c7 !important;
+  color: #ffffff !important;
+  border: 1px solid #38bdf8 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 0 6px rgba(2, 132, 199, 0.5);
+}
+.seat-avail-cat_gen:hover {
+  background: #0369a1 !important;
+  transform: scale(1.1);
+}
+
+.seat-avail-cat_std {
+  background: #475569 !important;
+  color: #ffffff !important;
+  border: 1px solid #94a3b8 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 0 6px rgba(148, 163, 184, 0.4);
+}
+.seat-avail-cat_std:hover {
+  background: #64748b !important;
+  transform: scale(1.1);
+}
+
+/* Available Inactive Categories */
+.seat-dim-cat_vip {
+  background: rgba(232, 197, 106, 0.12) !important;
+  border: 1px solid rgba(232, 197, 106, 0.3) !important;
+  color: #e8c56a !important;
+}
+.seat-dim-cat_vip:hover {
+  background: rgba(232, 197, 106, 0.3) !important;
+  border-color: #e8c56a !important;
+}
+
+.seat-dim-cat_prem {
+  background: rgba(147, 51, 234, 0.12) !important;
+  border: 1px solid rgba(147, 51, 234, 0.3) !important;
+  color: #c084fc !important;
+}
+.seat-dim-cat_prem:hover {
+  background: rgba(147, 51, 234, 0.3) !important;
+  border-color: #c084fc !important;
+}
+
+.seat-dim-cat_gen {
+  background: rgba(2, 132, 199, 0.12) !important;
+  border: 1px solid rgba(2, 132, 199, 0.3) !important;
+  color: #38bdf8 !important;
+}
+.seat-dim-cat_gen:hover {
+  background: rgba(2, 132, 199, 0.3) !important;
+  border-color: #38bdf8 !important;
+}
+
+.seat-dim-cat_std {
+  background: rgba(71, 85, 105, 0.18) !important;
+  border: 1px solid rgba(148, 163, 184, 0.25) !important;
+  color: #94a3b8 !important;
+}
+.seat-dim-cat_std:hover {
+  background: rgba(71, 85, 105, 0.35) !important;
+  border-color: #94a3b8 !important;
+}
+
+/* FULL WIDTH SLEEK FOOTER */
+.site-footer-full {
+  width: 100%;
+  background: #06040a;
+  border-top: 1px solid rgba(232, 197, 106, 0.2);
+  padding: 24px 20px 20px;
+  margin-top: auto;
+}
+
+/* Iterating Circle Keyframes */
+@keyframes spinCircleTrack {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-circle {
+  animation: spinCircleTrack 1.1s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
+}
+
+
+/* VIRAMAYAK PASS PORTAL — CLEAN LIGHT STOREFRONT THEME                       */
+/* Styling-only override layer. No content, booking logic, or seat logic.     */
+
+
+:root {
+  --bg-dark: #f6f7f9;
+  --card-bg: #ffffff;
+  --card-border: #e5e7eb;
+  --gold-primary: #a57716;
+  --gold-accent: #c79a2a;
+  --text-primary: #111827;
+  --text-muted: #667085;
+  --text-dim: #98a2b3;
+  --portal-bg: #f6f7f9;
+  --portal-surface: #ffffff;
+  --portal-surface-soft: #f9fafb;
+  --portal-border: #e5e7eb;
+  --portal-border-strong: #d0d5dd;
+  --portal-ink: #101828;
+  --portal-muted: #667085;
+  --portal-subtle: #98a2b3;
+  --portal-brand: #9a741c;
+  --portal-brand-soft: #fff8e8;
+  --portal-focus: #b78924;
+}
+
+body.portal-light {
+  background: var(--portal-bg) !important;
+  color: var(--portal-ink) !important;
+}
+
+/* Keep the light portal calm and checkout-focused. */
+body.portal-light > .fixed.inset-0.pointer-events-none {
+  opacity: 0.55;
+  filter: saturate(0.6);
+}
+
+/* Remove dark cinematic fills while preserving page structure and spacing. */
+body.portal-light [class~="bg-[#050408]"],
+body.portal-light [class~="bg-[#050408]/90"],
+body.portal-light [class~="bg-[#07050b]/95"],
+body.portal-light [class~="bg-[#09070f]"],
+body.portal-light [class~="bg-[#0B0F19]/95"],
+body.portal-light [class~="bg-[#0d0a14]"],
+body.portal-light [class~="bg-[#0e0a16]"],
+body.portal-light [class~="bg-[#0e0f17]"],
+body.portal-light [class~="bg-[#0e0f17]/95"],
+body.portal-light [class~="bg-[#0f0c16]"],
+body.portal-light [class~="bg-[#0f0c16]/90"],
+body.portal-light [class~="bg-[#151020]"],
+body.portal-light [class~="bg-[#FAF7F2]"],
+body.portal-light [class~="bg-[#FAF8F5]"],
+body.portal-light [class~="bg-[#FFFDFB]"] {
+  background: var(--portal-surface) !important;
+}
+
+body.portal-light [class*="bg-[radial-gradient"] {
+  background-image: none !important;
+  background-color: transparent !important;
+}
+
+/* Navigation: simple white bar, neutral type, subtle separation. */
+body.portal-light header.sticky {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-bottom: 1px solid var(--portal-border) !important;
+  box-shadow: 0 4px 18px rgba(16, 24, 40, 0.05) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+}
+
+body.portal-light header.sticky img {
+  filter: drop-shadow(0 3px 8px rgba(16, 24, 40, 0.08)) !important;
+}
+
+/* Core cards and panels. */
+body.portal-light .dark-glass-card {
+  background: #ffffff !important;
+  border: 1px solid var(--portal-border) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.055) !important;
+}
+
+body.portal-light .tier-card {
+  box-shadow: 0 6px 18px rgba(16, 24, 40, 0.05) !important;
+}
+
+body.portal-light .tier-card:hover {
+  border-color: #cbb26b !important;
+  box-shadow: 0 12px 28px rgba(16, 24, 40, 0.09) !important;
+}
+
+body.portal-light .tier-card-active {
+  border: 2px solid #b78924 !important;
+  background: #fffdf8 !important;
+  box-shadow: 0 10px 30px rgba(154, 116, 28, 0.12) !important;
+  transform: translateY(-3px);
+}
+
+body.portal-light .map-category-focus {
+  outline: 2px solid #b78924 !important;
+  outline-offset: 3px !important;
+  background-color: #fffaf0 !important;
+}
+
+/* Neutral surfaces that used translucent white on the old dark theme. */
+body.portal-light [class~="bg-white/5"] {
+  background: #f9fafb !important;
+}
+body.portal-light [class~="bg-white/10"] {
+  background: #f3f4f6 !important;
+}
+body.portal-light [class~="bg-white/20"] {
+  background: #eaecf0 !important;
+}
+
+/* Typography: dark ink first; muted copy remains visibly secondary. */
+body.portal-light [class~="text-white"],
+body.portal-light [class~="text-[#fff]"] {
+  color: var(--portal-ink) !important;
+}
+body.portal-light [class~="text-white/90"],
+body.portal-light [class~="text-white/85"],
+body.portal-light [class~="text-white/80"] {
+  color: #344054 !important;
+}
+body.portal-light [class~="text-white/70"],
+body.portal-light [class~="text-white/65"],
+body.portal-light [class~="text-white/60"],
+body.portal-light [class~="text-zinc-300"],
+body.portal-light [class~="text-zinc-400"] {
+  color: var(--portal-muted) !important;
+}
+body.portal-light [class~="text-white/50"],
+body.portal-light [class~="text-white/40"],
+body.portal-light [class~="text-white/30"],
+body.portal-light [class~="text-zinc-500"],
+body.portal-light [class~="text-zinc-600"] {
+  color: var(--portal-subtle) !important;
+}
+body.portal-light [class~="text-zinc-200"],
+body.portal-light [class~="text-slate-200"],
+body.portal-light [class~="text-slate-300"] {
+  color: #475467 !important;
+}
+body.portal-light [class~="text-slate-400"] {
+  color: #667085 !important;
+}
+
+/* Gold stays as a restrained brand accent with enough contrast on white. */
+body.portal-light [class~="text-[#e8c56a]"],
+body.portal-light [class~="text-[#e8c56a]/80"],
+body.portal-light [class~="text-[#f5d77f]"],
+body.portal-light [class~="text-amber-200"],
+body.portal-light [class~="text-amber-200/70"],
+body.portal-light [class~="text-amber-300"],
+body.portal-light [class~="text-amber-400"] {
+  color: var(--portal-brand) !important;
+}
+body.portal-light [class~="text-purple-300"] {
+  color: #7e22ce !important;
+}
+body.portal-light [class~="text-sky-300"] {
+  color: #0369a1 !important;
+}
+
+/* Light borders replacing white-on-black separators. */
+body.portal-light [class~="border-white/10"],
+body.portal-light [class~="border-white/15"],
+body.portal-light [class~="border-white/20"],
+body.portal-light [class~="border-zinc-800"],
+body.portal-light [class~="border-[#1E293B]"] {
+  border-color: var(--portal-border) !important;
+}
+body.portal-light [class~="border-[#e8c56a]/20"],
+body.portal-light [class~="border-[#e8c56a]/25"],
+body.portal-light [class~="border-[#e8c56a]/30"],
+body.portal-light [class~="border-[#e8c56a]/40"],
+body.portal-light [class~="border-amber-500/20"],
+body.portal-light [class~="border-amber-500/30"],
+body.portal-light [class~="border-amber-500/40"] {
+  border-color: #ead8a4 !important;
+}
+
+/* Form controls: white fields, clear borders, accessible focus. */
+/* Clerk's OTP input must stay transparent so the digit boxes show through. */
+body.portal-light input:not([data-input-otp]),
+body.portal-light select,
+body.portal-light textarea {
+  background: #ffffff !important;
+  color: var(--portal-ink) !important;
+  border-color: var(--portal-border-strong) !important;
+  box-shadow: none;
+}
+body.portal-light input:not([data-input-otp])::placeholder,
+body.portal-light textarea::placeholder {
+  color: #98a2b3 !important;
+}
+body.portal-light input:not([data-input-otp]):focus,
+body.portal-light select:focus,
+body.portal-light textarea:focus {
+  border-color: var(--portal-focus) !important;
+  box-shadow: 0 0 0 3px rgba(183, 137, 36, 0.12) !important;
+}
+
+/* Keep modal backdrops dark enough to preserve focus; make modal itself white. */
+body.portal-light [role="dialog"][class*="bg-black/"] {
+  background: rgba(15, 23, 42, 0.38) !important;
+}
+body.portal-light [role="dialog"] > [class~="bg-[#0e0f17]"],
+body.portal-light [role="dialog"] [class~="bg-[#0e0f17]/95"] {
+  background: #ffffff !important;
+}
+
+/* Simplify the former metallic gradient CTAs into a confident neutral button. */
+body.portal-light [class*="from-[#d4af37]"][class*="via-[#f3e5ab]"][class*="to-[#aa771c]"] {
+  background-image: none !important;
+  background-color: #111827 !important;
+  color: #ffffff !important;
+  box-shadow: 0 5px 14px rgba(17, 24, 39, 0.12) !important;
+}
+body.portal-light [class*="from-[#d4af37]"][class*="via-[#f3e5ab]"][class*="to-[#aa771c]"]:hover {
+  background-color: #253047 !important;
+  filter: none !important;
+}
+
+/* Restore white labels/icons where the background is intentionally strong. */
+body.portal-light button[class~="bg-sky-600"],
+body.portal-light button[class~="bg-sky-700"],
+body.portal-light button[class~="bg-sky-800"],
+body.portal-light button[class~="bg-sky-900"],
+body.portal-light a[class~="bg-sky-600"],
+body.portal-light a[class~="bg-sky-700"],
+body.portal-light a[class~="bg-sky-800"],
+body.portal-light button[class~="bg-purple-600"],
+body.portal-light button[class~="bg-purple-700"],
+body.portal-light a[class~="bg-purple-600"],
+body.portal-light a[class~="bg-purple-700"],
+body.portal-light [class~="bg-sky-700"][class~="text-white"],
+body.portal-light [class~="bg-sky-800"][class~="text-white"] {
+  color: #ffffff !important;
+}
+
+/* Gold pills and selected counters remain legible. */
+body.portal-light [class~="bg-[#e8c56a]"] {
+  background: #d9b85e !important;
+  color: #17130a !important;
+}
+body.portal-light [class~="bg-[#f5d77f]"] {
+  background: #ead28e !important;
+}
+
+/* Seat map: preserve category meaning, remove dark-theme glow. */
+body.portal-light .seat-state-selected {
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.16) !important;
+  border-color: #15803d !important;
+}
+body.portal-light .seat-state-held {
+  background: #e5e7eb !important;
+  border-color: #d1d5db !important;
+  color: #98a2b3 !important;
+  text-decoration: line-through !important;
+  opacity: 0.55 !important;
+}
+body.portal-light .seat-state-booked {
+  background: #e5e7eb !important;
+  border-color: #d1d5db !important;
+  color: #98a2b3 !important;
+}
+body.portal-light .seat-state-reserved {
+  background: #f3f4f6 !important;
+  border-color: #d1d5db !important;
+  color: #98a2b3 !important;
+}
+body.portal-light .seat-avail-cat_vip,
+body.portal-light .seat-avail-cat_prem,
+body.portal-light .seat-avail-cat_gen,
+body.portal-light .seat-avail-cat_std {
+  box-shadow: none !important;
+}
+
+/* Footer mirrors the white navigation instead of closing on a dark strip. */
+body.portal-light .site-footer-full {
+  background: #ffffff !important;
+  border-top: 1px solid var(--portal-border) !important;
+  color: var(--portal-muted) !important;
+}
+
+/* Softer hover behavior for neutral nav/control surfaces. */
+body.portal-light a[class*="hover:bg-white/"],
+body.portal-light button[class*="hover:bg-white/"] {
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease !important;
+}
+body.portal-light a[class*="hover:bg-white/"]:hover,
+body.portal-light button[class*="hover:bg-white/"]:hover {
+  background: #f3f4f6 !important;
+}
+
+/* Compact, clean scrollbar for the seating/checkout experience. */
+body.portal-light {
+  scrollbar-color: #cbd5e1 #f8fafc;
+}
+body.portal-light ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+body.portal-light ::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+body.portal-light ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border: 3px solid #f8fafc;
+  border-radius: 999px;
+}
+
+@media (max-width: 640px) {
+  body.portal-light .dark-glass-card {
+    box-shadow: 0 5px 16px rgba(16, 24, 40, 0.045) !important;
+  }
+  body.portal-light header.sticky {
+    box-shadow: 0 3px 12px rgba(16, 24, 40, 0.045) !important;
+  }
+}
+
+/* Strong semantic status/action backgrounds keep light foreground text. */
+body.portal-light [class*="bg-emerald-"][class~="text-white"],
+body.portal-light [class*="bg-rose-"][class~="text-white"],
+body.portal-light [class*="bg-red-"][class~="text-white"],
+body.portal-light [class*="bg-orange-"][class~="text-white"],
+body.portal-light [class*="bg-violet-"][class~="text-white"],
+body.portal-light [class*="bg-blue-"][class~="text-white"] {
+  color: #ffffff !important;
+}
+
+/* Recent booking search chips */
+body.portal-light .chip-btn {
+  background: #ffffff !important;
+  color: #1e293b !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05) !important;
+}
+body.portal-light .chip-btn:hover {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  border-color: #94a3b8 !important;
+}
+body.portal-light #recent-chips {
+  border-top-color: var(--portal-border) !important;
+  color: #475467 !important;
+}
+body.portal-light #recent-chips span {
+  color: #344054 !important;
+  font-weight: 600 !important;
+}
+
+/* Order detail cards in My Tickets (eliminate dark ash background) */
+body.portal-light .order-detail-card,
+body.portal-light [class*="bg-black/40"]:not([role="dialog"]) {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04) !important;
+}
+body.portal-light .order-detail-card span[class*="text-zinc-400"],
+body.portal-light [class*="bg-black/40"] span[class*="text-zinc-400"] {
+  color: #64748b !important;
+  font-weight: 700 !important;
+}
+body.portal-light .order-detail-card span[class*="text-white"],
+body.portal-light [class*="bg-black/40"] span[class*="text-white"] {
+  color: #0f172a !important;
+  font-weight: 700 !important;
+}
+body.portal-light .order-detail-card span[class*="text-[#e8c56a]"],
+body.portal-light [class*="bg-black/40"] span[class*="text-[#e8c56a]"] {
+  color: #9a741c !important;
+  font-weight: 800 !important;
+}
+body.portal-light .order-detail-card span[class*="text-rose-400"],
+body.portal-light [class*="bg-black/40"] span[class*="text-rose-400"] {
+  color: #b91c1c !important;
+  font-weight: 700 !important;
+}
+body.portal-light .order-detail-card span[class*="text-zinc-400"][class*="line-through"],
+body.portal-light [class*="bg-black/40"] span[class*="text-zinc-400"][class*="line-through"] {
+  color: #dc2626 !important;
+  text-decoration: line-through !important;
+  font-weight: 700 !important;
+}
+
+/* Status narrative banners in My Tickets */
+body.portal-light [class*="bg-rose-500/10"] {
+  background: #fff1f2 !important;
+  border-color: #fecdd3 !important;
+  color: #9f1239 !important;
+}
+body.portal-light [class*="bg-rose-500/10"] span[class*="text-white"],
+body.portal-light [class*="bg-rose-500/10"] [class*="text-white"] {
+  color: #881337 !important;
+}
+body.portal-light [class*="bg-rose-500/10"] p[class*="text-rose-200"] {
+  color: #9f1239 !important;
+}
+body.portal-light [class*="bg-rose-500/10"] [class*="text-zinc-300"],
+body.portal-light [class*="bg-rose-500/10"] [class*="text-zinc-200"] {
+  color: #4c0519 !important;
+}
+
+body.portal-light [class*="bg-amber-500/10"] {
+  background: #fffbeb !important;
+  border-color: #fde68a !important;
+  color: #92400e !important;
+}
+body.portal-light [class*="bg-amber-500/10"] span[class*="text-white"],
+body.portal-light [class*="bg-amber-500/10"] [class*="text-white"] {
+  color: #78350f !important;
+}
+body.portal-light [class*="bg-amber-500/10"] [class*="text-amber-200"],
+body.portal-light [class*="bg-amber-500/10"] [class*="text-amber-100"] {
+  color: #92400e !important;
+}
+body.portal-light [class*="bg-amber-500/10"] [class*="text-zinc-300"],
+body.portal-light [class*="bg-amber-500/10"] [class*="text-zinc-400"] {
+  color: #78350f !important;
+}
+
+body.portal-light [class*="bg-sky-500/10"] {
+  background: #f0f9ff !important;
+  border-color: #bae6fd !important;
+  color: #0369a1 !important;
+}
+body.portal-light [class*="bg-sky-500/10"] span[class*="text-white"] {
+  color: #0c4a6e !important;
+}

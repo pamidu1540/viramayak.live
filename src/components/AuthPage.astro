@@ -1,0 +1,63 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<Layout
+  title={`${title} | VIRAMAYAK 2026`}
+  robots="noindex, nofollow"
+  bodyClass="bg-[#FAF7F2] text-slate-900 font-sans"
+  showAmbientGlow={false}
+>
+  <div class="min-h-screen bg-[#FAF7F2] text-slate-900 flex flex-col selection:bg-sky-200">
+    <header>
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center">
+        <a
+          href="/tickets"
+          class="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-slate-900 px-3 py-2 rounded-lg hover:bg-black/5"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="m12 5-7 7 7 7M5 12h14" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Back to tickets
+        </a>
+      </div>
+    </header>
+    <!-- Keep branding, headings and verification instructions inside Clerk. -->
+    <main class="auth-page w-full max-w-md mx-auto px-4 py-12 flex-1 flex items-center justify-center">
+      <div class="w-full flex justify-center"><slot /></div>
+    </main>
+    <footer class="border-t border-[#E8E1D7] py-5 text-center text-xs text-slate-500">
+      &copy; VIRAMAYAK 2026
+    </footer>
+  </div>
+</Layout>
+
+<style>
+  /* Clerk renders one transparent input over the visible digit slots. */
+  .auth-page :global(.cl-otpCodeFieldInputs) {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: center;
+    gap: clamp(0.25rem, 1vw, 0.5rem);
+    width: max-content;
+    margin-inline: auto;
+  }
+
+  .auth-page :global(.cl-otpCodeFieldInput) {
+    box-sizing: border-box;
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: clamp(1.5rem, 8vw, 2.5rem);
+    min-width: 0;
+    padding-inline: 0;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: normal;
+  }
+</style>

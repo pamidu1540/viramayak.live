@@ -1,0 +1,7 @@
+node_modules/
+.tools/
+.wrangler/
+generated/
+.env*
+.dev.vars*
+pnpm-lock.yaml

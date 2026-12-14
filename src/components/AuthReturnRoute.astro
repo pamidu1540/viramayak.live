@@ -1,0 +1,31 @@
+<!-- Run before Clerk mounts: static pages cannot read request-time query values in frontmatter. -->
+<script is:inline>
+  (() => {
+    const url = new URL(window.location.href);
+    const raw = url.searchParams.get("redirect_url");
+    if (!raw) return;
+    try {
+      const target = new URL(raw, window.location.origin);
+      if (
+        raw.length > 2048 ||
+        target.origin !== window.location.origin ||
+        ![
+          "/",
+          "/tickets",
+          "/tickets/",
+          "/my-tickets",
+          "/my-tickets/",
+          "/tickets/print",
+          "/tickets/print/",
+        ].includes(target.pathname)
+      ) {
+        url.searchParams.delete("redirect_url");
+      } else {
+        url.searchParams.set("redirect_url", target.pathname + target.search + target.hash);
+      }
+    } catch {
+      url.searchParams.delete("redirect_url");
+    }
+    window.history.replaceState(window.history.state, "", url);
+  })();
+</script>

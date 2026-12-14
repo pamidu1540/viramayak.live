@@ -1,0 +1,102 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "viramayak-ops",
+  "main": "src/index.ts",
+  "build": { "command": "node scripts/build-ui.cjs" },
+  "workers_dev": false,
+  "compatibility_date": "2026-09-07",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "MAINTENANCE_MODE": "false",
+    "TELEGRAM_NOTIFICATIONS_ENABLED": "true",
+    "ACCESS_TEAM_DOMAIN": "your-team.cloudflareaccess.com",
+    "ACCESS_COCKPIT_AUD": "REPLACE_WITH_DEPLOYMENT_VALUE",
+    "ACCESS_POS_AUD": "REPLACE_WITH_DEPLOYMENT_VALUE",
+  },
+  "observability": {
+    "enabled": true,
+    "redact_query_string": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": true,
+      "persist": true,
+    },
+    "traces": {
+      "enabled": false,
+      "head_sampling_rate": 1,
+      "persist": true,
+    },
+  },
+  "routes": [
+    {
+      "pattern": "payment.viramayak.live/*",
+      "zone_name": "viramayak.live",
+    },
+    {
+      "pattern": "pos.viramayak.live/*",
+      "zone_name": "viramayak.live",
+    },
+    {
+      "pattern": "viramayak.live/pos",
+      "zone_name": "viramayak.live",
+    },
+    {
+      "pattern": "viramayak.live/cockpit",
+      "zone_name": "viramayak.live",
+    },
+    {
+      "pattern": "viramayak.live/summary",
+      "zone_name": "viramayak.live",
+    },
+  ],
+  "services": [
+    {
+      "binding": "INVENTORY",
+      "service": "viramayak-backbone",
+      "entrypoint": "SummaryInventory",
+    },
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "viramayak-db",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+    },
+  ],
+  "r2_buckets": [
+    {
+      "binding": "BUCKET",
+      "bucket_name": "viramayak-slips",
+    },
+  ],
+  "triggers": {
+    "crons": ["*/3 * * * *"],
+  },
+  "queues": {
+    "producers": [
+      {
+        "binding": "TASK_QUEUE",
+        "queue": "viramayak-tasks",
+      },
+    ],
+    "consumers": [
+      {
+        "queue": "viramayak-tasks",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5,
+        "max_retries": 3,
+        "dead_letter_queue": "viramayak-tasks-dlq",
+      },
+    ],
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "EVENT_INVENTORY",
+        "class_name": "EventInventoryDO",
+        "script_name": "viramayak-backbone",
+      },
+    ],
+  },
+}

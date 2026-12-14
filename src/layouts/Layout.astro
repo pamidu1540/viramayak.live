@@ -1,0 +1,259 @@
+---
+import "../styles/global.css";
+import AuthLoadRecovery from "../components/AuthLoadRecovery.astro";
+import { facebookPreviewImage, siteIcons } from "../lib/brand";
+
+interface Props {
+  title?: string;
+  description?: string;
+  robots?: string;
+  bodyClass?: string;
+  showAmbientGlow?: boolean;
+}
+
+const {
+  title = "VIRAMAYAK 2026 | Official Concert Website",
+  description = "Discover VIRAMAYAK 2026, the musical concert presented by the Faculty of Engineering, University of Sri Jayewardenepura. Explore the event and book tickets.",
+  robots = "index, follow",
+  bodyClass = "bg-[#050408] text-white",
+  showAmbientGlow = true,
+} = Astro.props;
+
+const rawPath = Astro.url.pathname;
+const pathname = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
+const canonicalURL = new URL(pathname, Astro.site || "https://viramayak.live");
+const socialImageURL = new URL(facebookPreviewImage.path, canonicalURL);
+// Identify the deployed build instead of grouping every release as 2026.1.0.
+const monitoringRevision =
+  import.meta.env.PUBLIC_APP_REVISION ||
+  import.meta.env.CF_PAGES_COMMIT_SHA ||
+  `build-${new Date().toISOString()}`;
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" sizes="48x48" href={siteIcons.favicon48} />
+    <link rel="icon" type="image/png" sizes="192x192" href={siteIcons.favicon192} />
+    <link rel="apple-touch-icon" sizes="180x180" href={siteIcons.appleTouch} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="preconnect" href="https://clerk.viramayak.live" crossorigin />
+    <link rel="dns-prefetch" href="https://clerk.viramayak.live" />
+    <link rel="preload" href="https://clerk.viramayak.live/npm/@clerk/clerk-js@6/dist/clerk.browser.js" as="script" crossorigin="anonymous" />
+    <link rel="preload" href="https://clerk.viramayak.live/npm/@clerk/ui@1/dist/ui.browser.js" as="script" crossorigin="anonymous" />
+
+    <!-- SEO & Metadata -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="VIRAMAYAK" />
+    <meta property="og:image" content={socialImageURL} />
+    <meta property="og:image:secure_url" content={socialImageURL} />
+    <meta property="og:image:type" content={facebookPreviewImage.type} />
+    <meta property="og:image:width" content={String(facebookPreviewImage.width)} />
+    <meta property="og:image:height" content={String(facebookPreviewImage.height)} />
+    <meta property="og:image:alt" content={facebookPreviewImage.alt} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImageURL} />
+    <meta name="twitter:image:alt" content={facebookPreviewImage.alt} />
+
+    <!-- Google Fonts: Cinzel, Cinzel Decorative, Poppins & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      .font-cinzel,
+      .font-serif,
+      .font-display {
+        font-family:
+          "Cinzel",
+          Georgia,
+          serif;
+        letter-spacing: 0.03em;
+      }
+      .font-cinzel-decorative {
+        font-family:
+          "Cinzel Decorative",
+          "Cinzel",
+          Georgia,
+          serif;
+      }
+    </style>
+
+    <!-- Preconnect to Honeybadger telemetry endpoints -->
+    <link rel="preconnect" href="https://api.honeybadger.io" crossorigin />
+    <link rel="dns-prefetch" href="https://js.honeybadger.io" />
+
+    <!-- Honeybadger Error Monitoring & Observability -->
+    <script
+      is:inline
+      src="https://js.honeybadger.io/v6.17/honeybadger.min.js"
+      type="text/javascript"
+    ></script>
+    <script
+      is:inline
+      define:vars={{
+        honeybadgerApiKey:
+          import.meta.env.PUBLIC_HONEYBADGER_API_KEY || "",
+        monitoringRevision,
+      }}
+    >
+// BEGIN GENERATED NOTICE FILTER
+// Canonical browser filter; run scripts/sync-viramayak-observability.cjs after edits.
+function filterViramayakNotice(notice) {
+  if (notice.context && (notice.context.expected === true || notice.context.cancelledByUser === true)) return false;
+  if (/^ResizeObserver loop (limit exceeded|completed with undelivered notifications)/.test(notice.message || "")) return false;
+  const origin = (notice.backtrace && notice.backtrace[0] && notice.backtrace[0].file) || "";
+  if (/^(chrome|moz|safari)-extension:\/\//.test(origin)) return false;
+  const sensitive = /authorization|cookie|password|secret|token|signature|apikey|session|credential|email|phone|attendeename|qrpayload|ocrtext/i;
+  function scrub(value, depth) {
+    if (depth > 6) return "[TRUNCATED]";
+    if (typeof value === "string") return value
+      .replace(/Bearer\s+\S+/gi, "Bearer [REDACTED]")
+      .replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, "[REDACTED_EMAIL]")
+      .replace(/https?:\/\/[^\s<>"']+/gi, function (raw) {
+        try { const url = new URL(raw); url.search = ""; url.hash = ""; url.username = ""; url.password = ""; return url.toString(); }
+        catch { return "[REDACTED_URL]"; }
+      })
+      .replace(/\b(pin|token|password|secret|signature|api[_-]?key)\s*[:=]\s*[^\s,;]+/gi, "$1=[REDACTED]")
+      .slice(0, 2000);
+    if (Array.isArray(value)) return value.slice(0, 50).map(function (item) { return scrub(item, depth + 1); });
+    if (value && typeof value === "object") {
+      const out = {};
+      Object.keys(value).slice(0, 100).forEach(function (key) {
+        const name = key.replace(/[^a-z0-9]/gi, "").toLowerCase();
+        out[key] = (["pin", "nic", "body"].includes(name) || name.startsWith("pin") || name.endsWith("pin") || sensitive.test(name))
+          ? "[REDACTED]" : scrub(value[key], depth + 1);
+      });
+      return out;
+    }
+    return value;
+  }
+  ["context", "params", "message", "url", "stack", "backtrace", "breadcrumbs", "headers", "request", "causes"].forEach(function (key) {
+    if (notice[key]) notice[key] = scrub(notice[key], 0);
+  });
+  return true;
+}
+// END GENERATED NOTICE FILTER
+if (typeof window !== "undefined" && window.Honeybadger && honeybadgerApiKey) {
+        // Capture ErrorEvent details before window.onerror forwards the notice.
+        // Keep only this event's location; never retain query strings or form data.
+        let recentRuntimeError;
+        const normalizeErrorMessage = (message) => String(message || "")
+          .replace(/^Uncaught\s+(?:SyntaxError:\s*)?/, "");
+        window.addEventListener("error", (event) => {
+          if (!(event instanceof ErrorEvent)) return;
+          let source = "";
+          try {
+            const url = event.filename ? new URL(event.filename, window.location.href) : null;
+            if (url) source = /^https?:$/.test(url.protocol)
+              ? `${url.origin}${url.pathname}` : url.protocol;
+          } catch { /* A browser may omit or redact the script location. */ }
+          recentRuntimeError = {
+            message: normalizeErrorMessage(event.error?.message || event.message),
+            capturedAt: performance.now(),
+            source,
+            line: event.lineno || null,
+            column: event.colno || null,
+            hasStack: Boolean(event.error?.stack),
+          };
+        }, true);
+        window.Honeybadger.configure({
+          apiKey: honeybadgerApiKey,
+          environment: "production",
+          enableUncaught: true,
+          enableUnhandledRejection: true,
+          breadcrumbsEnabled: true,
+          revision: monitoringRevision,
+        });
+        // Hooks must be registered through the SDK method. A beforeNotify key in
+        // configure() is ignored by the loaded 6.17 client.
+        window.Honeybadger.beforeNotify(function (notice) {
+            notice.context = {
+              ...notice.context,
+              browser_runtime: {
+                inFacebookBrowser: /\bFB_IAB\b|\bFBAN\/|\bFBAV\//.test(navigator.userAgent),
+                documentState: document.readyState,
+                visibility: document.visibilityState,
+                online: navigator.onLine,
+              },
+            };
+            // Match the error so a later manual notice cannot inherit its location.
+            if (recentRuntimeError &&
+                performance.now() - recentRuntimeError.capturedAt < 1000 &&
+                normalizeErrorMessage(notice.message) === recentRuntimeError.message) {
+              const { source, line, column, hasStack } = recentRuntimeError;
+              notice.context.runtime_error = { source, line, column, hasStack };
+              recentRuntimeError = undefined;
+            }
+            return filterViramayakNotice(notice);
+        });
+
+        // Global observability helper to bind authenticated Clerk user
+        window.setObservabilityUser = function (userId, _email) {
+          if (window.Honeybadger) {
+            window.Honeybadger.setContext({
+              user_id: userId || null,
+              email: undefined,
+            });
+          }
+        };
+
+        // Global breadcrumb helper for user journeys
+        window.addObservabilityBreadcrumb = function (message, category, metadata) {
+          if (window.Honeybadger && window.Honeybadger.addBreadcrumb) {
+            window.Honeybadger.addBreadcrumb(message, {
+              category: category || "custom",
+              metadata: metadata || {},
+            });
+          }
+        };
+      }
+    </script>
+  </head>
+  <body
+    class={`${bodyClass} portal-light min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-slate-900`}
+  >
+    {showAmbientGlow && (
+      <div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden">
+        <!-- Ambient Glow effects -->
+        <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-gradient-to-tr from-amber-600/15 via-purple-900/20 to-amber-500/10 blur-[140px] rounded-full"></div>
+        <div class="absolute top-[40%] -left-40 w-[500px] h-[500px] bg-amber-600/10 blur-[130px] rounded-full"></div>
+        <div class="absolute top-[70%] -right-40 w-[600px] h-[600px] bg-purple-900/15 blur-[140px] rounded-full"></div>
+      </div>
+    )}
+
+    <AuthLoadRecovery />
+    <slot />
+  </body>
+</html>

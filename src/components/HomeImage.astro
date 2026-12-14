@@ -1,0 +1,39 @@
+---
+import { getImage } from "astro:assets";
+import { homeAssets, type HomeAssetKey } from "../lib/home-assets";
+
+interface Props {
+  asset: HomeAssetKey;
+  alt: string;
+  class?: string;
+  eager?: boolean;
+  priority?: boolean;
+  deferred?: boolean;
+  "aria-hidden"?: "true" | "false";
+}
+
+const { asset, alt, class: className, eager = false, priority = false, deferred = false } = Astro.props;
+const entry = homeAssets[asset];
+const widths = entry.widths.filter((width) => width <= entry.source.width);
+const variants = await Promise.all(widths.map((width) => getImage({
+  src: entry.source, width, format: "webp", quality: 82,
+})));
+const fallback = variants[variants.length - 1];
+const srcset = variants.map((variant, index) => `${variant.src} ${widths[index]}w`).join(", ");
+---
+
+<img
+  class={className}
+  src={deferred ? undefined : fallback.src}
+  srcset={deferred ? undefined : srcset}
+  data-src={deferred ? fallback.src : undefined}
+  data-srcset={deferred ? srcset : undefined}
+  sizes={entry.sizes}
+  width={entry.source.width}
+  height={entry.source.height}
+  alt={alt}
+  loading={eager ? "eager" : "lazy"}
+  decoding="async"
+  fetchpriority={priority ? "high" : undefined}
+  aria-hidden={Astro.props["aria-hidden"]}
+/>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101a18" />
+    <title>VIRAMAYAK · Attendance</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div id="lock-screen" class="lock-screen" role="dialog" aria-modal="true" aria-labelledby="lock-title">
+      <div class="lock-card"><div class="lock-icon" aria-hidden="true">🔒</div><h2 id="lock-title">Station Verification</h2><p>Enter your six-digit PIN to open attendance.</p><p id="login-error" role="alert"></p><form id="unlock-form"><label class="visually-hidden" for="station-pin">Station PIN</label><input id="station-pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="off" placeholder="••••••"><button type="submit">Open Attendance</button></form></div>
+    </div>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="VIRAMAYAK attendance home">
+        <img class="brand-logo" src="./viramayak-logo.png" alt="" />
+        <span><strong>VIRAMAYAK</strong><small>EVENT OPERATIONS</small></span>
+      </a>
+      <div class="event-label"><span class="live-dot"></span><b id="live-clock">—</b></div>
+      <div><button id="refresh" class="refresh" type="button"><span aria-hidden="true">↻</span> Refresh</button> <button id="lock-button" class="refresh" type="button">Lock</button></div>
+    </header>
+
+    <main id="top" class="shell">
+      <div id="connection-status" class="preview-banner" role="status">Enter your PIN to view attendance.</div>
+      <section class="page-heading">
+        <div><p class="eyebrow">GATE PASS · ATTENDANCE</p><h1>Today’s attendance</h1><p class="subhead">A live view of arrivals recorded by the gate team.</p></div>
+        <div class="poll-state"><span class="pulse"></span><span id="poll-label">Live updates on</span><small>Next update in <b id="countdown">10</b>s</small></div>
+      </section>
+
+      <div class="gate-controls"><strong id="gate-scope"></strong><label id="gate-filter-label" hidden>View gate <select id="gate-filter"><option value="">All gates</option></select></label></div>
+      <section class="metrics" aria-label="Attendance overview">
+        <article class="metric primary"><div class="metric-top"><span>Guests admitted</span><span class="metric-icon">✓</span></div><strong id="admitted">0</strong><div class="metric-foot"><span id="admitted-change">—</span><span>checked in</span></div></article>
+        <article class="metric"><div class="metric-top"><span>Approved passes</span><span class="metric-icon">▤</span></div><strong id="approved">0</strong><div class="metric-foot"><span>eligible for entry</span></div></article>
+        <article class="metric"><div class="metric-top"><span>Not yet arrived</span><span class="metric-icon">◷</span></div><strong id="remaining">0</strong><div class="metric-foot"><span>approved passes remaining</span></div></article>
+        <article class="metric"><div class="metric-top"><span>Arrival rate</span><span class="metric-icon">↗</span></div><strong id="rate">0%</strong><div class="progress"><span id="rate-bar"></span></div></article>
+      </section>
+
+      <section class="split">
+        <article class="panel category-panel">
+          <div class="panel-heading"><div><p class="eyebrow">TICKET MIX</p><h2>By category</h2></div><span class="tag">Admitted / total</span></div>
+          <div id="categories" class="category-list"></div>
+        </article>
+      </section>
+
+      <section class="panel activity-panel">
+        <div class="panel-heading activity-heading"><div><p class="eyebrow">LATEST CHECK-INS</p><h2>Attendance activity</h2></div><div class="activity-tools"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Find attendee or reference" autocomplete="off" /></label><span class="updated">Updated <b id="updated">—</b></span></div></div>
+        <div class="table-scroll"><table><thead><tr><th>Attendee</th><th>Booking reference</th><th>Pass</th><th>Category</th><th>Gate</th><th>Arrival time</th><th>Status</th></tr></thead><tbody id="activity"></tbody></table></div>
+        <div class="table-footer"><span id="result-count">0 check-ins</span><nav class="pagination" aria-label="Attendance pages"><button id="previous-page" type="button">Previous</button><span id="page-label" aria-live="polite"></span><button id="next-page" type="button">Next</button></nav></div>
+      </section>
+      <footer><span>VIRAMAYAK 2026 <i>·</i> Attendance operations</span><span>Last server sync is shown when connected to GatePass.</span></footer>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

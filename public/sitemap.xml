@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://viramayak.live/</loc>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://viramayak.live/assets/social/viramayak-square-v2.png</image:loc>
+      <image:title>VIRAMAYAK'26 Official Logo</image:title>
+      <image:caption>VIRAMAYAK'26, the Faculty of Engineering concert at University of Sri Jayewardenepura, featuring Sanuka Wickramasinghe. Every ticket supports Project Sith Pawura.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://viramayak.live/assets/event-website/artists/sanuka-wickramasinghe.png</image:loc>
+      <image:title>Sanuka Wickramasinghe - Guest Artist VIRAMAYAK'26</image:title>
+      <image:caption>Sanuka Wickramasinghe performing at VIRAMAYAK'26</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://viramayak.live/tickets/</loc>
+    <lastmod>2026-10-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://viramayak.live/assets/social/viramayak-square-v2.png</image:loc>
+      <image:title>Official Passes - VIRAMAYAK'26</image:title>
+      <image:caption>Official VIRAMAYAK'26 concert passes, featuring the University of Sri Jayewardenepura Faculty of Engineering event logo.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://viramayak.live/souvenir/</loc>
+    <lastmod>2026-11-20</lastmod>
+  </url>
+</urlset>

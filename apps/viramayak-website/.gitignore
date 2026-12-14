@@ -1,0 +1,12 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+
+# Cloudflare & Node
+.wrangler/
+node_modules/
+
+.astro/
+dist/

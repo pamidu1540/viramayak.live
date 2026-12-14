@@ -1,0 +1,44 @@
+# Built application files
+*.apk
+*.aab
+*.aar
+binary/
+
+# Gradle build cache & intermediate files
+.gradle/
+.kotlin/
+build/
+*/build/
+**/build/
+
+# Local configuration file (sdk path, etc)
+local.properties
+
+# Log files
+*.log
+
+# Android Studio / IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+.idea_modules/
+.navigation/
+captures/
+
+# Keystore files
+*.jks
+*.keystore
+
+
+# External native build folder
+.cxx/
+default.properties
+
+# Environment variables
+.env
+!.env.example
+
+# OS generated files
+.DS_Store
+Thumbs.db

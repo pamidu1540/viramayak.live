@@ -1,0 +1,15 @@
+<aside id="auth-load-recovery" hidden role="alert" style="position:relative;z-index:45;margin:12px auto;padding:16px;max-width:640px;border:1px solid #e8c56a;border-radius:12px;background:#151019;color:#fff;font:14px/1.6 Inter,sans-serif">
+  <strong>Sign-in couldn’t load</strong>
+  <p style="margin:6px 0 12px">Check your connection and retry. Your selected ticket counts are kept.</p>
+  <button id="auth-load-retry" type="button" style="padding:10px 16px;border:0;border-radius:8px;background:#e8c56a;color:#111;font-weight:700;cursor:pointer">Retry sign-in</button>
+  <a href="/tickets/" style="margin-left:16px;color:#e8c56a">Back to tickets</a>
+</aside>
+<script is:inline>
+  (() => {
+    const panel = document.getElementById('auth-load-recovery');
+    const showFailure = () => { if (panel) panel.hidden = false; };
+    window.addEventListener('viramayak:auth-load-error', showFailure);
+    document.getElementById('auth-load-retry')?.addEventListener('click', () => window.location.reload());
+    window.setTimeout(() => { if (!window.Clerk?.loaded) showFailure(); }, 50000);
+  })();
+</script>

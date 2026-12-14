@@ -1,0 +1,13 @@
+{
+  "name": "viramayak-website",
+  "version": "1.0.0",
+  "description": "Official landing website for VIRAMAYAK 2026 Event",
+  "scripts": {
+    "dev": "pwsh -File ./dev.ps1",
+    "serve": "node serve.cjs"
+  },
+  "engines": {
+    "node": "^26.13.0"
+  },
+  "packageManager": "npm@12.2.1"
+}

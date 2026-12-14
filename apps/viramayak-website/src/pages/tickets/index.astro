@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TICKETS & REGISTRATION | VIRAMAYAK'26</title>
+
+    <meta
+      name="description"
+      content="Reserve your seats for VIRAMAYAK'26. An unforgettable evening of live music in support of Project Sith Pawura."
+    />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/assets/beta-20261129/./style.css" />
+    <link
+      rel="stylesheet"
+      href="/assets/beta-20261129/assets/css/sponsors.css"
+    />
+
+    <style is:global>
+      .tickets-hero {
+        padding: 140px 6% 40px;
+        text-align: center;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .tickets-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 20px 5% 80px;
+      }
+
+      .ticket-cards-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+        margin: 40px 0 50px;
+      }
+
+      .ticket-tier-card {
+        background: linear-gradient(
+          180deg,
+          rgba(20, 24, 38, 0.85) 0%,
+          rgba(10, 12, 20, 0.95) 100%
+        );
+        border: 1px solid rgba(232, 197, 106, 0.28);
+        border-radius: 18px;
+        padding: 32px 24px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        transition:
+          transform 0.28s ease,
+          border-color 0.28s ease,
+          box-shadow 0.28s ease;
+      }
+
+      .ticket-tier-card:hover {
+        transform: translateY(-4px);
+        border-color: #e8c56a;
+        box-shadow: 0 16px 36px rgba(232, 197, 106, 0.2);
+      }
+
+      .ticket-tier-card.featured {
+        border-color: #e8c56a;
+        box-shadow: 0 0 25px rgba(232, 197, 106, 0.25);
+        background: linear-gradient(
+          180deg,
+          rgba(32, 38, 58, 0.9) 0%,
+          rgba(14, 17, 28, 0.98) 100%
+        );
+      }
+
+      .ticket-featured-badge {
+        position: absolute;
+        top: -12px;
+        background: #e8c56a;
+        color: #000000;
+        font-family: "Poppins", sans-serif;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 3px 14px;
+        border-radius: 20px;
+      }
+
+      .ticket-tier-name {
+        font-family: "Cinzel", serif;
+        font-size: 20px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 12px;
+        letter-spacing: 2px;
+      }
+
+      .ticket-price {
+        font-family: "Poppins", sans-serif;
+        font-size: 32px;
+        font-weight: 700;
+        color: #e8c56a;
+        margin-bottom: 6px;
+      }
+
+      .ticket-price-sub {
+        font-family: "Poppins", sans-serif;
+        font-size: 11px;
+        letter-spacing: 2px;
+        color: rgba(255, 255, 255, 0.6);
+        text-transform: uppercase;
+        margin-bottom: 24px;
+      }
+
+      .ticket-perks {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 28px 0;
+        text-align: left;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .ticket-perks li {
+        font-family: "Poppins", sans-serif;
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.85);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .ticket-perks li svg {
+        flex-shrink: 0;
+        color: #e8c56a;
+      }
+
+      .cta-booking-section {
+        background: radial-gradient(
+          circle at center,
+          rgba(232, 197, 106, 0.08) 0%,
+          rgba(10, 14, 28, 0.8) 70%,
+          transparent 100%
+        );
+        border: 1px solid rgba(232, 197, 106, 0.3);
+        border-radius: 24px;
+        padding: 50px 30px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      }
+
+      .cta-booking-title {
+        font-family: "Cinzel", serif;
+        font-size: clamp(24px, 3.5vw, 36px);
+        font-weight: 700;
+        color: #ffffff;
+        margin: 0;
+        letter-spacing: 2px;
+      }
+
+      .cta-booking-desc {
+        font-family: "Poppins", sans-serif;
+        font-size: 14.5px;
+        color: rgba(255, 255, 255, 0.75);
+        max-width: 620px;
+        margin: 0 auto;
+        line-height: 1.65;
+      }
+
+      .primary-booking-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        padding: 18px 46px;
+        font-family: "Poppins", sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #000000;
+        background: linear-gradient(
+          135deg,
+          #e8c56a 0%,
+          #f7e2a9 50%,
+          #d8ae4f 100%
+        );
+        border: 1px solid #f7e2a9;
+        border-radius: 50px;
+        text-decoration: none;
+        box-shadow: 0 10px 30px rgba(232, 197, 106, 0.4);
+        transition:
+          transform 0.28s ease,
+          box-shadow 0.28s ease,
+          filter 0.28s ease;
+      }
+
+      .primary-booking-btn:hover {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 16px 40px rgba(232, 197, 106, 0.6);
+        filter: brightness(1.08);
+      }
+
+      @media (max-width: 900px) {
+        .ticket-cards-grid {
+          grid-template-columns: 1fr;
+          max-width: 440px;
+          margin: 30px auto 40px;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="sponsors-page-body">
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar scrolled" id="mainNav">
+      <!-- LOGO -->
+      <div class="logo">
+        <a href="/#hero" aria-label="VIRAMAYAK'26 Home">
+          <img
+            src="/assets/beta-20261129/assets/viramayak-navigation-logo.png"
+            alt="VIRAMAYAK Logo"
+          />
+        </a>
+      </div>
+
+      <!-- NAVIGATION LINKS -->
+      <div class="nav-links">
+        <a href="/#hero">HOME</a>
+        <a href="/#about">ABOUT</a>
+        <a href="/#artists">ARTISTS</a>
+        <a href="/#gallery">GALLERY</a>
+        <a href="/#programme">SITH PAWURA</a>
+        <a href="/sponsors/">SPONSORS</a>
+        <a href="/#contact">CONTACT</a>
+      </div>
+
+      <!-- NAV TICKET BUTTON -->
+      <a
+        href="/"
+        class="nav-ticket"
+        style="border-color: #e8c56a; color: #e8c56a;"
+      >
+        BUY TICKETS
+      </a>
+
+      <button
+        class="menu-button"
+        id="menuButton"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+
+    <!-- MOBILE MENU BACKDROP & DRAWER -->
+    <div class="menu-backdrop" id="menuBackdrop"></div>
+
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <div class="mobile-menu-header">
+        <span class="mobile-menu-title">MENU</span>
+        <button
+          class="mobile-menu-close"
+          id="menuClose"
+          aria-label="Close menu"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="mobile-menu-links">
+        <a href="/#hero">HOME</a>
+        <a href="/#about">ABOUT</a>
+        <a href="/#artists">ARTISTS</a>
+        <a href="/#gallery">GALLERY</a>
+        <a href="/#programme">SITH PAWURA</a>
+        <a href="/sponsors/">SPONSORS</a>
+        <a href="/#contact">CONTACT</a>
+      </div>
+
+      <a href="/" class="mobile-ticket">
+        BUY TICKETS
+      </a>
+    </div>
+
+    <!-- MAIN TICKETS CONTENT -->
+    <main>
+      <section class="tickets-hero">
+        <p class="sponsors-page-kicker">EXPERIENCE THE MAGIC LIVE</p>
+        <h1 class="sponsors-page-title" data-title="TICKETS">
+          RESERVE YOUR PASS
+        </h1>
+        <div class="sponsors-title-line" aria-hidden="true">
+          <span></span>
+          <i></i>
+          <span></span>
+        </div>
+        <p class="sponsors-page-lead">
+          20 December 2026 · 7.00 PM · Auditorium, Faculty of Engineering,
+          University of Sri Jayewardenepura.
+          <br />
+          Every ticket sold directly funds <strong>Project Sith Pawura</strong>,
+          empowering rural school children across Sri Lanka.
+        </p>
+      </section>
+
+      <div class="tickets-container">
+        <!-- TICKET PASS OPTIONS -->
+        <div class="ticket-cards-grid">
+          <!-- Standard Pass -->
+          <div class="ticket-tier-card">
+            <h3 class="ticket-tier-name">STANDARD PASS</h3>
+            <div class="ticket-price">LKR 2,000</div>
+            <div class="ticket-price-sub">GENERAL ADMISSION</div>
+            <ul class="ticket-perks">
+              <li>
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Reserved auditorium seating</span>
+              </li>
+              <li>
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Full orchestra &amp; artist lineup access</span>
+              </li>
+              <li>
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Digital event program &amp; e-souvenir</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- VIP Pass -->
+          <div class="ticket-tier-card featured">
+            <span class="ticket-featured-badge">MOST POPULAR</span>
+            <h3 class="ticket-tier-name">VIP EXPERIENCE</h3>
+            <div class="ticket-price">LKR 3,500</div>
+            <div class="ticket-price-sub">PREMIUM BALCONY / FRONT ROW</div>
+            <ul class="ticket-perks">
+              <li>
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Prime front auditorium / balcony seat</span>
+              </li>
+              <li>
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Priority VIP express entry gate</span>
+              </li>
+              <li>
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Complimentary printed souvenir booklet</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Student Pass -->
+          <div class="ticket-tier-card">
+            <h3 class="ticket-tier-name">STUDENT PASS</h3>
+            <div class="ticket-price">LKR 1,200</div>
+            <div class="ticket-price-sub">UNDERGRADUATE SPECIAL</div>
+            <ul class="ticket-perks">
+              <li>
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Special rate for university undergraduates</span>
+              </li>
+              <li>
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Valid student ID required at gate</span>
+              </li>
+              <li>
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Complete concert experience access</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- PRIMARY BOOKING ACTION SECTION -->
+        <div class="cta-booking-section">
+          <h2 class="cta-booking-title">READY TO JOIN THE CELEBRATION?</h2>
+          <p class="cta-booking-desc">
+            Tickets are strictly limited by auditorium capacity. Secure your
+            digital pass online via our verified portal.
+          </p>
+
+          <!-- CALL TO ACTION BUTTON -->
+          <a
+            href="https://ticket.viramayak.live"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="primary-booking-btn"
+            id="primaryTicketCta"
+          >
+            <span>GET TICKETS ON OFFICIAL PORTAL</span>
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+
+          <!-- PLACEMENT 4: HNB LOGO NEAR THE CALL-TO-ACTION BUTTON (with utm_medium=sponsor_page) -->
+          <div
+            id="ticket-cta-sponsor-container"
+            data-viramayak-sponsors="ticket-cta"
+          ></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- SITEWIDE FOOTER (PLACEMENT 3) -->
+    <footer class="contact-footer">
+      <!-- FOOTER SPONSOR PLACEMENT (HNB Mark Alone, Small, utm_medium=footer) -->
+      <div
+        class="contact-footer-sponsors"
+        id="footer-sponsor-container"
+        data-viramayak-sponsors="footer"
+      ></div>
+
+      <div class="contact-footer-brand">
+        <img
+          class="contact-footer-usjp-logo"
+          src="/assets/beta-20261129/assets/usjp-logo-500x500.png"
+          alt="University of Sri Jayewardenepura Logo"
+        />
+
+        <div class="contact-footer-presented">
+          <p class="contact-footer-presented-label">PROUDLY PRESENTED BY</p>
+          <p class="contact-footer-presented-text">
+            ARTS AND LITERARY SUBCOMMITTEE | STUDENT'S UNION
+            <br />
+            FACULTY OF ENGINEERING
+            <br />
+            UNIVERSITY OF SRI JAYEWARDENEPURA
+          </p>
+        </div>
+      </div>
+
+      <div class="contact-footer-bottom">
+        <span>© 2026 VIRAMAYAK. ALL RIGHTS RESERVED.</span>
+        <span>MUSIC · ARTISTRY · PURPOSE</span>
+      </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script
+      is:inline
+      src="/assets/beta-20261129/assets/js/sponsors-data.js"
+    ></script>
+    <script
+      is:inline
+      src="/assets/beta-20261129/assets/js/sponsors.js"
+    ></script>
+    <script is:inline>
+      // Mobile Navigation Toggle
+      (function () {
+        const menuBtn = document.getElementById("menuButton");
+        const menuClose = document.getElementById("menuClose");
+        const mobileMenu = document.getElementById("mobileMenu");
+        const backdrop = document.getElementById("menuBackdrop");
+
+        function openMenu() {
+          mobileMenu.classList.add("active");
+          backdrop.classList.add("active");
+          menuBtn.setAttribute("aria-expanded", "true");
+          mobileMenu.setAttribute("aria-hidden", "false");
+        }
+
+        function closeMenu() {
+          mobileMenu.classList.remove("active");
+          backdrop.classList.remove("active");
+          menuBtn.setAttribute("aria-expanded", "false");
+          mobileMenu.setAttribute("aria-hidden", "true");
+        }
+
+        if (menuBtn) menuBtn.addEventListener("click", openMenu);
+        if (menuClose) menuClose.addEventListener("click", closeMenu);
+        if (backdrop) backdrop.addEventListener("click", closeMenu);
+      })();
+    </script>
+  </body>
+</html>

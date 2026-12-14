@@ -1,0 +1,620 @@
+[
+  {
+    "source": "script.js",
+    "url": "/assets/beta-20261129/./script.js",
+    "sourceSha256": "2ec55681a140b8a8d6f8d5c8a2c78f9b00c8f95e5e9524233ae1e5c03df8c4e7",
+    "outputSha256": "2ec55681a140b8a8d6f8d5c8a2c78f9b00c8f95e5e9524233ae1e5c03df8c4e7"
+  },
+  {
+    "source": "style.css",
+    "url": "/assets/beta-20261129/./style.css",
+    "sourceSha256": "09bd4502ac68c799aeec9a15fa2d8fedd63c38d2a5e4d24787ea0fc36cd1da96",
+    "outputSha256": "09bd4502ac68c799aeec9a15fa2d8fedd63c38d2a5e4d24787ea0fc36cd1da96"
+  },
+  {
+    "source": "assets/1.jpeg",
+    "url": "/assets/beta-20261129/assets/viramayak-gallery-01.jpeg",
+    "sourceSha256": "6637d6775a5a7a2875de0e8ee94c388be8a6bada500d26e78d088da82f5bc5ec",
+    "outputSha256": "6637d6775a5a7a2875de0e8ee94c388be8a6bada500d26e78d088da82f5bc5ec"
+  },
+  {
+    "source": "assets/13147019_1280_720_30Fps.mp4",
+    "url": "/assets/beta-20261129/assets/viramayak-hero-background.mp4",
+    "sourceSha256": "8671d2cb661c8cd3050afb8df927e26b3b882522e8ddbdb8b471ce7f451cb323",
+    "outputSha256": "8671d2cb661c8cd3050afb8df927e26b3b882522e8ddbdb8b471ce7f451cb323"
+  },
+  {
+    "source": "assets/2.jpeg",
+    "url": "/assets/beta-20261129/assets/viramayak-gallery-02.jpeg",
+    "sourceSha256": "1dc4e0bbda0a7a29d7837d91658248f1f9d141768111f5f8ccc85df40df4b296",
+    "outputSha256": "1dc4e0bbda0a7a29d7837d91658248f1f9d141768111f5f8ccc85df40df4b296"
+  },
+  {
+    "source": "assets/3.jpeg",
+    "url": "/assets/beta-20261129/assets/viramayak-gallery-03.jpeg",
+    "sourceSha256": "ee67757493fe239b42c57a54c637331d35f0202a053e1b7286e9794680305d0b",
+    "outputSha256": "ee67757493fe239b42c57a54c637331d35f0202a053e1b7286e9794680305d0b"
+  },
+  {
+    "source": "assets/4.jpeg",
+    "url": "/assets/beta-20261129/assets/viramayak-gallery-04.jpeg",
+    "sourceSha256": "497b2fbd9ae25cea34f2ba859547db8728459c0bb71d6703668b75907eb54b68",
+    "outputSha256": "497b2fbd9ae25cea34f2ba859547db8728459c0bb71d6703668b75907eb54b68"
+  },
+  {
+    "source": "assets/5.jpeg",
+    "url": "/assets/beta-20261129/assets/viramayak-gallery-05.jpeg",
+    "sourceSha256": "6de9a376fffe9eae84e06d76b6d5615f86219f2a734b480d8d586c46084c24ac",
+    "outputSha256": "6de9a376fffe9eae84e06d76b6d5615f86219f2a734b480d8d586c46084c24ac"
+  },
+  {
+    "source": "assets/6.jpeg",
+    "url": "/assets/beta-20261129/assets/viramayak-gallery-06.jpeg",
+    "sourceSha256": "3a4eb0230e9bfbeab8cd0d3d7adfc80f94f463fda98f39cc8f35bb813fcaaac0",
+    "outputSha256": "3a4eb0230e9bfbeab8cd0d3d7adfc80f94f463fda98f39cc8f35bb813fcaaac0"
+  },
+  {
+    "source": "assets/date.png",
+    "url": "/assets/beta-20261129/assets/date.png",
+    "sourceSha256": "78e2cb9f63f18e22f4cd2148fd8cc4d8ecdfec644de2784210056e703db79f5a",
+    "outputSha256": "78e2cb9f63f18e22f4cd2148fd8cc4d8ecdfec644de2784210056e703db79f5a"
+  },
+  {
+    "source": "assets/mic.png",
+    "url": "/assets/beta-20261129/assets/mic.png",
+    "sourceSha256": "4884f3cad5b0631890f74ad4b70d77455070bc3250f27185f491a277c6be3a17",
+    "outputSha256": "4884f3cad5b0631890f74ad4b70d77455070bc3250f27185f491a277c6be3a17"
+  },
+  {
+    "source": "assets/mic2.png",
+    "url": "/assets/beta-20261129/assets/viramayak-microphone.png",
+    "sourceSha256": "0bbbc63bc51542ac029abeea25ce66665760ced8d883f56a325361d84401ded6",
+    "outputSha256": "0bbbc63bc51542ac029abeea25ce66665760ced8d883f56a325361d84401ded6"
+  },
+  {
+    "source": "assets/sanuka2.png",
+    "url": "/assets/beta-20261129/assets/sanuka-wickramasinghe.png",
+    "sourceSha256": "549b7654b1a3b004f4b1fba46be049ea2818c2b797c405600b6f3da75c4b2e20",
+    "outputSha256": "549b7654b1a3b004f4b1fba46be049ea2818c2b797c405600b6f3da75c4b2e20"
+  },
+  {
+    "source": "assets/usjp-logo-500x500.png",
+    "url": "/assets/beta-20261129/assets/usjp-logo-500x500.png",
+    "sourceSha256": "cdc294290aeaeb73887795a13f84d95dc0d67fc4b328ab85158a157e10ab0768",
+    "outputSha256": "cdc294290aeaeb73887795a13f84d95dc0d67fc4b328ab85158a157e10ab0768"
+  },
+  {
+    "source": "assets/viramayak_logo.png",
+    "url": "/assets/beta-20261129/assets/viramayak-event-logo.png",
+    "sourceSha256": "4564ca209308f3cd026fc8f04a86d886e36fb06ba86d47ba80c6e0f52c593ae2",
+    "outputSha256": "4564ca209308f3cd026fc8f04a86d886e36fb06ba86d47ba80c6e0f52c593ae2"
+  },
+  {
+    "source": "assets/WhatsApp Image 2026-09-21 at 21.44.25 (1).jpeg",
+    "url": "/assets/beta-20261129/assets/whatsapp-image-2026-09-21-at-21.44.25-(1).jpeg",
+    "sourceSha256": "b84422a0b323e1351531e70e27c39bbd7df10385675d3c34c1f5b67140132722",
+    "outputSha256": "b84422a0b323e1351531e70e27c39bbd7df10385675d3c34c1f5b67140132722"
+  },
+  {
+    "source": "assets/WhatsApp Image 2026-09-21 at 21.44.26 (1).jpeg",
+    "url": "/assets/beta-20261129/assets/whatsapp-image-2026-09-21-at-21.44.26-(1).jpeg",
+    "sourceSha256": "9bf43a3eb9fe05724178eb6a48af89d312cc50f37246d5246e762ea02f699031",
+    "outputSha256": "9bf43a3eb9fe05724178eb6a48af89d312cc50f37246d5246e762ea02f699031"
+  },
+  {
+    "source": "assets/wiramayak-logo.png",
+    "url": "/assets/beta-20261129/assets/wiramayak-logo.png",
+    "sourceSha256": "d496799aa0b94c603bfad5f68d5085cc88fb904f69d0ca0b73886a43a5e0b2d3",
+    "outputSha256": "d496799aa0b94c603bfad5f68d5085cc88fb904f69d0ca0b73886a43a5e0b2d3"
+  },
+  {
+    "source": "assets/wiramayak-logo2.png",
+    "url": "/assets/beta-20261129/assets/viramayak-navigation-logo.png",
+    "sourceSha256": "3dd795180677cde9b9b9e36740ff349b0480953abff5d6b993b25866e2f606b5",
+    "outputSha256": "3dd795180677cde9b9b9e36740ff349b0480953abff5d6b993b25866e2f606b5"
+  },
+  {
+    "source": "souvenir/css/styles.css",
+    "url": "/assets/beta-20261129/souvenir/css/styles.css",
+    "sourceSha256": "7b950819da63611c4e96df70e6173d34ba77afac35c9135d9a5a6b79e3e3ae7f",
+    "outputSha256": "7b950819da63611c4e96df70e6173d34ba77afac35c9135d9a5a6b79e3e3ae7f"
+  },
+  {
+    "source": "souvenir/js/app.js",
+    "url": "/assets/beta-20261129/souvenir/js/app.js",
+    "sourceSha256": "8b513eb67b291f25a337d771ba7b4454e9dde236207e8f60162018422eb52b73",
+    "outputSha256": "0da95bc371e139143e32579fc8183e646297f4342f24c934c86f9c2689fffff1"
+  },
+  {
+    "source": "souvenir/js/audio.js",
+    "url": "/assets/beta-20261129/souvenir/js/audio.js",
+    "sourceSha256": "c1c75976f455ffee15ba61a3ed2c6587e684adbf1367b00c0aa296ceb6624f35",
+    "outputSha256": "c1c75976f455ffee15ba61a3ed2c6587e684adbf1367b00c0aa296ceb6624f35"
+  },
+  {
+    "source": "souvenir/js/page-flip.browser.js",
+    "url": "/assets/beta-20261129/souvenir/js/page-flip.browser.js",
+    "sourceSha256": "bbaca0bbef57a22bb66a3fc69d67baf9a17fb9a9c89ec9ed35e2b91abe4bd1e7",
+    "outputSha256": "bbaca0bbef57a22bb66a3fc69d67baf9a17fb9a9c89ec9ed35e2b91abe4bd1e7"
+  },
+  {
+    "source": "souvenir/assets/audio/page-flip.wav",
+    "url": "/assets/beta-20261129/souvenir/assets/audio/page-flip.wav",
+    "sourceSha256": "50f76aa2a3314a9976e57c7657f93014f6da5818a2356f8bf560c9816b00f834",
+    "outputSha256": "50f76aa2a3314a9976e57c7657f93014f6da5818a2356f8bf560c9816b00f834"
+  },
+  {
+    "source": "souvenir/assets/images/page-01.jpg",
+    "url": "/assets/beta-20261129/souvenir/assets/images/page-01.jpg",
+    "sourceSha256": "94dfed94858211189fe7b265b3b03bbbde113ca8dc374ed7ba92b8cdfd344421",
+    "outputSha256": "94dfed94858211189fe7b265b3b03bbbde113ca8dc374ed7ba92b8cdfd344421"
+  },
+  {
+    "source": "souvenir/assets/images/page-02.jpg",
+    "url": "/assets/beta-20261129/souvenir/assets/images/page-02.jpg",
+    "sourceSha256": "e5651ba9eb9be2eae003d801810623ca1296252883c23aef1936d8ff0a4848c9",
+    "outputSha256": "e5651ba9eb9be2eae003d801810623ca1296252883c23aef1936d8ff0a4848c9"
+  },
+  {
+    "source": "souvenir/assets/images/page-03.jpg",
+    "url": "/assets/beta-20261129/souvenir/assets/images/page-03.jpg",
+    "sourceSha256": "d524125f4650565126930fe97a11fd3102f0f1c599cc25fa1e111c7eca9ebb53",
+    "outputSha256": "d524125f4650565126930fe97a11fd3102f0f1c599cc25fa1e111c7eca9ebb53"
+  },
+  {
+    "source": "souvenir/assets/images/page-04.jpg",
+    "url": "/assets/beta-20261129/souvenir/assets/images/page-04.jpg",
+    "sourceSha256": "e58d3d6db473f4269551dce5f11f6b4e4883453ddcde1da550a9418e4d315cfd",
+    "outputSha256": "e58d3d6db473f4269551dce5f11f6b4e4883453ddcde1da550a9418e4d315cfd"
+  },
+  {
+    "source": "souvenir/assets/images/page-05.jpg",
+    "url": "/assets/beta-20261129/souvenir/assets/images/page-05.jpg",
+    "sourceSha256": "dc0567ee48399bca625e786f34344ba156c30c50b628245aa4e2e65228d926d2",
+    "outputSha256": "dc0567ee48399bca625e786f34344ba156c30c50b628245aa4e2e65228d926d2"
+  },
+  {
+    "source": "souvenir/assets/images/page-06.jpg",
+    "url": "/assets/beta-20261129/souvenir/assets/images/page-06.jpg",
+    "sourceSha256": "d0d8d05722c200f6270a7ed3b9864fc738e3f412d106c0eeecc8ef020befdda9",
+    "outputSha256": "d0d8d05722c200f6270a7ed3b9864fc738e3f412d106c0eeecc8ef020befdda9"
+  },
+  {
+    "source": "souvenir/assets/images/page-07.jpg",
+    "url": "/assets/beta-20261129/souvenir/assets/images/page-07.jpg",
+    "sourceSha256": "7474b96d743cf69d8e1d2bc6c10f829bc73b1e50006cc688b25bd40b65feaa0d",
+    "outputSha256": "7474b96d743cf69d8e1d2bc6c10f829bc73b1e50006cc688b25bd40b65feaa0d"
+  },
+  {
+    "source": "souvenir/assets/images/page-08.jpg",
+    "url": "/assets/beta-20261129/souvenir/assets/images/page-08.jpg",
+    "sourceSha256": "27e8d34259aa0bf860c9ed99ee1aaecb22ecbe30a80e378995776e2f339e8ee7",
+    "outputSha256": "27e8d34259aa0bf860c9ed99ee1aaecb22ecbe30a80e378995776e2f339e8ee7"
+  },
+  {
+    "source": "souvenir/assets/images/page-09.jpg",
+    "url": "/assets/beta-20261129/souvenir/assets/images/page-09.jpg",
+    "sourceSha256": "ff50e1dbbd0b0a1062d26dc7727a784e516c1b83a96a4c58c9afb49640086a67",
+    "outputSha256": "ff50e1dbbd0b0a1062d26dc7727a784e516c1b83a96a4c58c9afb49640086a67"
+  },
+  {
+    "source": "souvenir/assets/images/page-10.jpg",
+    "url": "/assets/beta-20261129/souvenir/assets/images/page-10.jpg",
+    "sourceSha256": "7d320047bd2d73a8310f3ba0dbe509a2a0b43a6cd3183d97e8fa282fe8f2ae1f",
+    "outputSha256": "7d320047bd2d73a8310f3ba0dbe509a2a0b43a6cd3183d97e8fa282fe8f2ae1f"
+  },
+  {
+    "source": "souvenir/assets/images/page-11.jpg",
+    "url": "/assets/beta-20261129/souvenir/assets/images/page-11.jpg",
+    "sourceSha256": "2515391c8445f76a6ef625007a3c2c304aa3b1977b97b05c9a0a611cd04041fd",
+    "outputSha256": "2515391c8445f76a6ef625007a3c2c304aa3b1977b97b05c9a0a611cd04041fd"
+  },
+  {
+    "source": "souvenir/assets/images/page-12.jpg",
+    "url": "/assets/beta-20261129/souvenir/assets/images/page-12.jpg",
+    "sourceSha256": "86cebfc9cea8f3255410c31eb9eab5cfc5dea85e8b6e37b2298847a80dbeabc8",
+    "outputSha256": "86cebfc9cea8f3255410c31eb9eab5cfc5dea85e8b6e37b2298847a80dbeabc8"
+  },
+  {
+    "source": "souvenir/assets/images/page-13.jpg",
+    "url": "/assets/beta-20261129/souvenir/assets/images/page-13.jpg",
+    "sourceSha256": "9bc9673cd9052c394a9a7181212b02e48d3ce20160bc0a7f9df6a99318b9675a",
+    "outputSha256": "9bc9673cd9052c394a9a7181212b02e48d3ce20160bc0a7f9df6a99318b9675a"
+  },
+  {
+    "source": "souvenir/assets/images/page-14.jpg",
+    "url": "/assets/beta-20261129/souvenir/assets/images/page-14.jpg",
+    "sourceSha256": "de06d91eb0588d2e2228c944d69bc043841f7f51aa68f793fc17ecf35a34aba1",
+    "outputSha256": "de06d91eb0588d2e2228c944d69bc043841f7f51aa68f793fc17ecf35a34aba1"
+  },
+  {
+    "source": "souvenir/assets/images/page-15.jpg",
+    "url": "/assets/beta-20261129/souvenir/assets/images/page-15.jpg",
+    "sourceSha256": "20582d79484bf79649bb0fd6cebf9b3583f249c8d833610dfd003d058ba1c3dd",
+    "outputSha256": "20582d79484bf79649bb0fd6cebf9b3583f249c8d833610dfd003d058ba1c3dd"
+  },
+  {
+    "source": "souvenir/assets/images/page-16.jpg",
+    "url": "/assets/beta-20261129/souvenir/assets/images/page-16.jpg",
+    "sourceSha256": "e88cd2b7caa4d37f19a863c0e2496f5bc54e4b4dd991e9ad68c78876ecc866aa",
+    "outputSha256": "e88cd2b7caa4d37f19a863c0e2496f5bc54e4b4dd991e9ad68c78876ecc866aa"
+  },
+  {
+    "source": "souvenir/assets/images/page-17.jpg",
+    "url": "/assets/beta-20261129/souvenir/assets/images/page-17.jpg",
+    "sourceSha256": "29d507cddc25ca8337d0447dc178eb08d3e932d42beaef5da477b6df11b2122e",
+    "outputSha256": "29d507cddc25ca8337d0447dc178eb08d3e932d42beaef5da477b6df11b2122e"
+  },
+  {
+    "source": "souvenir/assets/images/page-18.jpg",
+    "url": "/assets/beta-20261129/souvenir/assets/images/page-18.jpg",
+    "sourceSha256": "7eeee84010ea41e1b24401c40d2c30d4ab1015e553e1fb4acd7c660a5a129ccf",
+    "outputSha256": "7eeee84010ea41e1b24401c40d2c30d4ab1015e553e1fb4acd7c660a5a129ccf"
+  },
+  {
+    "source": "souvenir/assets/images/page-19.jpg",
+    "url": "/assets/beta-20261129/souvenir/assets/images/page-19.jpg",
+    "sourceSha256": "86bd681734560d2fa3022c2b664dadf469264e7410f07a26d9641609ef2238dd",
+    "outputSha256": "86bd681734560d2fa3022c2b664dadf469264e7410f07a26d9641609ef2238dd"
+  },
+  {
+    "source": "souvenir/assets/images/page-20.jpg",
+    "url": "/assets/beta-20261129/souvenir/assets/images/page-20.jpg",
+    "sourceSha256": "f25a2a900bd8f21f4fca8df5143f78fbb2d3e771d88027063fd2d6df8d835d76",
+    "outputSha256": "f25a2a900bd8f21f4fca8df5143f78fbb2d3e771d88027063fd2d6df8d835d76"
+  },
+  {
+    "source": "souvenir/assets/images/page-21.jpg",
+    "url": "/assets/beta-20261129/souvenir/assets/images/page-21.jpg",
+    "sourceSha256": "478a2675c65b1c2e39b5af8ec7041b715104571db458ed34c16a97e6e05515e7",
+    "outputSha256": "478a2675c65b1c2e39b5af8ec7041b715104571db458ed34c16a97e6e05515e7"
+  },
+  {
+    "source": "souvenir/assets/images/page-22.jpg",
+    "url": "/assets/beta-20261129/souvenir/assets/images/page-22.jpg",
+    "sourceSha256": "6856c3f030d92ffa924ce8cd9bed6cf75cfb7cd4212d493d8fcd5707d6efc0da",
+    "outputSha256": "6856c3f030d92ffa924ce8cd9bed6cf75cfb7cd4212d493d8fcd5707d6efc0da"
+  },
+  {
+    "source": "souvenir/assets/images/page-23.jpg",
+    "url": "/assets/beta-20261129/souvenir/assets/images/page-23.jpg",
+    "sourceSha256": "cc1774f29c496f80bc4706acbaeca88571e6df167a25d09107e7026e3a253e72",
+    "outputSha256": "cc1774f29c496f80bc4706acbaeca88571e6df167a25d09107e7026e3a253e72"
+  },
+  {
+    "source": "souvenir/assets/images/page-24.jpg",
+    "url": "/assets/beta-20261129/souvenir/assets/images/page-24.jpg",
+    "sourceSha256": "0df188918ba20e8867734c8b6b21f7ec03d036e70a00539cc4d33b166547e80f",
+    "outputSha256": "0df188918ba20e8867734c8b6b21f7ec03d036e70a00539cc4d33b166547e80f"
+  },
+  {
+    "source": "souvenir/assets/images/page-25.jpg",
+    "url": "/assets/beta-20261129/souvenir/assets/images/page-25.jpg",
+    "sourceSha256": "ae0204aac6aa0448579171a6453ca8d206edf648f6345dcefae634181e5b87a2",
+    "outputSha256": "ae0204aac6aa0448579171a6453ca8d206edf648f6345dcefae634181e5b87a2"
+  },
+  {
+    "source": "souvenir/assets/images/page-26.jpg",
+    "url": "/assets/beta-20261129/souvenir/assets/images/page-26.jpg",
+    "sourceSha256": "2657b628cbc02dc4b27bed6b8794ad14743eeb1d598f1465e2c8d723010f66ed",
+    "outputSha256": "2657b628cbc02dc4b27bed6b8794ad14743eeb1d598f1465e2c8d723010f66ed"
+  },
+  {
+    "source": "souvenir/assets/images/page-27.jpg",
+    "url": "/assets/beta-20261129/souvenir/assets/images/page-27.jpg",
+    "sourceSha256": "4fec938e87b2adb821288df58f966f7d2922ad9041ebfb1fc1be834c8b986c70",
+    "outputSha256": "4fec938e87b2adb821288df58f966f7d2922ad9041ebfb1fc1be834c8b986c70"
+  },
+  {
+    "source": "souvenir/assets/images/page-28.jpg",
+    "url": "/assets/beta-20261129/souvenir/assets/images/page-28.jpg",
+    "sourceSha256": "55ca2b5b491f9b16f702b02e29b24aeb89a0755b31a1e17728b1eebc2131cb95",
+    "outputSha256": "55ca2b5b491f9b16f702b02e29b24aeb89a0755b31a1e17728b1eebc2131cb95"
+  },
+  {
+    "source": "souvenir/assets/images/page-29.jpg",
+    "url": "/assets/beta-20261129/souvenir/assets/images/page-29.jpg",
+    "sourceSha256": "025ef0fdd04ce0780a89ca7b4e874f37a394d689e38b836a274b8c0208ee35e1",
+    "outputSha256": "025ef0fdd04ce0780a89ca7b4e874f37a394d689e38b836a274b8c0208ee35e1"
+  },
+  {
+    "source": "souvenir/assets/images/page-30.jpg",
+    "url": "/assets/beta-20261129/souvenir/assets/images/page-30.jpg",
+    "sourceSha256": "85ecc5fd9eb14f6ff84f2cbe65b1bd919f67c7cc09dd585652d87471f7e3baba",
+    "outputSha256": "85ecc5fd9eb14f6ff84f2cbe65b1bd919f67c7cc09dd585652d87471f7e3baba"
+  },
+  {
+    "source": "souvenir/assets/pdf/1000033374.pdf",
+    "url": "/assets/beta-20261129/souvenir/assets/pdf/viramayak-souvenir-source.pdf",
+    "sourceSha256": "45d6c62e0e5f67ea628b52c96239943aa77c5df208105a9d9b7cd5f650f15c21",
+    "outputSha256": "45d6c62e0e5f67ea628b52c96239943aa77c5df208105a9d9b7cd5f650f15c21"
+  },
+  {
+    "source": "souvenir/assets/pdf/VIRAMAYAK-26-Souvenir-Booklet.pdf",
+    "url": "/assets/beta-20261129/souvenir/assets/pdf/viramayak-2026-souvenir-booklet.pdf",
+    "sourceSha256": "993d4207d516a8e54c87265a85c0d6ef5f3810f4240ac607c7de47a6e3f81e15",
+    "outputSha256": "993d4207d516a8e54c87265a85c0d6ef5f3810f4240ac607c7de47a6e3f81e15"
+  },
+  {
+    "source": "assets/css/sponsors.css",
+    "url": "/assets/beta-20261129/assets/css/sponsors.css",
+    "sourceSha256": "7ae4ad3aa919b5b6167f671dbe679e70dc638b59639c01dbb8477b66bfa318ec",
+    "outputSha256": "7ae4ad3aa919b5b6167f671dbe679e70dc638b59639c01dbb8477b66bfa318ec"
+  },
+  {
+    "source": "assets/js/sponsors-data.js",
+    "url": "/assets/beta-20261129/assets/js/sponsors-data.js",
+    "sourceSha256": "cd734db9a848ffc7949ac301989170f15124f051ab5a99ad4689a29eb64e0676",
+    "outputSha256": "1f00cf37f914d7bdb7a4a885470051f6dbba874fe23ed91dd8d10799e5297495"
+  },
+  {
+    "source": "assets/js/sponsors.js",
+    "url": "/assets/beta-20261129/assets/js/sponsors.js",
+    "sourceSha256": "26a82e678c633aaa42ee04b388098a615b4452a6abed2140afeb5fbc1880b3a0",
+    "outputSha256": "2376c7f77149a57acb1d7f57f0f05f9ff5b8c5bcfc8c6e72f1b612fe7a7145f6"
+  },
+  {
+    "source": "assets/New folder (2)/1.jpeg",
+    "url": "/assets/beta-20261129/assets/sith-pawura/sith-pawura-moment-01.jpeg",
+    "sourceSha256": "2bbe01ceba465088eaa548d5268ebd95bcb7c624a143dac35a28c334a473597d",
+    "outputSha256": "2bbe01ceba465088eaa548d5268ebd95bcb7c624a143dac35a28c334a473597d"
+  },
+  {
+    "source": "assets/New folder (2)/10.jpeg",
+    "url": "/assets/beta-20261129/assets/sith-pawura/sith-pawura-moment-10.jpeg",
+    "sourceSha256": "c4af777429e6c551e7348e09dbfcb5e958c2a2c1fe1deab6e4bb2b855a98d3d9",
+    "outputSha256": "c4af777429e6c551e7348e09dbfcb5e958c2a2c1fe1deab6e4bb2b855a98d3d9"
+  },
+  {
+    "source": "assets/New folder (2)/11.jpeg",
+    "url": "/assets/beta-20261129/assets/sith-pawura/sith-pawura-moment-11.jpeg",
+    "sourceSha256": "36e78af54924b5d87595eeb7c621b52da27986f101fde6d7d37477107dbebd99",
+    "outputSha256": "36e78af54924b5d87595eeb7c621b52da27986f101fde6d7d37477107dbebd99"
+  },
+  {
+    "source": "assets/New folder (2)/12.jpg",
+    "url": "/assets/beta-20261129/assets/sith-pawura/sith-pawura-moment-12.jpg",
+    "sourceSha256": "32f2b58bf5d36cadc3e57d09c4dd32027d16b4c7acd7d9e86cc8da6d68989f97",
+    "outputSha256": "32f2b58bf5d36cadc3e57d09c4dd32027d16b4c7acd7d9e86cc8da6d68989f97"
+  },
+  {
+    "source": "assets/New folder (2)/2.jpeg",
+    "url": "/assets/beta-20261129/assets/sith-pawura/sith-pawura-moment-02.jpeg",
+    "sourceSha256": "84c4652fc07a9282ba6285a39b77afd0484d1c0fe80eb0525068dc416a14db04",
+    "outputSha256": "84c4652fc07a9282ba6285a39b77afd0484d1c0fe80eb0525068dc416a14db04"
+  },
+  {
+    "source": "assets/New folder (2)/3.jpeg",
+    "url": "/assets/beta-20261129/assets/sith-pawura/sith-pawura-moment-03.jpeg",
+    "sourceSha256": "954440665487d848bdc7af29820ab7cc60c54b1deb4aa3347c78914b2652a8f8",
+    "outputSha256": "954440665487d848bdc7af29820ab7cc60c54b1deb4aa3347c78914b2652a8f8"
+  },
+  {
+    "source": "assets/New folder (2)/4.jpeg",
+    "url": "/assets/beta-20261129/assets/sith-pawura/sith-pawura-moment-04.jpeg",
+    "sourceSha256": "53db4d7c0f2cd488a230884dd926d9e780c72f6f7c1938483457bb3d4db32732",
+    "outputSha256": "53db4d7c0f2cd488a230884dd926d9e780c72f6f7c1938483457bb3d4db32732"
+  },
+  {
+    "source": "assets/New folder (2)/5.jpeg",
+    "url": "/assets/beta-20261129/assets/sith-pawura/sith-pawura-moment-05.jpeg",
+    "sourceSha256": "f9156545762d476a0a119633a57f56786726da4461ee9a1051af64a629359a06",
+    "outputSha256": "f9156545762d476a0a119633a57f56786726da4461ee9a1051af64a629359a06"
+  },
+  {
+    "source": "assets/New folder (2)/6.jpg",
+    "url": "/assets/beta-20261129/assets/sith-pawura/sith-pawura-moment-06.jpg",
+    "sourceSha256": "8bae575392406028babc0078edc265e235709b2885737590023314016fae8c84",
+    "outputSha256": "8bae575392406028babc0078edc265e235709b2885737590023314016fae8c84"
+  },
+  {
+    "source": "assets/New folder (2)/7.jpeg",
+    "url": "/assets/beta-20261129/assets/sith-pawura/sith-pawura-moment-07.jpeg",
+    "sourceSha256": "b9b4a9710c948b6951c0d58daf64e91d155e940c30575219dcc700b3efbdb1a3",
+    "outputSha256": "b9b4a9710c948b6951c0d58daf64e91d155e940c30575219dcc700b3efbdb1a3"
+  },
+  {
+    "source": "assets/New folder (2)/8.jpg",
+    "url": "/assets/beta-20261129/assets/sith-pawura/sith-pawura-moment-08.jpg",
+    "sourceSha256": "840e23ea6d0a1567c37797b19e535d437094d38cb681a5a9edac924100e38b9f",
+    "outputSha256": "840e23ea6d0a1567c37797b19e535d437094d38cb681a5a9edac924100e38b9f"
+  },
+  {
+    "source": "assets/New folder (2)/9.jpeg",
+    "url": "/assets/beta-20261129/assets/sith-pawura/sith-pawura-moment-09.jpeg",
+    "sourceSha256": "6844c2b35f81184a124ac16b0d74928eda95fb9caf4edf8bd1dcfa535b1ff56b",
+    "outputSha256": "6844c2b35f81184a124ac16b0d74928eda95fb9caf4edf8bd1dcfa535b1ff56b"
+  },
+  {
+    "source": "assets/screenshots/fonterra_verified.png",
+    "url": "/assets/beta-20261129/assets/screenshots/fonterra_verified.png",
+    "sourceSha256": "ea328d50dca0abea49a93b8cc0107c99b35f5a6e8fadba1d96eb0ca0a06a2571",
+    "outputSha256": "ea328d50dca0abea49a93b8cc0107c99b35f5a6e8fadba1d96eb0ca0a06a2571"
+  },
+  {
+    "source": "assets/screenshots/hnb_platinum_verified.png",
+    "url": "/assets/beta-20261129/assets/screenshots/hnb_platinum_verified.png",
+    "sourceSha256": "85aedddc2b35165b7eea3cc331784ac0815271230d6d2e58e68f28a1fdbf369f",
+    "outputSha256": "85aedddc2b35165b7eea3cc331784ac0815271230d6d2e58e68f28a1fdbf369f"
+  },
+  {
+    "source": "assets/screenshots/homepage_sponsors.png",
+    "url": "/assets/beta-20261129/assets/screenshots/homepage_sponsors.png",
+    "sourceSha256": "6ddb37eedf375c7e69278345abe2aa658a136f7575f24d3c7af1774d41ea2461",
+    "outputSha256": "6ddb37eedf375c7e69278345abe2aa658a136f7575f24d3c7af1774d41ea2461"
+  },
+  {
+    "source": "assets/screenshots/keells_verified.png",
+    "url": "/assets/beta-20261129/assets/screenshots/keells_verified.png",
+    "sourceSha256": "3783759e99ab533ffa00910c83d4ba85991a646cd633f77fc26e3a4b765ed183",
+    "outputSha256": "3783759e99ab533ffa00910c83d4ba85991a646cd633f77fc26e3a4b765ed183"
+  },
+  {
+    "source": "assets/screenshots/sponsors_desktop.png",
+    "url": "/assets/beta-20261129/assets/screenshots/sponsors_desktop.png",
+    "sourceSha256": "6ca45a011c69bd6a9410fa6db015f8845cf6c94cff6827dffec7ab63603c5c91",
+    "outputSha256": "6ca45a011c69bd6a9410fa6db015f8845cf6c94cff6827dffec7ab63603c5c91"
+  },
+  {
+    "source": "assets/screenshots/sponsors_mobile.png",
+    "url": "/assets/beta-20261129/assets/screenshots/sponsors_mobile.png",
+    "sourceSha256": "1b491a735a35e31685e6e734aa9ac1214286deae32c2f03d6dd891de4f58df38",
+    "outputSha256": "1b491a735a35e31685e6e734aa9ac1214286deae32c2f03d6dd891de4f58df38"
+  },
+  {
+    "source": "assets/screenshots/tickets_cta.png",
+    "url": "/assets/beta-20261129/assets/screenshots/tickets_cta.png",
+    "sourceSha256": "3693ed0211aa0ca89d65dbf8f731aba170b644c4bc64f2c3fc96b929c334c33e",
+    "outputSha256": "3693ed0211aa0ca89d65dbf8f731aba170b644c4bc64f2c3fc96b929c334c33e"
+  },
+  {
+    "source": "assets/sponsors/anchor.jpeg",
+    "url": "/assets/beta-20261129/assets/sponsors/anchor-logo.jpeg",
+    "sourceSha256": "f0abf72b165ff1f9dc0c4d32b02b71293350890332c1e4dfcf9d5cc05f512983",
+    "outputSha256": "f0abf72b165ff1f9dc0c4d32b02b71293350890332c1e4dfcf9d5cc05f512983"
+  },
+  {
+    "source": "assets/sponsors/barista.png",
+    "url": "/assets/beta-20261129/assets/sponsors/barista-logo.png",
+    "sourceSha256": "cf325dfa4a010878200300b5f787c6af72671943ddcd064ad6a189f4e02c75dc",
+    "outputSha256": "cf325dfa4a010878200300b5f787c6af72671943ddcd064ad6a189f4e02c75dc"
+  },
+  {
+    "source": "assets/sponsors/budmatch.png",
+    "url": "/assets/beta-20261129/assets/sponsors/budmatch-logo.png",
+    "sourceSha256": "328a1d844491f7dabb5a3d00975fc30a582f372ad4c2324d514f675aacdb4b4f",
+    "outputSha256": "328a1d844491f7dabb5a3d00975fc30a582f372ad4c2324d514f675aacdb4b4f"
+  },
+  {
+    "source": "assets/sponsors/dumbara.jpeg",
+    "url": "/assets/beta-20261129/assets/sponsors/dumbara.jpeg",
+    "sourceSha256": "0b82f6915d9b25159d4413b7e76ed5928700020eaad2b934e92ff3bfd61b94ba",
+    "outputSha256": "0b82f6915d9b25159d4413b7e76ed5928700020eaad2b934e92ff3bfd61b94ba"
+  },
+  {
+    "source": "assets/sponsors/eventcomm360.jpeg",
+    "url": "/assets/beta-20261129/assets/sponsors/eventcomm360-logo.jpeg",
+    "sourceSha256": "7bfd6e4691aab3859d51bac7e35b29b4a018600db4c7e90033df2e71ef0b93df",
+    "outputSha256": "7bfd6e4691aab3859d51bac7e35b29b4a018600db4c7e90033df2e71ef0b93df"
+  },
+  {
+    "source": "assets/sponsors/fonterra.webp",
+    "url": "/assets/beta-20261129/assets/sponsors/fonterra.webp",
+    "sourceSha256": "95caec88a2f11d6dd0d5ee55a0c53291deccb9be03f6a465a1d474378d14b7fe",
+    "outputSha256": "95caec88a2f11d6dd0d5ee55a0c53291deccb9be03f6a465a1d474378d14b7fe"
+  },
+  {
+    "source": "assets/sponsors/foster-distributors.jpeg",
+    "url": "/assets/beta-20261129/assets/sponsors/foster-distributors-logo.jpeg",
+    "sourceSha256": "20dc762d7ea71799bfd3a048fb19e16b59417b320e1f69012e2ecae4de6f4ddc",
+    "outputSha256": "20dc762d7ea71799bfd3a048fb19e16b59417b320e1f69012e2ecae4de6f4ddc"
+  },
+  {
+    "source": "assets/sponsors/grand-tempered.jpeg",
+    "url": "/assets/beta-20261129/assets/sponsors/grand-tempered-logo.jpeg",
+    "sourceSha256": "bef578803553ec65eb2117ccf787d1b857324ec74186e83cb9fe8bad8c3d72d2",
+    "outputSha256": "bef578803553ec65eb2117ccf787d1b857324ec74186e83cb9fe8bad8c3d72d2"
+  },
+  {
+    "source": "assets/sponsors/hnb.jpg",
+    "url": "/assets/beta-20261129/assets/sponsors/hatton-national-bank-hnb-logo.jpg",
+    "sourceSha256": "f71f16d716ab5c3b6ea5b55b3dfa2ce1675bda8a2c76bb128ebc11474c74bd78",
+    "outputSha256": "f71f16d716ab5c3b6ea5b55b3dfa2ce1675bda8a2c76bb128ebc11474c74bd78"
+  },
+  {
+    "source": "assets/sponsors/ics-hq.png",
+    "url": "/assets/beta-20261129/assets/sponsors/industrial-coding-systems-logo.png",
+    "sourceSha256": "ec9f043a9e2e27395f314c1a2555871daba1d6ea358431f3e2ad294aa16f2ddf",
+    "outputSha256": "ec9f043a9e2e27395f314c1a2555871daba1d6ea358431f3e2ad294aa16f2ddf"
+  },
+  {
+    "source": "assets/sponsors/ics.png",
+    "url": "/assets/beta-20261129/assets/sponsors/ics.png",
+    "sourceSha256": "4ce292723f0cf7d64e9308d307bf54122f34527a720dcaeddfc1d21bad95ba5b",
+    "outputSha256": "4ce292723f0cf7d64e9308d307bf54122f34527a720dcaeddfc1d21bad95ba5b"
+  },
+  {
+    "source": "assets/sponsors/iotstore.png",
+    "url": "/assets/beta-20261129/assets/sponsors/iotstore-lk-logo.png",
+    "sourceSha256": "aa8bc4ae8195b653749fb6a5fedd9d40632258826af28d723424f09f77a91d20",
+    "outputSha256": "aa8bc4ae8195b653749fb6a5fedd9d40632258826af28d723424f09f77a91d20"
+  },
+  {
+    "source": "assets/sponsors/kandy.png",
+    "url": "/assets/beta-20261129/assets/sponsors/kandy-selection-logo.png",
+    "sourceSha256": "ca0c06f658ae744bb78383a702ea0dd89f33b175d6a853c2d14c50e9a31d013a",
+    "outputSha256": "ca0c06f658ae744bb78383a702ea0dd89f33b175d6a853c2d14c50e9a31d013a"
+  },
+  {
+    "source": "assets/sponsors/keells.jpg",
+    "url": "/assets/beta-20261129/assets/sponsors/keells.jpg",
+    "sourceSha256": "7a7af834e096ac47efbfe1f85818d09504a17472c82a99ae1108f8e250f01817",
+    "outputSha256": "7a7af834e096ac47efbfe1f85818d09504a17472c82a99ae1108f8e250f01817"
+  },
+  {
+    "source": "assets/sponsors/keells.png",
+    "url": "/assets/beta-20261129/assets/sponsors/keells-logo.png",
+    "sourceSha256": "83af6174d8afa054773b7b71b69c9912676b951d17abd33e5cd9b3a16056b76c",
+    "outputSha256": "83af6174d8afa054773b7b71b69c9912676b951d17abd33e5cd9b3a16056b76c"
+  },
+  {
+    "source": "assets/sponsors/Kottu Mee Logo.jpeg",
+    "url": "/assets/beta-20261129/assets/sponsors/kottu-mee-logo.jpeg",
+    "sourceSha256": "5495047b2eaa3b85af03da9a4e04af2f6a849d3e43e17894952f7b9784c2bbd5",
+    "outputSha256": "5495047b2eaa3b85af03da9a4e04af2f6a849d3e43e17894952f7b9784c2bbd5"
+  },
+  {
+    "source": "assets/sponsors/kumarika.png",
+    "url": "/assets/beta-20261129/assets/sponsors/hemas-kumarika-logo.png",
+    "sourceSha256": "a19fbc0e0d948c054d8c513b3651087638f3125f96368bb17b6f9503fbddf4fa",
+    "outputSha256": "a19fbc0e0d948c054d8c513b3651087638f3125f96368bb17b6f9503fbddf4fa"
+  },
+  {
+    "source": "assets/sponsors/lara.png",
+    "url": "/assets/beta-20261129/assets/sponsors/lara-treats-logo.png",
+    "sourceSha256": "341796757fce637fba98b4b3f786a215325f484ab706e95ae8b3b6d0212d2211",
+    "outputSha256": "341796757fce637fba98b4b3f786a215325f484ab706e95ae8b3b6d0212d2211"
+  },
+  {
+    "source": "assets/sponsors/pearlbay.png",
+    "url": "/assets/beta-20261129/assets/sponsors/pearl-bay-logo.png",
+    "sourceSha256": "bf72c0a71dcf691fe6649152de9907478e7d1b1dd6a96e2ec61d59656aeda087",
+    "outputSha256": "bf72c0a71dcf691fe6649152de9907478e7d1b1dd6a96e2ec61d59656aeda087"
+  },
+  {
+    "source": "assets/sponsors/quantum-tunnel.png",
+    "url": "/assets/beta-20261129/assets/sponsors/quantum-tunnel-design-logo.png",
+    "sourceSha256": "1dddbfcebfb4bca36c7534512874ccb52a630641cff915d2d902697adeb871a0",
+    "outputSha256": "1dddbfcebfb4bca36c7534512874ccb52a630641cff915d2d902697adeb871a0"
+  },
+  {
+    "source": "assets/sponsors/thilakawardhana-hq.png",
+    "url": "/assets/beta-20261129/assets/sponsors/thilakawardhana-textiles-logo.png",
+    "sourceSha256": "a53277f7893544e70cc04d6907e4d4d616a5d34f0d415f55f0892d0889a77c74",
+    "outputSha256": "a53277f7893544e70cc04d6907e4d4d616a5d34f0d415f55f0892d0889a77c74"
+  },
+  {
+    "source": "assets/sponsors/thilakawardhana.png",
+    "url": "/assets/beta-20261129/assets/sponsors/thilakawardhana.png",
+    "sourceSha256": "cdf3093fa58c184abb7b59cd4d92118cca78e42d2ef927ca90396faa12ceeff3",
+    "outputSha256": "cdf3093fa58c184abb7b59cd4d92118cca78e42d2ef927ca90396faa12ceeff3"
+  },
+  {
+    "source": "assets/sponsors/viukon.jpg",
+    "url": "/assets/beta-20261129/assets/sponsors/viukon-logo.jpg",
+    "sourceSha256": "b5784691b0d4e84e94df99a75c5242162efbce7cc715d509a50d653e68e17587",
+    "outputSha256": "b5784691b0d4e84e94df99a75c5242162efbce7cc715d509a50d653e68e17587"
+  },
+  {
+    "source": "assets/sponsors/windhula.png",
+    "url": "/assets/beta-20261129/assets/sponsors/windhula.png",
+    "sourceSha256": "eb83995e86596715b8d43ece0125fdf3e7b8f5e3e2b5197d97c58b7c08ad305f",
+    "outputSha256": "eb83995e86596715b8d43ece0125fdf3e7b8f5e3e2b5197d97c58b7c08ad305f"
+  },
+  {
+    "source": "assets/sponsors/winsor.png",
+    "url": "/assets/beta-20261129/assets/sponsors/winsor-watches-logo.png",
+    "sourceSha256": "9e48e192cfda8f7b88f3a616778d50590d64f295623c7573f30881bdf0439606",
+    "outputSha256": "9e48e192cfda8f7b88f3a616778d50590d64f295623c7573f30881bdf0439606"
+  }
+]
