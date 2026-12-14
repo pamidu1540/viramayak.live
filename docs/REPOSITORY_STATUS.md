@@ -1,6 +1,6 @@
 # Repository status
 
-The original `pamidu1540/viramayak.live` repository was replaced on 14 December 2026. The recreated repository uses the same name and remains private for review.
+The original `pamidu1540/viramayak.live` repository was replaced on 14 December 2026. The recreated repository uses the same name and was made public after review on the same date. Its original project source is licensed under MPL-2.0; third-party components retain their own terms.
 
 ## Source and history
 

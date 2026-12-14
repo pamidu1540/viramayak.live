@@ -18,7 +18,7 @@ Built as a team project for the VIRAMAYAK music event, the platform brings toget
 
 The system combines **Astro and TypeScript**, **Cloudflare Workers and storage services**, and **Kotlin with Jetpack Compose**. Clerk, Turnstile, Gemini, Resend, Telegram, Honeybadger, and Datadog support authentication, receipt assistance, communication, and observability.
 
-> **Repository context:** this is the preserved production source after operational service retirement. The recreated repository remains private for review and contains neutral demonstration media. Source availability does not mean every service is currently running. See [repository status](docs/REPOSITORY_STATUS.md) and the [retirement record](docs/SERVICE_RETIREMENT.md).
+> **Repository context:** this public repository preserves the production source after operational service retirement and includes neutral demonstration media. The event homepage remains available; publishing the source does not reactivate ticketing or staff services. See [repository status](docs/REPOSITORY_STATUS.md) and the [retirement record](docs/SERVICE_RETIREMENT.md).
 
 ## Contents
 
@@ -48,7 +48,8 @@ The system combines **Astro and TypeScript**, **Cloudflare Workers and storage s
 | **Box-office POS** | Staff-authorized category sales, ticket issuance, payment-method recording, and activity logs. |
 | **Digital passes** | Signed QR passes, browser viewing, printable layouts, PDF downloads, and transactional email delivery. |
 | **Android GatePass** | Station unlock, online pass checks, a cached registry for offline admission, and reconnection synchronization. |
-| **Sales and attendance portals** | Channel, category, staff, inventory, and admission views for event operations. |
+| **Sales summary portal** | Confirmed sales, paid and complimentary tickets, channel/category breakdowns, staff activity and remaining inventory. |
+| **Attendance portal** | Gate-scoped admission activity, supervisor views across gates, search, pagination and periodic refresh. |
 | **Observability service** | Sanitized error reporting, job health, infrastructure metrics, and email-delivery telemetry. |
 
 ## Capabilities
@@ -95,8 +96,27 @@ Notifications use the D1 outbox and Ops queue with bounded requests, retries and
 - Online verification and duplicate-admission feedback.
 - Offline admission records queued for synchronization on reconnection.
 - Category-aware pass presentation and gate attendance reporting.
+- Staged bulk registry downloads with snapshot, page-integrity, freshness and duplicate-record checks before activating the local cache. Failed downloads retain the previous registry.
 
 Independent offline stations require registry refresh and reconciliation; they cannot instantly observe another disconnected station or a newly revoked pass.
+
+### Sales and attendance reporting
+
+The [sales summary portal](ticket-summary/README.md) counts revenue once per approved order, separates paid and complimentary tickets, and excludes revoked, rejected, expired and unfinished orders. Period filters, channel trends, category breakdowns and staff views support reconciliation. Remaining inventory includes active checkout holds; historical dates group currently valid sales by approval date rather than reconstructing an earlier database state.
+
+The [attendance portal](apps/viramayak-attendance/README.md) reports admissions against individual issued tickets. Gate operators see their own gate; supervisors can inspect all gates, one gate or older unassigned scans. Search and pagination support the activity view. Visible sessions refresh every ten seconds with one request in flight, and failed refreshes retain the previous results. Offline admissions appear after the scanning device synchronizes. The portal does not return ticket tokens, signatures, contact details or receipt evidence.
+
+### Observability and email-delivery telemetry
+
+Honeybadger captures sanitized browser and Worker errors and monitors background-job check-ins. The dedicated [observability Worker](services/viramayak-observability/README.md) exports Cloudflare runtime, D1, Queue and R2 metrics to Datadog, including latency, runtime outcomes, backlog and collector health.
+
+The same service verifies signed Resend lifecycle webhooks and forwards normalized delivery telemetry while discarding customer details and message bodies. Delivery-event counters describe received events, not unique-email totals, because webhook retries can repeat events. See the [observability integration guide](docs/integrations/observability.md) for the feed and verification boundaries.
+
+### Google Sheets recovery mirror
+
+Google Apps Script and Google Sheets provide a [signed secondary transaction record](docs/integrations/disaster-recovery.md) of order transitions, issued passes and staff decisions. The `SYNC_DR` outbox action records synchronization outcomes in D1, while request timestamps and nonces support validation at the Apps Script receiver. Category quantities can synchronize without depending on legacy seat metadata.
+
+The mirror complements separate D1 exports, R2 object backups and inventory recovery tooling. It is an operational recovery record, not a complete backup of every application store.
 
 ## Order-to-admission workflow
 
@@ -208,7 +228,7 @@ npm ci
 npm run dev
 ```
 
-The repository is currently private, so cloning requires access. Configure visitor-visible inputs from [`.env.example`](.env.example) through your local environment. Authentication and checkout require a matching Clerk instance, backend, Turnstile settings, and storage bindings.
+The source repository is public under MPL-2.0. Configure visitor-visible inputs from [`.env.example`](.env.example) through your local environment. Authentication and checkout require a matching Clerk instance, backend, Turnstile settings, and storage bindings.
 
 The example configuration intentionally contains placeholders. A production build checks authentication configuration and can reject an unconfigured checkout.
 

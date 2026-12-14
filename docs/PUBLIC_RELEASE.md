@@ -1,5 +1,7 @@
 # Public release review
 
+This preparation record describes the private authoring archive and its original publication candidate. The recreated public repository contains the reviewed clean source, without importing the archive's private branches or original media. See [repository status](REPOSITORY_STATUS.md) for the current publication state; references to an existing private repository below describe the earlier preparation stage.
+
 Reviewed on 14 December 2026 using three source review agents and an integration pass. The consolidation branch is merged while retaining application build boundaries and existing storefront edits.
 
 ## Source changes
